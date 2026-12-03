@@ -1,9 +1,9 @@
 ---
 /**
  * Free Visibility Audit form (CLAUDE.md 4.11 and section 10).
- * Posts to the Google Apps Script web app in PUBLIC_FORM_ENDPOINT.
- * Validates required fields and Indian mobile numbers, uses a honeypot instead of a CAPTCHA,
- * fires Lead events and offers "Continue on WhatsApp" after a successful submit.
+ * Submitting opens WhatsApp with the answers filled in (also posted to PUBLIC_FORM_ENDPOINT if set).
+ * Validates required fields and Indian mobile numbers, uses a honeypot instead of a CAPTCHA
+ * and fires Lead events.
  */
 const services = ['Websites', 'Social media', 'Content strategy', 'Performance marketing', 'SEO and blogs', 'Automations'];
 const budgets = ['Under ₹25K', '₹25K to ₹50K', '₹50K to ₹1L', '₹1L and above'];
@@ -79,10 +79,7 @@ const labelCls = 'flex flex-col gap-2 text-sm font-medium lg:gap-[clamp(4px,1vh,
     >
       Book my audit
     </button>
-    <p class="form-error m-0 rounded-[10px] border border-orange px-4 py-3 text-[15px] leading-normal text-espresso" role="alert" hidden>
-      That didn’t go through. Check your phone number and try again, or message us on WhatsApp.
-    </p>
-    <p class="m-0 text-sm text-muted">We reply on WhatsApp within one working day.</p>
+    <p class="m-0 text-sm text-muted">Opens WhatsApp with your details filled in. Press Send there, and we reply within one working day.</p>
   </form>
 
   <div
@@ -92,7 +89,7 @@ const labelCls = 'flex flex-col gap-2 text-sm font-medium lg:gap-[clamp(4px,1vh,
     hidden
   >
     <p class="m-0 font-display text-[clamp(28px,min(3vw,3.8vh),40px)] leading-[1.05] font-extrabold tracking-[-0.03em]">
-      Audit booked. We’ll message you on WhatsApp within one working day.
+      One last step: press Send in WhatsApp. We’ll reply within one working day.
     </p>
     <a
       class="audit-whatsapp inline-flex min-h-12 items-center justify-center rounded-full bg-[#25D366] px-7 py-[17px] text-[17px] font-semibold text-white no-underline hover:text-white"
@@ -100,7 +97,7 @@ const labelCls = 'flex flex-col gap-2 text-sm font-medium lg:gap-[clamp(4px,1vh,
       target="_blank"
       rel="noopener"
     >
-      Continue on WhatsApp
+      Open WhatsApp again
     </a>
   </div>
 </div>

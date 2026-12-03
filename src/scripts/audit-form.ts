@@ -1,6 +1,7 @@
 /**
- * Audit form submission. Sends a simple form-encoded POST (no preflight) to the
- * Google Apps Script web app, which appends the lead to a Sheet and emails an alert.
+ * Audit form submission. A valid form opens WhatsApp with every answer filled into a
+ * message to BizMeUp; the visitor presses Send. If PUBLIC_FORM_ENDPOINT is set, a copy is
+ * also posted to the Google Apps Script web app (Sheet row and email alert).
  */
 import { whatsappUrl } from '../config/site';
 
@@ -46,20 +47,23 @@ function validate(form: HTMLFormElement) {
   return invalid;
 }
 
-async function send(endpoint: string, body: URLSearchParams) {
-  if (!endpoint) {
-    // No endpoint configured yet (set PUBLIC_FORM_ENDPOINT). Pretend success in development only.
-    if (import.meta.env.DEV) {
-      console.info('[audit form] PUBLIC_FORM_ENDPOINT is not set; simulating success.', Object.fromEntries(body));
-      await new Promise((r) => setTimeout(r, 600));
-      return true;
-    }
-    return false;
-  }
-  const res = await fetch(endpoint, { method: 'POST', body });
-  if (!res.ok) return false;
-  const json = await res.json().catch(() => null);
-  return json?.result === 'success';
+/** Optional record in Google Sheets. Runs in the background and never blocks the visitor. */
+function saveCopy(endpoint: string, body: URLSearchParams) {
+  if (!endpoint) return;
+  fetch(endpoint, { method: 'POST', body, keepalive: true }).catch(() => {});
+}
+
+function message(body: URLSearchParams) {
+  const lines: [string, string][] = [
+    ['Name', 'name'],
+    ['Business', 'business'],
+    ['Phone', 'phone'],
+    ['Website or Instagram', 'link'],
+    ['Need help with', 'services'],
+    ['Monthly budget', 'budget'],
+  ];
+  const answers = lines.filter(([, key]) => body.get(key)).map(([label, key]) => `${label}: ${body.get(key)}`);
+  return ['Hi BizMeUp, I’d like a free visibility audit.', '', ...answers].join('\n');
 }
 
 export function initAuditForms() {
@@ -70,8 +74,6 @@ export function initAuditForms() {
     const wrap = form.closest<HTMLElement>('.audit-form-wrap');
     const success = wrap?.querySelector<HTMLElement>('.audit-success');
     const whatsapp = wrap?.querySelector<HTMLAnchorElement>('.audit-whatsapp');
-    const error = form.querySelector<HTMLElement>('.form-error');
-    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
     // Clear a field's error as soon as it is corrected.
     form.addEventListener('input', (e) => {
@@ -79,9 +81,8 @@ export function initAuditForms() {
       if (target.getAttribute('aria-invalid') === 'true') validate(form);
     });
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (error) error.hidden = true;
 
       const invalid = validate(form);
       if (invalid.length) {
@@ -103,31 +104,18 @@ export function initAuditForms() {
         page: window.location.pathname,
       });
 
-      if (submit) submit.disabled = true;
-      let ok = false;
-      try {
-        ok = isBot ? true : await send(form.dataset.endpoint ?? '', body);
-      } catch {
-        ok = false;
-      }
-      if (submit) submit.disabled = false;
-
-      if (!ok) {
-        if (error) error.hidden = false;
-        return;
-      }
+      const url = whatsappUrl(message(body));
+      if (whatsapp) whatsapp.href = url;
 
       if (!isBot) {
+        // Must run directly inside the click, or the browser blocks the new tab.
+        const tab = window.open(url, '_blank');
+        if (tab) tab.opener = null;
+        saveCopy(form.dataset.endpoint ?? '', body);
         window.gtag?.('event', 'generate_lead', { form: 'visibility_audit' });
         window.fbq?.('track', 'Lead');
-      }
-
-      const name = body.get('name');
-      const business = body.get('business');
-      if (whatsapp) {
-        whatsapp.href = whatsappUrl(
-          `Hi BizMeUp, I’m ${name} from ${business}. I just booked a free visibility audit.`,
-        );
+        // New tab blocked (some in-app browsers): go to WhatsApp in this one.
+        if (!tab) window.location.href = url;
       }
       form.hidden = true;
       if (success) {
