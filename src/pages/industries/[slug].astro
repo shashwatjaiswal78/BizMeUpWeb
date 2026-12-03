@@ -1,0 +1,159 @@
+---
+/**
+ * Industry landing page: hero, how customers discover, challenges, solutions, examples,
+ * recommended services, related work where we have it, FAQ and a closing CTA.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import IndustryArt from '../../components/ui/IndustryArt.astro';
+import Button from '../../components/ui/Button.astro';
+import Faq from '../../components/ui/Faq.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import CaseTile from '../../components/ui/CaseTile.astro';
+import { industries, type Industry } from '../../config/industries';
+import { getCaseStudies } from '../../lib/content';
+import { industrySchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+}
+
+interface Props {
+  industry: Industry;
+}
+
+const { industry: i } = Astro.props;
+const related = await getCaseStudies((c) => i.cases.includes(c.id));
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }, { label: i.name }];
+const contact = `/contact/?industry=${encodeURIComponent(i.name)}#audit`;
+const panel = { orange: 'bg-orange', mustard: 'bg-mustard', blue: 'bg-blue', espresso: 'bg-cream-deep', white: 'bg-white' };
+const h2 = 'm-0 text-balance font-display text-[clamp(32px,min(4vw,6vh),60px)] leading-[0.96] font-extrabold tracking-[-0.035em] text-espresso';
+const section = 'px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,6vh,96px)]';
+---
+
+<BaseLayout
+  title={i.seoTitle}
+  description={i.seoDescription}
+  image={`/og/industries/${i.slug}.png`}
+  breadcrumbs={crumbs}
+  schema={[industrySchema(i, Astro.site)]}
+>
+  <PageHero crumbs={crumbs} kicker={i.name} title={i.headline} intro={i.intro}>
+    <Button slot="actions" href={contact}>{i.cta}</Button>
+    <div slot="aside" class:list={['rounded-[8px] px-6 pt-8 shadow-[var(--shadow-poster)]', panel[i.tone]]} style="transform:rotate(1.5deg)">
+      <IndustryArt kind={i.art} />
+    </div>
+  </PageHero>
+
+  <section class:list={[section, 'bg-white']}>
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-[clamp(20px,4vh,40px)]">
+      <h2 class={h2}>How your customers find you.</h2>
+      <ol class="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          i.discovery.map((d) => (
+            <li class="flex flex-col gap-2.5 border-t-[3px] border-espresso pt-4">
+              <h3 class="m-0 font-display text-[22px] leading-[1.1] font-extrabold tracking-[-0.02em] text-espresso">{d.title}</h3>
+              <p class="m-0 text-[17px] leading-normal">{d.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class:list={[section, 'bg-mustard text-espresso']}>
+    <div class="mx-auto flex max-w-[1280px] flex-wrap gap-10 lg:gap-16">
+      <h2 class:list={[h2, 'flex-[1_1_320px]']}>Where it usually goes wrong.</h2>
+      <ul class="m-0 grid flex-[2_1_520px] list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
+        {i.challenges.map((c) => <li class="rounded-[6px] bg-white p-5 text-[17px] leading-normal font-semibold">{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class:list={[section, 'bg-cream']}>
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-[clamp(20px,4vh,40px)]">
+      <h2 class={h2}>What we would do about it.</h2>
+      <ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          i.solutions.map((s) => (
+            <li class="flex flex-col gap-3 rounded-[6px] bg-white p-6 shadow-[var(--shadow-poster)]">
+              <h3 class="m-0 font-display text-[24px] leading-[1.05] font-extrabold tracking-[-0.02em] text-espresso">{s.title}</h3>
+              <p class="m-0 text-[17px] leading-normal">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class:list={[section, 'bg-blue text-white']}>
+    <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-[clamp(20px,4vh,40px)]">
+      <h2 class="m-0 text-balance font-display text-[clamp(32px,min(4vw,6vh),60px)] leading-[0.96] font-extrabold tracking-[-0.035em] text-cream">
+        Ideas made for {i.name.toLowerCase()}.
+      </h2>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          i.examples.map((e) => (
+            <div class="rounded-[8px] bg-white p-7 text-espresso">
+              <h3 class="m-0 mb-4 font-display text-[26px] font-extrabold tracking-[-0.02em]">{e.title}</h3>
+              <ul class="m-0 flex flex-col gap-2.5 pl-5 text-[17px] leading-normal">
+                {e.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class:list={[section, 'bg-white']}>
+    <div class="mx-auto flex max-w-[1280px] flex-col items-start gap-10 lg:gap-[clamp(20px,4vh,40px)]">
+      <h2 class={h2}>Where we would start.</h2>
+      <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
+        {
+          i.recommended.map((r) => (
+            <li class="relative flex flex-col gap-3 rounded-[8px] bg-cream p-6">
+              <h3 class="m-0 font-display text-[24px] leading-[1.05] font-extrabold tracking-[-0.02em] text-espresso">{r.name}</h3>
+              <p class="m-0 text-[17px] font-semibold text-orange-deep">{r.price}</p>
+              <p class="m-0 text-[17px] leading-normal">{r.why}</p>
+              <a href={r.href} class="mt-auto text-base font-semibold after:absolute after:inset-0 after:content-['']">
+                {r.href.startsWith('/') ? 'See what’s included' : 'Enquire Now'}<span class="sr-only">: {r.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        i.compliance && (
+          <p class="m-0 max-w-[900px] rounded-[8px] border-2 border-espresso p-6 text-[17px] leading-normal text-espresso">
+            <strong>Important:</strong> {i.compliance}
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class:list={[section, 'bg-cream-deep']}>
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-[clamp(20px,4vh,40px)]">
+          <h2 class={h2}>Related work.</h2>
+          <div class:list={['grid grid-cols-1 gap-8', related.length > 1 && 'md:grid-cols-2 xl:grid-cols-4 xl:gap-4']}>
+            {related.map((entry) => <CaseTile entry={entry} compact={related.length > 1} wide={related.length === 1} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class:list={[section, 'bg-cream']}>
+    <div class="mx-auto flex max-w-[1280px] flex-wrap gap-12 lg:gap-16">
+      <h2 class:list={[h2, 'flex-[1_1_300px]']}>Questions, answered.</h2>
+      <div class="min-w-0 flex-[2_1_560px]">
+        <Faq items={i.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand label={i.cta} href={contact} />
+</BaseLayout>

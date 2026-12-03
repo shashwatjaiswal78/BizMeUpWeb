@@ -1,0 +1,31 @@
+---
+/** Five industry cards, each linking to its landing page. */
+import IndustryArt from './IndustryArt.astro';
+import { industries } from '../../config/industries';
+
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { headingLevel: Heading = 'h3' } = Astro.props;
+const panel = { orange: 'bg-orange', mustard: 'bg-mustard', blue: 'bg-blue', espresso: 'bg-cream-deep', white: 'bg-cream' };
+---
+
+<ul class="m-0 flex list-none flex-wrap justify-center gap-6 p-0 lg:gap-7">
+  {
+    industries.map((i) => (
+      <li class="industry-card relative flex w-full flex-col overflow-hidden rounded-[6px] bg-white text-espresso shadow-[var(--shadow-poster)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(20%-23px)]">
+        <div class:list={['px-6 pt-5', panel[i.tone]]}>
+          <IndustryArt kind={i.art} class="mx-auto max-w-[260px]" />
+        </div>
+        <div class="flex flex-1 flex-col gap-3 p-6 xl:p-4">
+          <Heading class="m-0 font-display text-[26px] leading-[1.05] xl:text-[21px] font-extrabold tracking-[-0.02em]">{i.name}</Heading>
+          <p class="m-0 text-[17px] leading-normal text-espresso-soft xl:text-[15px]">{i.card}</p>
+          <a href={`/industries/${i.slug}/`} class="mt-auto text-[16px] font-semibold text-orange-deep after:absolute after:inset-0 after:content-['']">
+            {i.name} solutions &rarr;
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ul>

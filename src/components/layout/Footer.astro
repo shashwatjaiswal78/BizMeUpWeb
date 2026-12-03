@@ -1,5 +1,5 @@
 ---
-import { site } from '../../config/site';
+import { site, nav } from '../../config/site';
 import { getListedServices } from '../../lib/content';
 import Logo from '../ui/Logo.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
@@ -10,6 +10,8 @@ const socials = [
   { name: 'instagram' as const, label: 'Instagram', url: site.instagram.url },
   { name: 'linkedin' as const, label: 'LinkedIn', url: site.linkedin.url },
 ];
+
+const industryLinks = nav.find((item) => item.label === 'Industries')?.children ?? [];
 
 const companyLinks = [
   { label: 'Work', href: '/work' },
@@ -25,7 +27,7 @@ const colLink = 'text-[17px] text-espresso no-underline hover:underline';
 
 <footer class="border-t border-espresso/20 bg-white px-5 pt-16 pb-28 text-espresso md:px-10 md:pt-24 md:pb-24 lg:px-16">
   <div class="mx-auto flex max-w-[1312px] flex-col gap-14">
-    <div class="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
       <nav aria-label="Services" class="flex flex-col">
         <h2 class={colTitle}>Services</h2>
         <ul class="flex list-none flex-col gap-3 p-0">
@@ -34,6 +36,21 @@ const colLink = 'text-[17px] text-espresso no-underline hover:underline';
               <li>
                 <a href={`/services/${s.id}/`} class={colLink}>
                   {s.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Industries" class="flex flex-col">
+        <h2 class={colTitle}>Industries</h2>
+        <ul class="flex list-none flex-col gap-3 p-0">
+          {
+            industryLinks.map((item) => (
+              <li>
+                <a href={item.href} class={colLink}>
+                  {item.label}
                 </a>
               </li>
             ))
@@ -56,7 +73,7 @@ const colLink = 'text-[17px] text-espresso no-underline hover:underline';
         </ul>
       </nav>
 
-      <address class="col-span-2 flex flex-col not-italic md:col-span-2">
+      <address class="col-span-2 flex min-w-0 flex-col break-words not-italic lg:col-span-1">
         <h2 class={colTitle}>Contact</h2>
         <div class="flex flex-col gap-3">
           <a href={`mailto:${site.email}`} class={colLink}>{site.email}</a>

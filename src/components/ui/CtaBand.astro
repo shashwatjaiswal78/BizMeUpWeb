@@ -2,6 +2,13 @@
 /** Closing call to action for inner pages, using the approved Audit CTA copy. */
 import Button from './Button.astro';
 import { whatsappUrl } from '../../config/site';
+
+interface Props {
+  label?: string;
+  href?: string;
+}
+
+const { label = 'Book my audit', href = '/contact' } = Astro.props;
 ---
 
 <section class="bg-orange-deep px-5 py-20 text-white md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,112px)]">
@@ -15,7 +22,7 @@ import { whatsappUrl } from '../../config/site';
       </p>
     </div>
     <div class="flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap">
-      <Button href="/contact" variant="cream">Book my audit</Button>
+      <Button href={href} variant="cream">{label}</Button>
       <Button href={whatsappUrl()} variant="outline-light" target="_blank" rel="noopener">Chat on WhatsApp</Button>
     </div>
   </div>

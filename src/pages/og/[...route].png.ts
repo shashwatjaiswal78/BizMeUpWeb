@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { renderOg, type OgCard } from '../../lib/og';
+import { industries } from '../../config/industries';
 import { getServices, getCaseStudies, getPosts, caseNumber } from '../../lib/content';
 
 export const getStaticPaths = (async () => {
@@ -10,6 +11,8 @@ export const getStaticPaths = (async () => {
     { route: 'contact', card: { tone: 'orange', kicker: 'Get a free visibility audit', headline: 'Ready to be seen?' } },
     { route: 'work', card: { tone: 'cream', kicker: 'Real businesses. Real problems. Lights on.', headline: 'The Case Files.' } },
     { route: 'services', card: { tone: 'cream', kicker: 'Services', headline: 'Everything Your Business Needs to Build a Stronger Digital Presence.' } },
+    { route: 'industries', card: { tone: 'cream', kicker: 'Industries', headline: 'Digital Growth Solutions for Your Industry.' } },
+    ...industries.map((i) => ({ route: `industries/${i.slug}`, card: { tone: 'cream' as const, kicker: i.name, headline: i.headline } })),
     { route: 'blog', card: { tone: 'cream', kicker: 'Blog', headline: 'The BizMeUp blog.' } },
     ...services.map((s) => ({
       route: `services/${s.id}`,

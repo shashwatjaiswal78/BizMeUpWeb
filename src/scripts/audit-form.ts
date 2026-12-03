@@ -57,6 +57,7 @@ function message(body: URLSearchParams) {
   const lines: [string, string][] = [
     ['Name', 'name'],
     ['Business', 'business'],
+    ['Industry', 'industry'],
     ['Phone', 'phone'],
     ['Website or Instagram', 'link'],
     ['Need help with', 'services'],
@@ -101,6 +102,8 @@ export function initAuditForms() {
         link: String(data.get('link') ?? '').trim(),
         services: data.getAll('services').join(', '),
         budget: String(data.get('budget') ?? ''),
+        // Set when the visitor arrives from an industry page
+        industry: (new URLSearchParams(window.location.search).get('industry') ?? '').slice(0, 60),
         page: window.location.pathname,
       });
 

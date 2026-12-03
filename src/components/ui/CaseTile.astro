@@ -10,20 +10,22 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** Smaller type and padding, for four across on wide screens */
   compact?: boolean;
+  /** Screenshot beside the text across the full row, for a single case */
+  wide?: boolean;
 }
 
-const { entry, serviceSlugs = [], headingLevel = 'h3', compact = false } = Astro.props;
+const { entry, serviceSlugs = [], headingLevel = 'h3', compact = false, wide = false } = Astro.props;
 const d = entry.data;
 const Heading = headingLevel;
 ---
 
 <article
-  class:list={['case-tile relative flex flex-col gap-4 rounded-[8px] bg-white p-7 text-espresso-soft transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:p-9', compact && 'xl:gap-2.5 xl:p-4']}
+  class:list={['case-tile relative flex flex-col gap-4 rounded-[8px] bg-white p-7 text-espresso-soft transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:p-9', compact && 'xl:gap-2.5 xl:p-4', wide && 'lg:flex-row lg:items-center lg:gap-10']}
   data-services={serviceSlugs.join(' ')}
 >
   {
     d.mockupDesktop && (
-      <div class="mb-2 rounded-[6px] bg-espresso p-[6px]">
+      <div class:list={['mb-2 rounded-[6px] bg-espresso p-[6px]', wide && 'lg:mb-0 lg:w-[55%] lg:flex-none']}>
         <LiveTag url={d.liveUrl} note={d.liveNote} class="mt-0.5 mb-[7px] ml-0.5" />
         <Picture
           src={d.mockupDesktop}
@@ -37,6 +39,7 @@ const Heading = headingLevel;
       </div>
     )
   }
+  <div class={wide ? 'flex min-w-0 flex-col items-start gap-4' : 'contents'}>
   <span class="text-[15px] font-semibold text-orange-deep">Case {caseNumber(entry)} / {d.industry}</span>
   <Heading class="m-0 text-xl font-semibold">{d.title}</Heading>
   <p class:list={['m-0 font-display text-[clamp(34px,min(3.4vw,4.6vh),48px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso', compact && 'xl:text-[24px] xl:leading-[1.02]']}>
@@ -47,4 +50,5 @@ const Heading = headingLevel;
     {(d.servicesDone.length ? d.servicesDone : d.services).map((s) => <li class="rounded-full bg-espresso px-3.5 py-[7px] text-sm font-semibold text-cream">{s}</li>)}
   </ul>
   <a href={`/work/${entry.id}`} class="text-[17px] font-semibold after:absolute after:inset-0 after:content-['']">Open the case file</a>
+  </div>
 </article>

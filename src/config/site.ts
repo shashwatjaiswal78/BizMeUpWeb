@@ -29,6 +29,17 @@ export const nav: { label: string; href: string; children?: { label: string; hre
       { label: 'Marketing Automation', href: '/services/automations/' },
     ],
   },
+  {
+    label: 'Industries',
+    href: '/industries/',
+    children: [
+      { label: 'Restaurants & Cafés', href: '/industries/restaurants-cafes/' },
+      { label: 'Hotels & Hospitality', href: '/industries/hotels-hospitality/' },
+      { label: 'Healthcare', href: '/industries/healthcare/' },
+      { label: 'Real Estate', href: '/industries/real-estate/' },
+      { label: 'Interior Design & Architecture', href: '/industries/interior-design-architecture/' },
+    ],
+  },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },

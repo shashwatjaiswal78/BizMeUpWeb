@@ -1,6 +1,7 @@
 // JSON-LD structured data (CLAUDE.md section 11).
 import { site } from '../config/site';
 import type { Service, Post } from './content';
+import type { Industry } from '../config/industries';
 
 export type Crumb = { label: string; href?: string };
 
@@ -83,6 +84,19 @@ export function serviceSchema(service: Service, base?: URL) {
           },
         }
       : {}),
+  };
+}
+
+export function industrySchema(industry: Industry, base?: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Digital presence services for ${industry.name}`,
+    serviceType: 'Digital marketing',
+    audience: { '@type': 'BusinessAudience', audienceType: industry.name },
+    description: industry.seoDescription,
+    url: abs(`/industries/${industry.slug}/`, base),
+    provider: { '@id': abs('/#business', base) },
   };
 }
 

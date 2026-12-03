@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import IndustryGrid from '../../components/ui/IndustryGrid.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Industries' }];
+---
+
+<BaseLayout
+  title="Industry Digital Marketing Solutions | BizMeUp"
+  description="Digital presence solutions for restaurants and cafés, hotels, healthcare, real estate and interior design and architecture."
+  image="/og/industries.png"
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Digital Growth Solutions for Your Industry."
+    intro="Customers discover a restaurant differently from a clinic or a property. Pick yours to see what we would look at first."
+  />
+  <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-[clamp(40px,7vh,128px)]">
+    <div class="mx-auto max-w-[1280px]">
+      <IndustryGrid headingLevel="h2" />
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
