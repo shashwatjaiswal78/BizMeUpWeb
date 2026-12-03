@@ -1,4 +1,4 @@
-// Client testimonials, shown in the animated testimonial cards on the homepage.
+// Client testimonials, shown in the three testimonial cards on the homepage.
 
 export interface Testimonial {
   name: string;

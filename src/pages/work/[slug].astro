@@ -11,7 +11,8 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import SiteViewer from '../../components/ui/SiteViewer.astro';
 import LiveTag from '../../components/ui/LiveTag.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { getCaseStudies, caseNumber, type CaseStudy } from '../../lib/content';
+import { getCaseStudies, getListedServices, caseServiceSlugs, caseNumber, type CaseStudy } from '../../lib/content';
+import { industries } from '../../config/industries';
 
 export async function getStaticPaths() {
   const cases = await getCaseStudies();
@@ -30,6 +31,14 @@ const { entry, next } = Astro.props;
 const d = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter((h) => h.depth === 2);
+
+// Links to the industry and service pages this case belongs to
+const listed = await getListedServices();
+const serviceIds = caseServiceSlugs(entry, listed);
+const relatedLinks = [
+  ...industries.filter((i) => i.cases.includes(entry.id)).map((i) => ({ label: i.name, href: `/industries/${i.slug}/` })),
+  ...listed.filter((s) => serviceIds.includes(s.id)).map((s) => ({ label: s.data.title, href: `/services/${s.id}/` })),
+];
 const liveIsUrl = !!d.liveUrl && /^https?:\/\//.test(d.liveUrl);
 
 const meta = [
@@ -158,6 +167,28 @@ const meta = [
       </div>
     </div>
   </section>
+
+  <!-- Industry and service pages for this kind of work -->
+  {
+    relatedLinks.length > 0 && (
+      <section class="bg-cream px-5 pb-16 md:px-10 lg:px-16 lg:pb-[clamp(32px,6vh,96px)]">
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-4 border-t-2 border-espresso pt-8">
+          <h2 class="m-0 font-display text-[clamp(26px,min(3vw,4.4vh),40px)] leading-[1] font-extrabold tracking-[-0.03em] text-espresso">
+            Need something like this?
+          </h2>
+          <ul class="m-0 flex list-none flex-wrap gap-3 p-0">
+            {relatedLinks.map((r) => (
+              <li>
+                <a href={r.href} class="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-espresso px-5 text-[15px] font-semibold text-espresso no-underline hover:bg-espresso hover:text-cream">
+                  {r.label} &rarr;
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Client quote -->
   {

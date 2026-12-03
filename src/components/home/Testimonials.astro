@@ -1,16 +1,59 @@
 ---
 /**
- * Testimonials (CLAUDE.md 4.9, chat panel removed at the client's request): the title and the
- * animated testimonial cards, which use the full width on desktop.
+ * Testimonials: three client cards with a round badge sitting over the top edge, the middle
+ * card dropped lower. No star ratings: clients have not given any. The badge shows initials
+ * until a client photo is supplied.
  */
-import TestimonialCarousel from '../ui/TestimonialCarousel.astro';
+import Button from '../ui/Button.astro';
+import { testimonials } from '../../config/testimonials';
+
+const badges = { orange: 'bg-orange text-espresso', mustard: 'bg-mustard text-espresso', blue: 'bg-blue text-white' };
+// Straight apostrophes in the source quotes are shown curly.
+const curly = (text: string) => text.replace(/'/g, '’');
 ---
 
-<section class="bg-cream px-5 pt-[44px] pb-24 md:px-10 lg:px-16 lg:pt-[52px] lg:pb-[clamp(40px,7vh,128px)]">
-  <div class="mx-auto flex max-w-[1280px] flex-col gap-12 lg:gap-16">
-    <h2 class="m-0 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
-      Don’t take our word for it.
-    </h2>
-    <TestimonialCarousel />
+<section class="reviews bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(28px,4.4vh,96px)]">
+  <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-10 lg:gap-[clamp(18px,3.4vh,56px)]">
+    <div class="flex flex-col items-center gap-3 text-center">
+      <h2 class="m-0 text-balance font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
+        Don’t take our word for it.
+      </h2>
+      <p class="m-0 text-[17px] leading-normal text-espresso-soft sm:text-[19px]">What clients say about working with BizMeUp.</p>
+    </div>
+
+    <ul class="m-0 grid w-full list-none grid-cols-1 items-start gap-x-8 gap-y-8 p-0 lg:grid-cols-3">
+      {
+        testimonials.map((t, i) => (
+          <li class:list={['pt-11', i === 1 && 'lg:mt-8']}>
+            <figure class="relative m-0 flex flex-col items-center gap-3 rounded-[18px] bg-white px-6 pt-14 pb-7 text-center shadow-[var(--shadow-poster)]">
+              <span
+                aria-hidden="true"
+                class:list={['absolute -top-11 left-1/2 flex h-[88px] w-[88px] -translate-x-1/2 items-center justify-center rounded-full border-4 border-white font-display text-[30px] font-extrabold tracking-[-0.03em] shadow-[var(--shadow-poster)]', badges[t.tone]]}
+              >
+                {t.initials}
+              </span>
+              <figcaption class="flex flex-col gap-1">
+                <span class="text-[19px] font-bold text-espresso">{t.name}</span>
+                <span class="text-[14px] leading-snug text-muted">{t.role}</span>
+              </figcaption>
+              <blockquote class="m-0 text-[16px] leading-relaxed text-espresso-soft lg:text-[15px]">
+                “{curly(t.quote)}”
+              </blockquote>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+
+    <Button href="/work" variant="espresso">Read the case files</Button>
   </div>
 </section>
+
+<style>
+  /* A soft wash of the brand colours behind the cards */
+  .reviews {
+    background-image:
+      radial-gradient(ellipse 55% 70% at 0% 0%, rgba(244, 185, 66, 0.28), transparent 70%),
+      radial-gradient(ellipse 55% 70% at 100% 100%, rgba(231, 111, 81, 0.22), transparent 70%);
+  }
+</style>

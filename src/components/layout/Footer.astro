@@ -1,4 +1,8 @@
 ---
+/**
+ * Footer: brand block on the left, link groups that open on tap, contact details and a
+ * thin bottom bar. The groups are native <details>, so every link stays in the page.
+ */
 import { site, nav } from '../../config/site';
 import { getListedServices } from '../../lib/content';
 import Logo from '../ui/Logo.astro';
@@ -11,106 +15,93 @@ const socials = [
   { name: 'linkedin' as const, label: 'LinkedIn', url: site.linkedin.url },
 ];
 
-const industryLinks = nav.find((item) => item.label === 'Industries')?.children ?? [];
-
-const companyLinks = [
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Privacy', href: '/privacy' },
+const groups = [
+  { label: 'Services', links: services.map((s) => ({ label: s.data.title, href: `/services/${s.id}/` })) },
+  { label: 'Industries', links: nav.find((item) => item.label === 'Industries')?.children ?? [] },
+  {
+    label: 'Company',
+    links: [
+      { label: 'Work', href: '/work' },
+      { label: 'About', href: '/about' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
 ];
 
-const colTitle = 'm-0 mb-5 text-[13px] font-semibold tracking-[0.12em] text-espresso/60 uppercase';
-const colLink = 'text-[17px] text-espresso no-underline hover:underline';
+const link = 'text-cream no-underline hover:text-cream hover:underline';
+const heading = 'text-[18px] font-semibold text-cream';
 ---
 
-<footer class="border-t border-espresso/20 bg-white px-5 pt-16 pb-28 text-espresso md:px-10 md:pt-24 md:pb-24 lg:px-16">
-  <div class="mx-auto flex max-w-[1312px] flex-col gap-14">
-    <div class="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
-      <nav aria-label="Services" class="flex flex-col">
-        <h2 class={colTitle}>Services</h2>
-        <ul class="flex list-none flex-col gap-3 p-0">
+<footer class="bg-espresso px-5 pt-14 pb-28 text-cream md:px-10 md:pb-24 lg:px-16 lg:pt-[clamp(48px,8vh,80px)]">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-12">
+    <div class="flex flex-col gap-12 lg:flex-row lg:gap-10 xl:gap-20">
+      <div class="flex flex-col items-start gap-5 lg:w-[260px] lg:flex-none xl:w-[340px]">
+        <a href="/" class="inline-flex text-cream no-underline hover:text-cream" aria-label="BizMeUp home">
+          <Logo class="h-[34px] w-[206px]" decorative />
+        </a>
+        <p class="m-0 max-w-[360px] text-[16px] leading-relaxed text-cream/80">
+          BizMeUp builds websites, content and campaigns that make you impossible to miss.
+        </p>
+        <ul class="m-0 flex list-none gap-3 p-0">
           {
-            services.map((s) => (
+            socials.map((s) => (
               <li>
-                <a href={`/services/${s.id}/`} class={colLink}>
-                  {s.data.title}
+                <a
+                  href={s.url}
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream text-espresso transition-transform duration-200 hover:-translate-y-0.5 hover:text-espresso motion-reduce:transform-none"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`BizMeUp on ${s.label}`}
+                >
+                  <SocialIcon name={s.name} size={20} />
                 </a>
               </li>
             ))
           }
         </ul>
-      </nav>
+      </div>
 
-      <nav aria-label="Industries" class="flex flex-col">
-        <h2 class={colTitle}>Industries</h2>
-        <ul class="flex list-none flex-col gap-3 p-0">
-          {
-            industryLinks.map((item) => (
-              <li>
-                <a href={item.href} class={colLink}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+      <div class="grid min-w-0 flex-1 grid-cols-2 items-start gap-x-6 gap-y-6 lg:grid-cols-[1fr_1fr_1fr_auto]">
+        {
+          groups.map((group) => (
+            <nav aria-label={group.label} class="min-w-0">
+              <details class="group">
+                <summary class:list={[heading, 'flex min-h-11 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden']}>
+                  {group.label}
+                  <svg aria-hidden="true" class="flex-none transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 3.5 3 3 3-3" />
+                  </svg>
+                </summary>
+                <ul class="m-0 flex list-none flex-col gap-3 p-0 pt-2">
+                  {group.links.map((item) => (
+                    <li>
+                      <a href={item.href} class:list={[link, 'text-[15px] leading-snug text-cream/80']}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </nav>
+          ))
+        }
 
-      <nav aria-label="Company" class="flex flex-col">
-        <h2 class={colTitle}>Company</h2>
-        <ul class="flex list-none flex-col gap-3 p-0">
-          {
-            companyLinks.map((item) => (
-              <li>
-                <a href={item.href} class={colLink}>
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <address class="col-span-2 flex min-w-0 flex-col break-words not-italic lg:col-span-1">
-        <h2 class={colTitle}>Contact</h2>
-        <div class="flex flex-col gap-3">
-          <a href={`mailto:${site.email}`} class={colLink}>{site.email}</a>
-          <a href={site.phone.href} class={colLink}>{site.phone.label}</a>
-          <span class="text-[17px]">{site.location}</span>
-          <span class="-ml-2.5 mt-1 flex gap-1">
-            {
-              socials.map((s) =>
-                s.url ? (
-                  <a
-                    href={s.url}
-                    class="inline-flex h-11 w-11 items-center justify-center text-espresso transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
-                    target="_blank"
-                    rel="noopener"
-                    aria-label={`BizMeUp on ${s.label}`}
-                  >
-                    <SocialIcon name={s.name} />
-                  </a>
-                ) : (
-                  <span class="inline-flex h-11 w-11 items-center justify-center text-espresso" role="img" aria-label={`${s.label} (link coming soon)`}>
-                    <SocialIcon name={s.name} />
-                  </span>
-                ),
-              )
-            }
-          </span>
-        </div>
-      </address>
+        <address class="col-span-2 flex min-w-0 flex-col break-words not-italic lg:col-span-1">
+          <h2 class:list={[heading, 'm-0 flex min-h-11 items-center font-body']}>Contact</h2>
+          <div class="flex flex-col gap-3 pt-2 text-[15px]">
+            <a href={`mailto:${site.email}`} class={link}>{site.email}</a>
+            <a href={site.phone.href} class={link}>{site.phone.label}</a>
+            <span class="text-cream/80">{site.location}</span>
+          </div>
+        </address>
+      </div>
     </div>
 
-    <div class="text-espresso">
-      <Logo class="w-full" decorative />
-    </div>
-
-    <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <span class="text-lg font-semibold text-espresso">{site.tagline}</span>
-      <span class="text-sm text-espresso/80">© {year} BizMeUp</span>
+    <div class="flex flex-col gap-3 border-t border-cream/20 pt-6 text-sm text-cream/80 md:flex-row md:items-center md:justify-between">
+      <span>© {year} BizMeUp</span>
+      <span class="font-semibold text-cream">{site.tagline}</span>
+      <a href="/privacy" class={link}>Privacy Policy</a>
     </div>
   </div>
 </footer>
