@@ -69,7 +69,7 @@ export function serviceSchema(service: Service, base?: URL) {
     name: d.title,
     serviceType: d.title,
     description: d.shortDescription,
-    url: abs(`/services/${service.id}`, base),
+    url: abs(`/services/${service.id}/`, base),
     provider: { '@id': abs('/#business', base) },
     areaServed: [
       { '@type': 'City', name: 'Mohali' },

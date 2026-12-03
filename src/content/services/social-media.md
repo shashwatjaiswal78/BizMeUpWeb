@@ -1,18 +1,16 @@
 ---
-title: "Social media"
+title: "Social Media Management"
 slug: "social-media"
 posterHeadline: "Scroll-stoppers, on schedule."
-shortDescription: "Content, captions and community management that keep your brand showing up every week."
+shortDescription: "Strategic content creation and social media management to build brand visibility, engagement and recognition."
 intro:
   - "Your audience is already scrolling. The job is to give them a reason to stop."
-  - "We create and manage social content that makes your brand consistently visible, relevant and worth following."
+  - "Strategy and content planning come first, then we create, publish and report. Every package lists exactly what you get."
 posterColor: "mustard"
-# startingPrice: "[Starting price]"
-# priceShort: "[₹XK]"
 order: 2
-seoTitle: "Social media in Mohali and Chandigarh | BizMeUp"
-seoDescription: "Content, captions and community management that keep your brand showing up every week."
-caseTags: ["Social media"]
+seoTitle: "Social Media Management Agency | BizMeUp"
+seoDescription: "Social media strategy, reels, posts, stories, shoots and monthly reporting. Packages from ₹18,000 a month with clear deliverables."
+caseTags: ["Social media", "Content strategy"]
 processTitle: "How social media happens."
 processSteps:
   - title: "Learn."
@@ -24,15 +22,23 @@ processSteps:
   - title: "Review."
     text: "Monthly report on reach, saves and enquiries so we double down on what is working."
 whatYouGet:
-  - { title: "Content Strategy", text: "A clear social strategy based on your audience, positioning, competitors and business goals." }
-  - { title: "Content Calendar", text: "A structured monthly calendar so you always know what is going out, when and why." }
-  - { title: "Creative Production", text: "Reels, carousels, static posts, stories and other platform-native content designed to get attention." }
-  - { title: "Captions & Copywriting", text: "Sharp, on-brand copy that complements the creative and gives people a reason to engage." }
-  - { title: "Publishing & Scheduling", text: "We keep your channels active and consistent with planned scheduling and publishing." }
-  - { title: "Community Management", text: "Comments, messages and audience interactions handled so your brand doesn’t leave people hanging." }
+  - { title: "Social media strategy", text: "Who you are talking to, what you should say and why." }
+  - { title: "Content planning", text: "A calendar showing what goes out and when." }
+  - { title: "Reels and video", text: "Short-form video planned, shot and edited." }
+  - { title: "Static and carousel posts", text: "Designed in your brand’s style." }
+  - { title: "Stories", text: "Regular, lighter updates between posts." }
+  - { title: "Captions and hashtags", text: "Written for your brand, not copied across accounts." }
+  - { title: "Content shoots", text: "Shoot days as listed in your package." }
+  - { title: "Scheduling and publishing", text: "Posted for you on the agreed dates." }
+  - { title: "Monthly performance report", text: "What was published and how it performed." }
 faqs:
-  - { question: "Which platforms do you manage?", answer: "Primarily Instagram, Facebook and LinkedIn. We can also support YouTube and other platforms depending on your audience and goals." }
-  - { question: "How many posts do you create each month?", answer: "It depends on the package and strategy. We build the content volume around what your brand actually needs rather than posting just for the sake of it." }
-  - { question: "Do you create Reels?", answer: "Yes. Reels and short-form video are an important part of most social strategies today, and we can handle concepts, scripts, editing and publishing." }
-  - { question: "Do I need to provide the content?", answer: "Not necessarily. We can work with existing brand assets, create graphics and coordinate shoots or content collection when required." }
+  - { question: "How much content do I get each month?", answer: "Starter: 4 reels, 4 static or carousel posts, 8 stories and 1 shoot day. Growth: 6 reels, 6 posts, 10 stories and 1 shoot day. Premium: 10 reels, 8 posts, 15 stories and up to 2 shoot days." }
+  - { question: "Is there a quarterly price?", answer: "Yes, prepaid for 3 months: Starter ₹48,000, Growth ₹81,000, Premium ₹1,20,000." }
+  - { question: "Is advertising included?", answer: "No. Meta and Google Ads management and the advertising budget are separate." }
+  - { question: "Which platforms do you manage?", answer: "Primarily Instagram, Facebook and LinkedIn. We confirm the platforms for your package before starting." }
+  - { question: "What if I need more than my package?", answer: "Additional reel editing is ₹2,000, an additional static post ₹700 and an additional shoot day ₹6,000." }
+headline: "Build a Brand People Remember."
+primary: true
+startingPrice: "₹18,000/month"
+priceShort: "₹18,000/month"
 ---

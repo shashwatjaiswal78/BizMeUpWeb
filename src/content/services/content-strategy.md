@@ -7,11 +7,9 @@ intro:
   - "Posting more isn’t a strategy."
   - "We build content systems around your customers, your positioning and the things you actually want your marketing to achieve."
 posterColor: "blue"
-# startingPrice: "[Starting price]"
-# priceShort: "[₹XK]"
-order: 3
-seoTitle: "Content strategy in Mohali and Chandigarh | BizMeUp"
-seoDescription: "A clear content plan built around your customers, your goals and what actually gets saved and shared."
+order: 7
+seoTitle: "Content Strategy Consulting | BizMeUp"
+seoDescription: "Custom content strategy consulting. Content planning is also part of our social media management packages."
 caseTags: ["Content strategy"]
 processTitle: "How a content plan happens."
 processSteps:
@@ -35,4 +33,8 @@ faqs:
   - { question: "Do you create the content too?", answer: "Yes. Strategy can be delivered independently or combined with our social media and creative services for end-to-end execution." }
   - { question: "How often should a brand publish content?", answer: "There isn’t one universal number. We recommend a sustainable publishing frequency based on your audience, platform and available resources." }
   - { question: "Can you create a strategy for a new brand?", answer: "Absolutely. In fact, strategy is especially valuable before launching because it helps establish your positioning, voice and content direction from day one." }
+headline: "Plans, Not Random Posts."
+listed: false
+notes:
+  - "Content planning is included in our social media packages. Standalone consulting is quoted separately."
 ---

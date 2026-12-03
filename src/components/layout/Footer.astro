@@ -1,11 +1,11 @@
 ---
 import { site } from '../../config/site';
-import { getServices } from '../../lib/content';
+import { getListedServices } from '../../lib/content';
 import Logo from '../ui/Logo.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
 
 const year = new Date().getFullYear();
-const services = await getServices();
+const services = await getListedServices();
 const socials = [
   { name: 'instagram' as const, label: 'Instagram', url: site.instagram.url },
   { name: 'linkedin' as const, label: 'LinkedIn', url: site.linkedin.url },
@@ -32,7 +32,7 @@ const colLink = 'text-[17px] text-espresso no-underline hover:underline';
           {
             services.map((s) => (
               <li>
-                <a href={`/services/${s.id}`} class={colLink}>
+                <a href={`/services/${s.id}/`} class={colLink}>
                   {s.data.title}
                 </a>
               </li>

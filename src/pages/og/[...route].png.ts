@@ -9,6 +9,7 @@ export const getStaticPaths = (async () => {
     { route: 'about', card: { tone: 'cream', kicker: 'About BizMeUp', headline: 'Turning Business Challenges into Success Stories' } },
     { route: 'contact', card: { tone: 'orange', kicker: 'Get a free visibility audit', headline: 'Ready to be seen?' } },
     { route: 'work', card: { tone: 'cream', kicker: 'Real businesses. Real problems. Lights on.', headline: 'The Case Files.' } },
+    { route: 'services', card: { tone: 'cream', kicker: 'Services', headline: 'Everything Your Business Needs to Build a Stronger Digital Presence.' } },
     { route: 'blog', card: { tone: 'cream', kicker: 'Blog', headline: 'The BizMeUp blog.' } },
     ...services.map((s) => ({
       route: `services/${s.id}`,

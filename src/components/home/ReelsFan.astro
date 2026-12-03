@@ -6,6 +6,12 @@
 import CardFanCarousel from '../ui/CardFanCarousel.astro';
 import Button from '../ui/Button.astro';
 import { resolvedReels } from '../../config/reels';
+
+interface Props {
+  showLink?: boolean;
+}
+
+const { showLink = true } = Astro.props;
 ---
 
 <section class="overflow-hidden bg-cream px-5 py-16 text-espresso md:px-10 lg:px-16 lg:py-20">
@@ -20,7 +26,11 @@ import { resolvedReels } from '../../config/reels';
     <CardFanCarousel cards={resolvedReels} label="Reels we’ve made for clients" />
   </div>
 
-  <div class="mt-6 flex justify-center">
-    <Button href="/services/social-media/" variant="espresso" size="sm">See our social work</Button>
-  </div>
+  {
+    showLink && (
+      <div class="mt-6 flex justify-center">
+        <Button href="/services/social-media/" variant="espresso" size="sm">See our social work</Button>
+      </div>
+    )
+  }
 </section>

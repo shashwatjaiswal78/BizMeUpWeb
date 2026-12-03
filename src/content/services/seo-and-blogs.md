@@ -1,38 +1,42 @@
 ---
-title: "SEO and blogs"
+title: "SEO & Content Marketing"
 slug: "seo-and-blogs"
-posterHeadline: "Page 1, not page 4."
-shortDescription: "Search-friendly sites and regular blogs so customers find you when they’re already looking."
+posterHeadline: "Be there when they search."
+shortDescription: "Improve your website’s search visibility through technical optimisation, relevant content and ongoing SEO efforts."
 intro:
   - "The best time to be discovered is when someone is already looking."
   - "We combine technical SEO, keyword strategy and useful content to help your website become more visible to the people actively searching for what you offer."
 posterColor: "espresso"
-# startingPrice: "[Starting price]"
-# priceShort: "[₹XK]"
-order: 5
-seoTitle: "SEO and blogs in Mohali and Chandigarh | BizMeUp"
-seoDescription: "Search-friendly sites and regular blogs so customers find you when they’re already looking."
+order: 4
+seoTitle: "SEO and Content Marketing Services | BizMeUp"
+seoDescription: "Website, on-page, technical and local SEO, keyword research and SEO blog writing. One-time setup and ongoing retainers explained."
 caseTags: ["SEO", "Blogs"]
-processTitle: "How page 1 happens."
+processTitle: "How SEO work happens."
 processSteps:
   - title: "Audit."
     text: "Technical SEO check, keyword gaps and a full list of what is holding your pages back."
   - title: "Fix."
-    text: "On-page fixes, meta updates and site speed improvements done in the first two weeks."
+    text: "On-page fixes, meta updates and speed improvements, in order of priority."
   - title: "Write."
     text: "Regular blog posts targeting the exact searches your customers are already making."
   - title: "Track."
-    text: "Monthly rankings report so you can see the climb and know what is driving it."
+    text: "A monthly report on rankings, traffic and clicks, including what did not move."
 whatYouGet:
-  - { title: "SEO Audit", text: "We identify technical, content and on-page issues that could be limiting your visibility." }
-  - { title: "Keyword Research", text: "We find the search terms your potential customers are actually using and prioritise opportunities worth targeting." }
-  - { title: "On-Page SEO", text: "Optimised page titles, headings, content structure, internal links and other on-page elements." }
-  - { title: "SEO Content Strategy", text: "A roadmap of topics designed around search intent, customer questions and commercial opportunities." }
-  - { title: "SEO Blogs", text: "Well-researched, search-friendly articles that provide genuine value while building your site’s authority." }
-  - { title: "Performance Reporting", text: "Regular tracking of rankings, organic traffic, clicks and other key SEO metrics." }
+  - { title: "Website SEO", text: "A review of how your site can be found and understood." }
+  - { title: "On-page SEO", text: "Titles, headings, content structure and internal links." }
+  - { title: "Technical SEO", text: "Indexing, speed, mobile and structural issues." }
+  - { title: "Local SEO", text: "Information and pages that help nearby customers find you." }
+  - { title: "Keyword research", text: "The searches worth targeting for your business." }
+  - { title: "Content optimisation", text: "Existing pages rewritten to answer what people search." }
+  - { title: "SEO blog writing", text: "Useful articles, priced per set of 2 or 4." }
 faqs:
-  - { question: "How long does SEO take to work?", answer: "SEO is a long-term channel. Some improvements can happen within weeks, but meaningful organic growth typically takes several months." }
-  - { question: "Do you guarantee Google rankings?", answer: "No. Search rankings depend on many factors outside anyone’s control. We focus on building the right technical and content foundations and improving performance over time." }
-  - { question: "Do you write the blogs?", answer: "Yes. We can handle research, topic selection, writing, SEO optimisation and publishing." }
-  - { question: "Can SEO help a new website?", answer: "Absolutely. Starting with SEO from the beginning helps build the right site structure and content foundation instead of trying to fix everything later." }
+  - { question: "What is the difference between one-time setup and a retainer?", answer: "One-time setup fixes the foundations once: page titles, structure, technical basics and tracking. A retainer is monthly work: content, optimisation, monitoring and reporting. Setup is quoted separately, and website SEO retainers start at ₹4,999 a month." }
+  - { question: "Is SEO included with a new website?", answer: "Basic on-page SEO is included with our websites. Ongoing SEO is a separate retainer." }
+  - { question: "Do you guarantee rankings or traffic?", answer: "No. Rankings and traffic depend on many things outside anyone’s control. We do the work and report honestly." }
+  - { question: "How long does SEO take?", answer: "It is a long-term effort. Expect months rather than weeks before judging it." }
+headline: "Get Found When Customers Are Searching."
+startingPrice: "₹4,999/month"
+priceShort: "₹4,999/month"
+notes:
+  - "We do not guarantee rankings or traffic. One-time SEO setup is quoted separately from monthly retainers."
 ---

@@ -1,17 +1,15 @@
 ---
-title: "Performance marketing"
+title: "Performance Marketing"
 slug: "performance-marketing"
-posterHeadline: "Put ₹1 in. Get more out."
-shortDescription: "Meta and Google ads that are tracked, tested and scaled on what makes money."
+posterHeadline: "Every rupee, accounted for."
+shortDescription: "Reach relevant audiences through strategically managed Meta and Google advertising campaigns."
 intro:
-  - "Ads don’t need more money. They need better decisions."
-  - "We run Meta and Google campaigns built around testing, tracking and optimisation, so you know where your money is going and what it’s bringing back."
+  - "Ads don’t only need more money. They need better decisions."
+  - "We plan, run and refine Meta and Google campaigns, and show you where the budget went."
 posterColor: "white"
-# startingPrice: "[Starting price]"
-# priceShort: "[₹XK]"
-order: 4
-seoTitle: "Performance marketing in Mohali and Chandigarh | BizMeUp"
-seoDescription: "Meta and Google ads that are tracked, tested and scaled on what makes money."
+order: 5
+seoTitle: "Meta Ads and Google Ads Management | BizMeUp"
+seoDescription: "Meta and Google Ads planning, targeting, optimisation and reporting. Management fees from ₹5,000 a month, ad budget separate."
 caseTags: ["Meta ads", "Google ads", "Performance marketing"]
 processTitle: "How a campaign happens."
 processSteps:
@@ -24,15 +22,21 @@ processSteps:
   - title: "Scale."
     text: "Weekly optimisation: kill what is not working, increase budget on what is."
 whatYouGet:
-  - { title: "Campaign Strategy", text: "We define your audience, offer, funnel, budget and campaign objectives before spending begins." }
-  - { title: "Meta & Google Ads", text: "Campaigns built and managed across the platforms most relevant to your customers." }
-  - { title: "Creative Testing", text: "We test different hooks, formats, messages and creatives to find what gets attention and drives action." }
-  - { title: "Audience & Funnel Optimisation", text: "From targeting to landing pages, we identify where potential customers are dropping off." }
-  - { title: "Tracking & Analytics", text: "Conversion tracking and performance dashboards that show what’s actually happening with your campaigns." }
-  - { title: "Continuous Optimisation", text: "Budgets, audiences, creatives and campaigns are regularly analysed and adjusted based on performance." }
+  - { title: "Meta Ads management", text: "Campaigns on Instagram and Facebook." }
+  - { title: "Google Ads management", text: "Search and other Google campaigns." }
+  - { title: "Campaign planning", text: "Goal, offer, budget and structure agreed before spending." }
+  - { title: "Audience targeting", text: "Who should see it, and where." }
+  - { title: "Ad creative coordination", text: "Creative briefs and assets organised for testing." }
+  - { title: "Campaign optimisation", text: "Regular changes based on what the data shows." }
+  - { title: "Performance reporting", text: "Spend, reach, clicks and enquiries where tracked." }
 faqs:
-  - { question: "What kind of businesses do you run ads for?", answer: "We work with businesses that have a clear product, service or offer and want to generate measurable leads, sales or enquiries." }
-  - { question: "How much should I spend on ads?", answer: "There is no universal number. Your budget depends on your industry, average order value, customer acquisition cost and growth target. We can help determine a sensible starting point." }
-  - { question: "How quickly will I see results?", answer: "Initial data can come in within days, but meaningful optimisation usually takes several weeks of testing and learning." }
-  - { question: "Do you guarantee leads or sales?", answer: "No legitimate agency can guarantee a specific result from advertising. What we can guarantee is a structured testing process, transparent reporting and continuous optimisation based on the data." }
+  - { question: "Is the ad budget included in your fee?", answer: "No. Our management fee (from ₹5,000 a month for each of Meta or Google) is separate from the advertising budget you pay to the platform." }
+  - { question: "How much should I spend on ads?", answer: "It depends on your industry, offer and goal. We suggest a sensible starting point after looking at your business." }
+  - { question: "Do you guarantee leads, sales or returns?", answer: "No. We cannot promise a return on investment, a number of leads or sales. We run a structured testing process and report what happens." }
+  - { question: "How soon will I see data?", answer: "Early data arrives within days. Useful optimisation usually needs a few weeks." }
+headline: "Make Every Campaign Count."
+startingPrice: "₹5,000/month"
+priceShort: "₹5,000/month"
+notes:
+  - "Management fees are separate from your advertising budget. No return on investment, leads or sales are guaranteed."
 ---

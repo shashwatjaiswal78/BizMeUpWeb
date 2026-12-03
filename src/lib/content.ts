@@ -8,6 +8,11 @@ export async function getServices() {
   return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** The services shown in navigation and listings. */
+export async function getListedServices() {
+  return (await getServices()).filter((s) => s.data.listed);
+}
+
 export async function getCaseStudies(filter?: (c: CaseStudy) => boolean) {
   const all = (await getCollection('case-studies')).sort((a, b) => a.data.order - b.data.order);
   return filter ? all.filter(filter) : all;

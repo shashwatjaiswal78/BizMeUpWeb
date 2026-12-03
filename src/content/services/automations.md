@@ -1,17 +1,15 @@
 ---
-title: "Automations"
+title: "Marketing Automation"
 slug: "automations"
 posterHeadline: "Robots doing your boring stuff."
-shortDescription: "Lead capture, follow-ups and reporting on autopilot, so nothing slips through."
+shortDescription: "Simplify lead capture, communication and repetitive business processes through suitable automation solutions."
 intro:
-  - "Your team shouldn’t spend hours doing work that software can handle in seconds."
-  - "We build practical automations that capture leads, trigger follow-ups, organise information and keep repetitive marketing tasks moving automatically."
+  - "A custom service for teams losing time, or enquiries, to manual steps."
+  - "We look at how you work now and automate what your tools can reliably support."
 posterColor: "white"
-# startingPrice: "[Starting price]"
-# priceShort: "[₹XK]"
 order: 6
-seoTitle: "Automations in Mohali and Chandigarh | BizMeUp"
-seoDescription: "Lead capture, follow-ups and reporting on autopilot, so nothing slips through."
+seoTitle: "Marketing Automation Services | BizMeUp"
+seoDescription: "Custom automation for lead capture, enquiry notifications, WhatsApp communication, CRM connections and follow-ups."
 caseTags: ["Automations", "Lead capture"]
 processTitle: "How an automation happens."
 processSteps:
@@ -24,15 +22,16 @@ processSteps:
   - title: "Hand over."
     text: "A walkthrough so your team knows what runs automatically and how to change it later."
 whatYouGet:
-  - { title: "Lead Capture Systems", text: "Automatically collect, organise and route leads from your website, forms and campaigns." }
-  - { title: "Automated Follow-Ups", text: "Make sure potential customers receive timely follow-ups without someone having to remember every enquiry." }
-  - { title: "CRM Workflows", text: "Automatically move leads, update records and trigger actions based on customer behaviour." }
-  - { title: "Reporting Automation", text: "Bring data from different platforms together so your team spends less time building spreadsheets and reports." }
-  - { title: "AI-Powered Workflows", text: "Use AI for practical tasks such as content processing, lead qualification, responses, summaries and internal workflows." }
-  - { title: "Custom Integrations", text: "Connect the tools your business already uses so information moves between systems without manual copying and pasting." }
+  - { title: "Lead capture workflows", text: "Enquiries from your website and forms collected in one place." }
+  - { title: "Enquiry notifications", text: "The right person told when a new enquiry arrives." }
+  - { title: "WhatsApp communication workflows", text: "Planned within what WhatsApp’s business tools allow." }
+  - { title: "CRM connections", text: "Where your CRM offers a supported way to connect." }
+  - { title: "Follow-up automation", text: "Reminders and follow-ups so enquiries are not forgotten." }
 faqs:
-  - { question: "What can you automate?", answer: "Almost any repetitive, rule-based workflow. Common examples include lead capture, follow-ups, CRM updates, reporting, notifications and internal admin." }
-  - { question: "Will automation replace my team?", answer: "The goal isn’t to replace people. It’s to remove repetitive work so your team can spend more time on customers, strategy and work that actually requires a human." }
-  - { question: "Can you automate my existing tools?", answer: "Usually, yes. We can work with the tools your business already uses and connect them where integrations are available." }
-  - { question: "Can you build custom AI automations?", answer: "Yes. We can combine AI with automation tools to create workflows tailored to your specific business process rather than forcing you into a generic solution." }
+  - { question: "What can be automated?", answer: "Usually repetitive, rule-based steps such as lead capture, notifications, follow-ups and record updates. We confirm what is possible after reviewing your tools." }
+  - { question: "Can you connect my existing software?", answer: "It depends on what the software supports. We check this before quoting and tell you if something cannot be done." }
+  - { question: "What does it cost?", answer: "It is quoted per project. Paid tools and platform charges are separate." }
+headline: "Let the Repetitive Work Run Itself."
+notes:
+  - "Custom quote. Integrations depend on what your tools and platforms support."
 ---

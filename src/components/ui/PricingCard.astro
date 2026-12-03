@@ -1,0 +1,53 @@
+---
+/** One package: name, price, what is included and an enquiry button. No checkout. */
+import Button from './Button.astro';
+import { enquireHref } from '../../config/site';
+import type { Plan } from '../../config/pricing';
+
+interface Props {
+  plan: Plan;
+  quarterly?: string;
+  headingLevel?: 'h2' | 'h3' | 'h4';
+  /** Name sent to the contact form, if different from the plan name */
+  interest?: string;
+}
+
+const { plan, quarterly, headingLevel: Heading = 'h3', interest = plan.name } = Astro.props;
+---
+
+<article
+  id={plan.id}
+  class:list={[
+    'flex h-full flex-col gap-5 rounded-[8px] p-7 shadow-[var(--shadow-poster)]',
+    plan.featured ? 'bg-espresso text-cream' : 'bg-white text-espresso',
+  ]}
+>
+  <div class="flex flex-col gap-2">
+    {plan.featured && <span class="self-start rounded-full bg-mustard px-3.5 py-1.5 text-[13px] font-semibold text-espresso">Recommended</span>}
+    <Heading class:list={['m-0 font-display text-[28px] leading-[1.05] font-extrabold tracking-[-0.02em]', plan.featured ? 'text-cream' : 'text-espresso']}>
+      {plan.name}
+    </Heading>
+    {plan.summary && <p class="m-0 text-base leading-normal">{plan.summary}</p>}
+  </div>
+  <p class="m-0 flex flex-wrap items-baseline gap-x-2">
+    <span class="font-display text-[44px] leading-none font-extrabold tracking-[-0.035em]">{plan.price}</span>
+    <span class="text-base font-semibold">{plan.unit}</span>
+  </p>
+  <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-base leading-snug">
+    {
+      plan.features.map((f) => (
+        <li class="flex items-start gap-2.5">
+          <svg aria-hidden="true" class:list={['mt-0.5 h-4 w-4 flex-none', plan.featured ? 'text-mustard' : 'text-orange-deep']} viewBox="0 0 16 16" fill="currentColor">
+            <path d="M13.5 3.5 6 11 2.5 7.5l-1 1L6 13l8.5-8.5z" />
+          </svg>
+          {f}
+        </li>
+      ))
+    }
+  </ul>
+  {quarterly && <p class="m-0 rounded-[8px] bg-cream px-4 py-3 text-[15px] font-semibold text-espresso">Quarterly prepaid: {quarterly}</p>}
+  {plan.note && <p class="m-0 text-sm leading-normal">{plan.note}</p>}
+  <Button href={enquireHref(interest)} variant={plan.featured ? 'cream' : 'espresso'} size="sm" class="mt-auto">
+    Enquire Now<span class="sr-only">: {plan.name}</span>
+  </Button>
+</article>

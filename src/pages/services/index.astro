@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import ServiceCards from '../../components/ui/ServiceCards.astro';
+import Button from '../../components/ui/Button.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services' }];
+---
+
+<BaseLayout
+  title="Digital Presence Services | BizMeUp"
+  description="Website design and development, social media management, Google Business Profile management, SEO, performance marketing and automation."
+  image="/og/services.png"
+  breadcrumbs={crumbs}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Everything Your Business Needs to Build a Stronger Digital Presence."
+    intro="Start with the three that get you found and chosen: your website, your social media and your Google Business Profile. Add the rest when it helps."
+  >
+    <Button slot="actions" href="/contact/">Book my audit</Button>
+    <Button slot="actions" href="/work/" variant="outline">See our work</Button>
+  </PageHero>
+
+  <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-32">
+    <div class="mx-auto max-w-[1280px]">
+      <ServiceCards headingLevel="h2" />
+      <p class="m-0 mt-10 text-[17px]">
+        Need only a content plan? We also offer <a href="/services/content-strategy/">content strategy as custom consulting</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

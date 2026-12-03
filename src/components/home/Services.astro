@@ -1,35 +1,6 @@
 ---
-/**
- * Homepage services section: three primary services as large coloured cards,
- * the other three as quieter white cards.
- */
-import Tape from '../ui/Tape.astro';
-import Sticker from '../ui/Sticker.astro';
-
-const services = [
-  { id: 'websites', title: 'Website Design & Development', primary: true, text: 'Professional, responsive websites that showcase your business, build credibility and make it easier for customers to take action.' },
-  { id: 'social-media', title: 'Social Media Management', primary: true, text: 'Strategic content creation and social media management to build brand visibility, engagement and recognition.' },
-  { id: 'google-business-profile-management', title: 'Google Business Profile Management', primary: true, text: 'Optimise and manage your Google Business Profile to improve local discovery and help customers find essential business information.' },
-  { id: 'seo-and-blogs', title: 'SEO & Content Marketing', primary: false, text: 'Improve your website’s search visibility through technical optimisation, relevant content and ongoing SEO efforts.' },
-  { id: 'performance-marketing', title: 'Performance Marketing', primary: false, text: 'Reach relevant audiences through strategically managed Meta and Google advertising campaigns.' },
-  { id: 'automations', title: 'Marketing Automation', primary: false, text: 'Simplify lead capture, communication and repetitive business processes through suitable automation solutions.' },
-];
-const primary = services.filter((s) => s.primary);
-const secondary = services.filter((s) => !s.primary);
-const icons: Record<string, string> = {
-  websites: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h6M7 17h10"/>',
-  'social-media': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/>',
-  'google-business-profile-management': '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-  'seo-and-blogs': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 11l2 2 3.5-4"/>',
-  'performance-marketing': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
-  automations: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 3v5h5M4 13a8 8 0 0 0 14.5 4.5L20 16M20 21v-5h-5"/>',
-};
-
-const looks: Record<string, { card: string; icon: string; tape: string; rotate: number }> = {
-  websites: { card: 'bg-orange text-espresso', icon: 'bg-cream text-espresso', tape: 'rgba(253,246,236,0.75)', rotate: -1 },
-  'social-media': { card: 'bg-mustard text-espresso', icon: 'bg-cream text-espresso', tape: 'rgba(255,255,255,0.6)', rotate: 1 },
-  'google-business-profile-management': { card: 'bg-blue text-white', icon: 'bg-cream text-espresso', tape: 'rgba(253,246,236,0.7)', rotate: -1 },
-};
+/** Homepage services section: heading plus the six service cards used on /services/. */
+import ServiceCards from '../ui/ServiceCards.astro';
 ---
 
 <section id="services" class="bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-24">
@@ -37,65 +8,6 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
     <h2 class="m-0 max-w-[1000px] text-balance font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
       Everything Your Business Needs to Build a Stronger Digital Presence.
     </h2>
-    <div class="flex flex-col gap-9">
-      <ul class="m-0 grid list-none grid-cols-1 gap-9 p-0 lg:grid-cols-3 lg:gap-7">
-        {
-          primary.map((s) => (
-            <li
-              class:list={['service-card relative flex flex-col items-start gap-5 rounded-[6px] p-8 shadow-[var(--shadow-poster)] lg:min-h-[400px]', looks[s.id]?.card]}
-              style={`--r:${looks[s.id]?.rotate ?? 0}deg`}
-            >
-              <Tape color={looks[s.id]?.tape ?? 'rgba(255,255,255,0.6)'} rotate={-3} style="top:-12px;left:34px" />
-              <div class="@container flex w-full items-center justify-between gap-3">
-                <span aria-hidden="true" class:list={['inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full', looks[s.id]?.icon]}>
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
-                </span>
-                {s.id === 'websites' && (
-                  <Sticker shape="pill" tone="espresso" rotate={0} class="shrink-0 whitespace-nowrap @max-[260px]:px-3 @max-[260px]:text-[15px]">
-                    Starting ₹6,999
-                  </Sticker>
-                )}
-              </div>
-              <h3 class="m-0 font-display text-[clamp(30px,2.8vw,40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.title}</h3>
-              <p class="m-0 text-[17px] leading-normal">{s.text}</p>
-              <a href={`/services/${s.id}/`} class="mt-auto text-[17px] font-semibold text-inherit underline underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:text-inherit">
-                View service<span class="sr-only">: {s.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="m-0 grid list-none grid-cols-1 gap-7 p-0 md:grid-cols-3">
-        {
-          secondary.map((s) => (
-            <li class="service-card relative flex flex-col items-start gap-3.5 rounded-[6px] bg-white p-6 text-espresso shadow-[var(--shadow-poster)]">
-              <span aria-hidden="true" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
-              </span>
-              <h3 class="m-0 font-display text-[24px] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.title}</h3>
-              <p class="m-0 text-base leading-normal text-espresso-soft">{s.text}</p>
-              <a href={`/services/${s.id}/`} class="mt-auto text-base font-semibold text-orange-deep after:absolute after:inset-0 after:content-['']">
-                View service<span class="sr-only">: {s.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <ServiceCards />
   </div>
 </section>
-
-<style>
-  .service-card {
-    transform: rotate(var(--r, 0deg));
-    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .service-card:hover {
-    transform: rotate(0deg) translateY(-6px);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .service-card:hover {
-      transform: rotate(var(--r, 0deg));
-    }
-  }
-</style>

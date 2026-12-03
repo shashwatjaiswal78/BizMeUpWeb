@@ -1,0 +1,54 @@
+---
+/** The price block on a service page. Renders nothing for custom-quoted services. */
+import PricingCard from './PricingCard.astro';
+import PriceRows from './PriceRows.astro';
+import { websitePlans, websiteNote, socialPlans, gbpPlan, gbpSetup, seoExtras, adsExtras, thirdPartyNote } from '../../config/pricing';
+
+interface Props {
+  service: string;
+}
+
+const { service } = Astro.props;
+const priced = ['websites', 'social-media', 'google-business-profile-management', 'seo-and-blogs', 'performance-marketing'];
+---
+
+{
+  priced.includes(service) && (
+    <section class="bg-white px-5 py-16 md:px-10 lg:px-16 lg:py-24">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-start gap-8">
+        <h2 class="m-0 font-display text-[clamp(36px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
+          What it costs.
+        </h2>
+
+        {service === 'websites' && (
+          <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {websitePlans.map((plan) => <li><PricingCard plan={plan} /></li>)}
+          </ul>
+        )}
+        {service === 'social-media' && (
+          <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 lg:grid-cols-3">
+            {socialPlans.map((plan) => <li><PricingCard plan={plan} quarterly={plan.quarterly} interest={`Social media: ${plan.name}`} /></li>)}
+          </ul>
+        )}
+        {service === 'google-business-profile-management' && (
+          <div class="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-2">
+            <PricingCard plan={gbpPlan} />
+            <PriceRows rows={gbpSetup} />
+          </div>
+        )}
+        {service === 'seo-and-blogs' && (
+          <div class="w-full">
+            <PriceRows rows={[...seoExtras, { name: 'One-time website SEO setup', price: 'Quoted', unit: 'separately' }]} />
+          </div>
+        )}
+        {service === 'performance-marketing' && (
+          <div class="w-full">
+            <PriceRows rows={adsExtras} />
+          </div>
+        )}
+
+        <p class="m-0 max-w-[900px] text-[17px] leading-normal">{service === 'websites' ? websiteNote : thirdPartyNote}</p>
+      </div>
+    </section>
+  )
+}

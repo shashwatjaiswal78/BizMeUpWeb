@@ -16,8 +16,19 @@ export const site = {
   whatsappMessage: "Hi BizMeUp, I’d like a free visibility audit.",
 };
 
-export const nav = [
-  { label: 'Services', href: '/#services' },
+export const nav: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
+  {
+    label: 'Services',
+    href: '/services/',
+    children: [
+      { label: 'Website Design & Development', href: '/services/websites/' },
+      { label: 'Social Media Management', href: '/services/social-media/' },
+      { label: 'Google Business Profile Management', href: '/services/google-business-profile-management/' },
+      { label: 'SEO & Content Marketing', href: '/services/seo-and-blogs/' },
+      { label: 'Performance Marketing', href: '/services/performance-marketing/' },
+      { label: 'Marketing Automation', href: '/services/automations/' },
+    ],
+  },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
@@ -30,3 +41,6 @@ export const auditHref = '/#audit';
 export function whatsappUrl(message: string = site.whatsappMessage): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
+
+/** "Enquire Now" on a package or service: a WhatsApp message naming what they asked about. */
+export const enquireHref = (interest: string) => whatsappUrl(`Hi BizMeUp, I’d like to enquire about: ${interest}.`);

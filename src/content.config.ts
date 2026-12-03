@@ -49,9 +49,11 @@ const services = defineCollection({
     headline: z.string().optional(),
     posterHeadline: z.string(),
     shortDescription: z.string(),
-    /** Price list shown on the service page */
-    prices: z.array(z.object({ name: z.string(), price: z.string(), unit: z.string() })).default([]),
-    /** Honest limits shown under the prices */
+    /** Shown in navigation, footer and listings. False keeps the page reachable by link only. */
+    listed: z.boolean().default(true),
+    /** One of the three primary services */
+    primary: z.boolean().default(false),
+    /** Honest limits shown under the pricing, e.g. no ranking guarantees */
     notes: z.array(z.string()).default([]),
     /** Longer service-page intro, one string per paragraph. Falls back to shortDescription. */
     intro: z.array(z.string()).default([]),

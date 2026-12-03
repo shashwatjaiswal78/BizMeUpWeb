@@ -31,11 +31,41 @@ const { tone = 'light', wide = false } = Astro.props;
 
     <nav aria-label="Main" class="hidden items-center gap-8 lg:flex">
       {
-        nav.map((item) => (
-          <a href={item.href} class="nav-link text-base font-medium no-underline">
-            {item.label}
-          </a>
-        ))
+        nav.map((item) =>
+          item.children ? (
+            <div class="nav-item relative flex items-center gap-1">
+              <a href={item.href} class="nav-link text-base font-medium no-underline">
+                {item.label}
+              </a>
+              <button
+                type="button"
+                class="nav-toggle inline-flex h-8 w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
+                aria-expanded="false"
+                aria-controls="services-menu"
+                aria-label="Show services pages"
+              >
+                <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m2 3.5 3 3 3-3" />
+                </svg>
+              </button>
+              <div id="services-menu" class="submenu absolute top-full left-0 pt-3">
+                <ul class="m-0 w-max min-w-[260px] list-none rounded-[10px] bg-white p-2 shadow-[var(--shadow-poster)]">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href} class="block rounded-[6px] px-3.5 py-2.5 text-[15px] font-medium text-espresso no-underline hover:bg-cream hover:text-espresso">
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <a href={item.href} class="nav-link text-base font-medium no-underline">
+              {item.label}
+            </a>
+          ),
+        )
       }
       <a
         href={auditHref}
@@ -61,7 +91,8 @@ const { tone = 'light', wide = false } = Astro.props;
 
 <div
   id="mobile-menu"
-  class="fixed inset-0 z-[60] hidden flex-col bg-espresso px-5 pt-4 pb-10 text-cream md:px-10"
+  class="fixed inset-0 z-[60] hidden flex-col overflow-y-auto overscroll-contain bg-espresso px-5 pt-4 pb-10 text-cream md:px-10"
+  data-lenis-prevent
   role="dialog"
   aria-modal="true"
   aria-label="Menu"
@@ -80,21 +111,46 @@ const { tone = 'light', wide = false } = Astro.props;
       </svg>
     </button>
   </div>
-  <nav aria-label="Mobile" class="mt-14 flex flex-col gap-3">
+  <nav aria-label="Mobile" class="mt-10 mb-8 flex flex-col gap-3">
     {
-      nav.map((item) => (
-        <a
-          href={item.href}
-          class="font-display text-[44px] leading-[1.05] font-extrabold tracking-[-0.035em] text-cream no-underline hover:text-mustard"
-        >
-          {item.label}
-        </a>
-      ))
+      nav.map((item) => {
+        const big = 'font-display text-[44px] leading-[1.05] font-extrabold tracking-[-0.035em] text-cream no-underline hover:text-mustard';
+        return item.children ? (
+          <details class="group">
+            <summary class:list={[big, 'flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden']}>
+              {item.label}
+              <span aria-hidden="true" class="text-mustard transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
+                <svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M9 2v14M2 9h14" />
+                </svg>
+              </span>
+            </summary>
+            <ul class="m-0 list-none pt-2 pl-0">
+              <li>
+                <a href={item.href} class="flex min-h-11 items-center text-[17px] font-semibold text-mustard no-underline hover:text-mustard">
+                  All services
+                </a>
+              </li>
+              {item.children.map((child) => (
+                <li>
+                  <a href={child.href} class="flex min-h-11 items-center text-[17px] text-cream no-underline hover:text-mustard">
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <a href={item.href} class={big}>
+            {item.label}
+          </a>
+        );
+      })
     }
   </nav>
   <a
     href={auditHref}
-    class="mt-auto inline-flex min-h-12 items-center justify-center rounded-full bg-cream px-7 py-[17px] text-[17px] font-semibold text-espresso no-underline hover:text-espresso"
+    class="mt-auto inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-cream px-7 py-[17px] text-[17px] font-semibold text-espresso no-underline hover:text-espresso"
   >
     Book my audit
   </a>
@@ -121,7 +177,8 @@ const { tone = 'light', wide = false } = Astro.props;
   .wordmark,
   .wordmark:hover,
   .nav-link,
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-toggle {
     color: var(--color-espresso);
   }
   .wordmark-dot {
@@ -144,10 +201,16 @@ const { tone = 'light', wide = false } = Astro.props;
 
   /* Solid state after scrolling: frosted cream, not the heavy espresso bar */
   .site-header[data-solid='true'] {
-    background: rgba(253, 246, 236, 0.92);
+    border-bottom: 1px solid rgba(25, 25, 25, 0.08);
+  }
+  .site-header[data-solid='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(253, 246, 236, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(25, 25, 25, 0.08);
   }
   /* Text stays espresso (readable on cream) — no colour flip needed */
   .site-header[data-solid='true'] .wordmark-dot {
@@ -155,7 +218,8 @@ const { tone = 'light', wide = false } = Astro.props;
   }
   /* Dark tone: dark pages (espresso bg before scrolling, same frosted on scroll) */
   .site-header[data-tone='dark'] .wordmark,
-  .site-header[data-tone='dark'] .nav-link {
+  .site-header[data-tone='dark'] .nav-link,
+  .site-header[data-tone='dark'] .nav-toggle {
     color: var(--color-cream);
   }
   .site-header[data-tone='dark'] .header-cta,
@@ -164,6 +228,19 @@ const { tone = 'light', wide = false } = Astro.props;
     color: var(--color-espresso);
   }
 
+  .submenu {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 150ms ease, visibility 0s linear 150ms;
+  }
+  .nav-item:hover .submenu,
+  .nav-item[data-open='true'] .submenu {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 150ms ease;
+  }
+
+  /* The blur lives on a pseudo element so it does not trap the dropdown inside the header. */
   #mobile-menu[data-open='true'] {
     display: flex;
   }
@@ -192,10 +269,31 @@ const { tone = 'light', wide = false } = Astro.props;
       { passive: true },
     );
     update();
+
+    // Dropdown: hover works through CSS; the arrow button covers touch and keyboard.
+    header.querySelectorAll<HTMLElement>('.nav-item').forEach((item) => {
+      const button = item.querySelector<HTMLButtonElement>('.nav-toggle');
+      const set = (open: boolean) => {
+        item.dataset.open = String(open);
+        button?.setAttribute('aria-expanded', String(open));
+      };
+      button?.addEventListener('click', () => set(item.dataset.open !== 'true'));
+      item.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        set(false);
+        button?.focus();
+      });
+      item.addEventListener('focusout', (e) => {
+        if (!item.contains(e.relatedTarget as Node | null)) set(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (!item.contains(e.target as Node)) set(false);
+      });
+    });
   }
 
   if (menu && openBtn && closeBtn) {
-    const focusable = () => Array.from(menu.querySelectorAll<HTMLElement>('a[href], button'));
+    const focusable = () => Array.from(menu.querySelectorAll<HTMLElement>('a[href], button, summary')).filter((el) => el.offsetParent !== null);
 
     const open = () => {
       menu.dataset.open = 'true';
@@ -212,7 +310,7 @@ const { tone = 'light', wide = false } = Astro.props;
 
     openBtn.addEventListener('click', open);
     closeBtn.addEventListener('click', close);
-    menu.querySelectorAll('nav a, a[href^="/#"]').forEach((link) => link.addEventListener('click', close));
+    menu.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', close));
 
     menu.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') close();

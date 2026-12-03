@@ -2,10 +2,11 @@
 title: "Google Business Profile Management"
 headline: "Show Up When Local Customers Are Searching."
 posterHeadline: "Be the pin they pick."
+primary: true
 shortDescription: "Optimise and manage your Google Business Profile to improve local discovery and help customers find essential business information."
 posterColor: "blue"
 startingPrice: "₹5,000/month"
-priceShort: "₹5,000"
+priceShort: "₹5,000/month"
 order: 3
 seoTitle: "Google Business Profile Management | BizMeUp"
 seoDescription: "Google Business Profile setup, optimisation and monthly management: accurate information, posts, photos, review responses and reporting."
@@ -35,10 +36,6 @@ faqs:
   - { question: "How often do you update the profile?", answer: "We publish four posts a month and update information, hours and photos whenever something changes." }
   - { question: "Can BizMeUp guarantee a higher Google ranking?", answer: "No. Google rankings cannot be guaranteed by anyone. We improve the accuracy, completeness and activity of your profile, which you control, and report what we see." }
   - { question: "Do I need to provide photographs and business information?", answer: "Yes. You provide the business details, and photographs and videos of your space, products or work. A shoot can be quoted separately." }
-prices:
-  - { name: "Monthly management", price: "₹5,000", unit: "/month" }
-  - { name: "New profile setup and optimisation", price: "₹3,500", unit: "one-time" }
-  - { name: "Existing profile audit and optimisation", price: "₹2,500", unit: "one-time" }
 notes:
   - "Google rankings cannot be guaranteed. Profile verification and approval of changes are decided by Google."
 ---

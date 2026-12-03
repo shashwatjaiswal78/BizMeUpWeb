@@ -1,17 +1,17 @@
 ---
-title: "Websites"
+title: "Website Design & Development"
 slug: "websites"
 posterHeadline: "Your 24/7 salesperson."
-shortDescription: "Fast, gorgeous websites built to turn visitors into enquiries, from landing pages to full Shopify stores."
+shortDescription: "Professional, responsive websites that showcase your business, build credibility and make it easier for customers to take action."
 intro:
-  - "Your website shouldn’t just look good. It should explain what you do, build trust and turn visitors into enquiries."
-  - "We design and build fast, conversion-focused websites that make your brand look credible and make it easier for customers to say yes."
+  - "Your website should explain what you do, build trust and make it easy to get in touch."
+  - "We design and build landing pages, business websites and online stores that look like your brand and work properly on a phone."
 posterColor: "orange"
 startingPrice: "₹6,999"
 priceShort: "₹6,999"
 order: 1
-seoTitle: "Websites in Mohali and Chandigarh | BizMeUp"
-seoDescription: "Fast, gorgeous websites built to turn visitors into enquiries, from landing pages to full Shopify stores."
+seoTitle: "Website Development Company | BizMeUp"
+seoDescription: "Landing pages, business websites and online stores from ₹6,999: mobile-responsive, with enquiry forms, WhatsApp and basic on-page SEO."
 caseTags: ["Website", "Website redesign", "Shopify build", "Custom Liquid", "Next.js build", "Jobs portal", "Landing page"]
 processTitle: "How a website happens."
 processSteps:
@@ -24,15 +24,20 @@ processSteps:
   - title: "Launch."
     text: "Live site, speed checks, and a handover guide so you can update it yourself."
 whatYouGet:
-  - { title: "Strategy & Sitemap", text: "We map out your pages, user journeys and conversion points before design begins." }
-  - { title: "UI/UX Design", text: "Clean, distinctive interfaces designed around your brand, audience and business goals." }
-  - { title: "Responsive Development", text: "Fast, responsive websites that work seamlessly across desktop, tablet and mobile." }
-  - { title: "Conversion Optimisation", text: "Strategic CTAs, enquiry forms, social proof and page structures designed to drive action." }
-  - { title: "SEO-Ready Setup", text: "Clean page structures, metadata, performance optimisation and technical foundations built for search." }
-  - { title: "Launch & Handover", text: "Testing, optimisation, deployment and everything you need to confidently take your website live." }
+  - { title: "Landing pages", text: "One focused page for a business, campaign or offer." }
+  - { title: "Business, professional and premium websites", text: "From four pages to ten, scoped around what your customers need to know." }
+  - { title: "E-commerce websites", text: "Product catalogue, cart, checkout and payment gateway integration." }
+  - { title: "Mobile-responsive design", text: "Built to work on phones, tablets and desktops." }
+  - { title: "Contact forms and WhatsApp", text: "Simple ways for visitors to enquire." }
+  - { title: "Google Maps", text: "Added where customers need to find you." }
+  - { title: "Basic on-page SEO", text: "Page titles, descriptions, headings and clean structure." }
+  - { title: "Launch assistance", text: "Testing and help taking the site live." }
 faqs:
-  - { question: "How long does a website take to build?", answer: "Most business websites take around 2–4 weeks, depending on the number of pages, content and functionality required." }
-  - { question: "Can you redesign my existing website?", answer: "Yes. We can either improve your existing website or rebuild it from scratch if the current foundation is holding the brand back." }
-  - { question: "Can I update the website myself?", answer: "Yes. Depending on the project, we can build with platforms such as Shopify or CMS solutions that make ongoing content updates simple." }
-  - { question: "Do you provide website maintenance?", answer: "Yes. We can provide ongoing support for updates, improvements, content changes, SEO and new functionality." }
+  - { question: "How long does a website take to build?", answer: "Most websites go live in about 3 weeks. Larger sites and stores can take longer, depending on pages, content and functionality." }
+  - { question: "What is not included in the price?", answer: "Domain, hosting, paid plugins, premium themes, professional photography and additional functionality may be charged separately." }
+  - { question: "How many revisions do I get?", answer: "The Landing Page includes one revision round. For other websites, revision rounds are agreed in your quote." }
+  - { question: "Can you redesign my existing website?", answer: "Yes. We can improve your current site or rebuild it if the foundation is holding you back." }
+  - { question: "Can I update the website myself?", answer: "In many cases, yes. Tell us what you want to edit and we will choose the setup around it." }
+headline: "Your Website Should Work as Hard as You Do."
+primary: true
 ---
