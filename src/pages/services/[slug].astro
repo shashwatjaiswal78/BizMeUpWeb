@@ -99,11 +99,18 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
       <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-40">
         <div class="mx-auto max-w-[1280px] border-t-2 border-espresso pt-10">
           <h2 class={sectionTitle}>What you get.</h2>
-          <ul class="mt-14 grid list-none grid-cols-1 gap-x-10 gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="m-0 mt-10 flex max-w-[760px] list-none flex-col gap-6 p-0">
             {d.whatYouGet.map((item) => (
-              <li class="flex flex-col gap-3 border-t-[3px] border-espresso pt-6">
-                <h3 class="m-0 font-display text-[28px] leading-[1.05] font-extrabold tracking-[-0.03em] text-espresso">{item.title}</h3>
-                <p class="m-0 text-lg leading-normal">{item.text}</p>
+              <li class="flex items-start gap-4">
+                <span aria-hidden="true" class="mt-0.5 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-espresso text-mustard">
+                  <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M13.5 3.5 6 11 2.5 7.5l-1 1L6 13l8.5-8.5z" />
+                  </svg>
+                </span>
+                <div class="flex flex-col gap-1">
+                  <h3 class="m-0 font-display text-[24px] leading-[1.15] font-extrabold tracking-[-0.02em] text-espresso">{item.title}</h3>
+                  <p class="m-0 text-[17px] leading-normal">{item.text}</p>
+                </div>
               </li>
             ))}
           </ul>
