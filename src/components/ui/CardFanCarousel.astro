@@ -2,9 +2,11 @@
 /**
  * Card fan carousel, ported from the 21st.dev "card-fan-carousel" React component
  * to Astro and vanilla TypeScript (GSAP only, no React). Up to 7 cards sit in a fan;
- * with more than 7, arrows, swipe and the arrow keys cycle through them. Hovering a
- * card lifts it and pushes its neighbours aside. The centre card and the hovered card
- * play their video (muted); videos load only when first played and pause off screen.
+ * with more than 7, dragging, swiping (touch or trackpad), the arrows and the arrow keys
+ * move through them. The fan is drawn from one continuous position, so it follows the
+ * finger and settles on the nearest card. Hovering a card lifts it and pushes its
+ * neighbours aside. The centre card plays its video (muted) once the fan is still;
+ * videos load only when first played and pause off screen.
  * Reduced motion: same layout, no animation, posters only.
  */
 import { Image } from 'astro:assets';
@@ -84,6 +86,18 @@ const arrow =
     border-color: var(--color-espresso);
     box-shadow: 0 26px 50px rgba(25, 25, 25, 0.32);
   }
+  .fan-carousel[data-paginated] .fan-layout {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .fan-carousel[data-paginated] .fan-layout.is-dragging,
+  .fan-carousel[data-paginated] .fan-layout.is-dragging .fan-card {
+    cursor: grabbing;
+  }
+  .fan-card :global(img) {
+    -webkit-user-drag: none;
+  }
   .fan-layout:focus-visible {
     outline: 3px solid var(--color-mustard);
     outline-offset: 6px;
@@ -124,15 +138,18 @@ const arrow =
 
   const MAX_VISIBLE = 7;
   const HALF = 3;
+  /** Resting places from left to right. x and y are in rem. */
   const FAN_POSITIONS = [
-    { rot: -21, scale: 0.7756, x: -30, y: 7.3, zIndex: 1 },
-    { rot: -14, scale: 0.8498, x: -22, y: 4.0, zIndex: 2 },
-    { rot: -7, scale: 0.9346, x: -11, y: 1.3, zIndex: 3 },
-    { rot: 0, scale: 1.0, x: 0, y: 0.0, zIndex: 10 },
-    { rot: 7, scale: 0.9346, x: 11, y: 1.3, zIndex: 3 },
-    { rot: 14, scale: 0.8498, x: 22, y: 4.0, zIndex: 2 },
-    { rot: 21, scale: 0.7756, x: 30, y: 7.3, zIndex: 1 },
+    { rot: -21, scale: 0.7756, x: -30, y: 7.3 },
+    { rot: -14, scale: 0.8498, x: -22, y: 4.0 },
+    { rot: -7, scale: 0.9346, x: -11, y: 1.3 },
+    { rot: 0, scale: 1.0, x: 0, y: 0.0 },
+    { rot: 7, scale: 0.9346, x: 11, y: 1.3 },
+    { rot: 14, scale: 0.8498, x: 22, y: 4.0 },
+    { rot: 21, scale: 0.7756, x: 30, y: 7.3 },
   ];
+  /** Where a card goes as it leaves the fan (and where it enters from). */
+  const OFF = { rot: 28, scale: 0.66, x: 36, y: 11 };
 
   const widthMultiplier = (w: number) => (w < 480 ? 0.28 : w < 640 ? 0.38 : w < 768 ? 0.5 : w < 1024 ? 0.75 : 1);
 
@@ -146,12 +163,33 @@ const arrow =
   /** Desktop card width in px; smaller cards get proportionally smaller y-offsets so the fan stays above the controls. */
   const DESKTOP_CARD = 272;
 
-  const slotConfig = (total: number, slot: number) => {
-    if (total >= MAX_VISIBLE) return FAN_POSITIONS[slot];
+  const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+  const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+  /** Place for a card `o` slots from the centre; o may be fractional while the fan moves. */
+  const place = (o: number) => {
+    const a = Math.abs(o);
+    if (a <= HALF) {
+      const at = o + HALF;
+      const i = Math.floor(at);
+      const from = FAN_POSITIONS[i];
+      const to = FAN_POSITIONS[Math.min(i + 1, MAX_VISIBLE - 1)];
+      const k = at - i;
+      return { rot: lerp(from.rot, to.rot, k), scale: lerp(from.scale, to.scale, k), x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k), opacity: 1 };
+    }
+    const side = Math.sign(o);
+    const edge = FAN_POSITIONS[side < 0 ? 0 : MAX_VISIBLE - 1];
+    const k = Math.min(1, a - HALF);
+    return { rot: lerp(edge.rot, side * OFF.rot, k), scale: lerp(edge.scale, OFF.scale, k), x: lerp(edge.x, side * OFF.x, k), y: lerp(edge.y, OFF.y, k), opacity: 1 - k };
+  };
+
+  /** Fixed fan for seven cards or fewer. */
+  const smallPlace = (total: number, slot: number) => {
+    if (total >= MAX_VISIBLE) return { ...FAN_POSITIONS[slot], opacity: 1 };
     const centre = total >> 1;
     const d = total > 1 ? (slot - centre) / centre : 0;
     const a = Math.abs(d);
-    return { rot: d * 21, scale: 1 - 0.2244 * a * a, x: d * 30, y: a * a * 7.3, zIndex: 10 - Math.abs(slot - centre) };
+    return { rot: d * 21, scale: 1 - 0.2244 * a * a, x: d * 30, y: a * a * 7.3, opacity: 1 };
   };
 
   document.querySelectorAll<HTMLElement>('.fan-carousel').forEach((root) => {
@@ -161,26 +199,70 @@ const arrow =
     const status = root.querySelector<HTMLElement>('.fan-status')!;
     const total = cards.length;
     const paginated = total > MAX_VISIBLE;
-    const slotCount = paginated ? MAX_VISIBLE : total;
     const still = prefersReducedMotion();
     const t = (seconds: number) => (still ? 0 : seconds);
-    const yMult = () => heightMultiplier(window.innerWidth) * Math.min(1, cards[0].offsetWidth / DESKTOP_CARD);
 
-    let centre = paginated ? HALF : total >> 1;
-    let visible = new Map<number, number>(); // card index -> slot
-    let animating = false;
+    // `pos` is the card index at the centre. It is fractional while moving and never wraps.
+    const state = { pos: paginated ? HALF : total >> 1 };
+    let target = state.pos;
+    let moving = false;
     let entered = false;
-    let activeSlot: number | null = null;
-    let leaveTimer = 0;
+    let shown = -1;
+    const enter = cards.map(() => ({ k: still ? 1 : 0 }));
+    const lift = cards.map(() => ({ x: 0, y: 0, rot: 0, scale: 0 }));
 
-    if (paginated) root.querySelector('.fan-controls')?.classList.replace('hidden', 'flex');
+    if (paginated) {
+      root.dataset.paginated = '';
+      root.querySelector('.fan-controls')?.classList.replace('hidden', 'flex');
+    }
 
-    const visibleMap = (c: number) => {
-      const map = new Map<number, number>();
-      if (!paginated) cards.forEach((_, i) => map.set(i, i));
-      else for (let slot = 0; slot < MAX_VISIBLE; slot++) map.set((((c + slot - HALF) % total) + total) % total, slot);
-      return map;
+    // Sizes are read once per resize, not on every frame.
+    let rem = 16;
+    let mult = 1;
+    let yMult = 1;
+    let step = 176; // px of drag that moves the fan by one card
+    const measure = () => {
+      rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      mult = widthMultiplier(window.innerWidth);
+      const card = cards[0].offsetWidth;
+      yMult = heightMultiplier(window.innerWidth) * Math.min(1, card / DESKTOP_CARD);
+      step = Math.max(card * 0.6, 11 * rem * mult);
     };
+
+    const offset = (i: number) => (paginated ? mod(i - state.pos + total / 2, total) - total / 2 : i - state.pos);
+    const centreIndex = () => mod(Math.round(state.pos), total);
+    const centreCard = () => cards[centreIndex()];
+
+    let dirty = true;
+    const draw = () => {
+      if (!dirty) return;
+      dirty = false;
+      cards.forEach((card, i) => {
+        const o = offset(i);
+        const p = paginated ? place(o) : smallPlace(total, i);
+        const k = enter[i].k; // 0 before the entrance, 1 once settled
+        const h = lift[i];
+        const x = (p.x + h.x) * mult * rem * k;
+        const y = lerp(12, p.y + h.y, k) * yMult * rem;
+        const rot = (p.rot + h.rot) * k;
+        const scale = lerp(0.5, p.scale * (1 + h.scale), k);
+        const opacity = p.opacity * Math.max(0, Math.min(1, k * 2));
+        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(100 - Math.round(Math.abs(paginated ? o : i - (total >> 1)) * 10));
+        card.style.visibility = opacity === 0 && entered ? 'hidden' : 'visible';
+      });
+      const c = centreIndex();
+      if (c !== shown) {
+        shown = c;
+        if (counter) counter.textContent = `${c + 1} / ${total}`;
+        cards.forEach((card, i) => card.classList.toggle('is-centre', i === c));
+      }
+    };
+    const redraw = () => {
+      dirty = true;
+    };
+    gsap.ticker.add(draw);
 
     // Videos: created on first play, faded in over the poster once frames are ready.
     let inView = false;
@@ -199,167 +281,232 @@ const arrow =
       video.play().catch(() => {});
     };
     const pause = (card: HTMLElement) => card.querySelector('video')?.pause();
-    const centreCard = () => cards[centre];
     // Browsers pause or refuse playback in background tabs; resume when the visitor comes back.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') play(centreCard());
     });
 
-    const syncCentre = () => {
-      if (counter) counter.textContent = `${centre + 1} / ${total}`;
+    /** The fan has come to rest: update what is focusable, announce it and play the centre reel. */
+    const rest = () => {
+      moving = false;
+      const c = centreIndex();
       cards.forEach((card, i) => {
-        const isCentre = i === centre;
-        card.classList.toggle('is-centre', isCentre);
         // Only visible cards can be tabbed to.
-        card.toggleAttribute('inert', !visible.has(i));
-        if (isCentre) play(card);
-        else if (card !== hovered) pause(card);
+        card.toggleAttribute('inert', paginated && Math.abs(offset(i)) > HALF + 0.5);
+        if (i !== c) pause(card);
       });
-      status.textContent = `Reel ${centre + 1} of ${total}`;
+      status.textContent = `Reel ${c + 1} of ${total}`;
+      play(cards[c]);
     };
 
-    const render = (direction: 'left' | 'right' | null) => {
-      const prev = visible;
-      visible = visibleMap(centre);
-      const first = !entered;
-      const mult = widthMultiplier(window.innerWidth);
-      const hMult = yMult();
-      let done = 0;
-      animating = true;
-      const finish = () => {
-        if (++done >= visible.size) {
-          animating = false;
-          entered = true;
-        }
-      };
+    const clearLift = () => {
+      lift.forEach((h) => gsap.to(h, { x: 0, y: 0, rot: 0, scale: 0, duration: t(0.3), ease: 'power2.out', overwrite: true, onUpdate: redraw }));
+    };
+    const startMoving = () => {
+      if (!moving) cards.forEach(pause);
+      moving = true;
+      clearLift();
+    };
 
-      cards.forEach((card, i) => {
-        const slot = visible.get(i);
-        if (slot !== undefined) {
-          const { x, y, rot, scale, zIndex } = slotConfig(slotCount, slot);
-          const target = { x: `${x * mult}rem`, y: `${y * hMult}rem`, rotation: rot, scale, opacity: 1, zIndex };
-          if (first) {
-            gsap.set(card, { x: 0, y: `${12 * hMult}rem`, rotation: 0, scale: 0.5, opacity: 0 });
-            gsap.to(card, { ...target, duration: t(1.2), ease: 'elastic.out(1.05,.78)', delay: t(0.2 + slot * 0.06), onComplete: finish });
-          } else if (!prev.has(i)) {
-            const enterX = direction === 'right' ? 40 : -40;
-            gsap.set(card, { x: `${enterX * mult}rem`, y: `${y * hMult}rem`, rotation: direction === 'right' ? 30 : -30, scale: 0.5, opacity: 0 });
-            gsap.to(card, { ...target, duration: t(0.6), ease: 'power2.out', onComplete: finish });
-          } else {
-            gsap.to(card, { ...target, duration: t(0.5), ease: 'power2.out', onComplete: finish });
-          }
-        } else if (prev.has(i)) {
-          const exitX = direction === 'right' ? -40 : 40;
-          gsap.to(card, { x: `${exitX * mult}rem`, opacity: 0, scale: 0.5, rotation: direction === 'right' ? -30 : 30, duration: t(0.4), ease: 'power2.in', zIndex: 0 });
-        } else if (first) {
-          gsap.set(card, { opacity: 0, scale: 0.3, x: 0, y: 0, zIndex: 0 });
-        }
+    /** Glide to a whole card. A new gesture or click simply retargets it. */
+    const settle = (to: number) => {
+      target = to;
+      startMoving();
+      const distance = Math.abs(to - state.pos);
+      gsap.to(state, {
+        pos: to,
+        duration: t(Math.min(0.75, 0.38 + distance * 0.1)),
+        ease: 'power3.out',
+        overwrite: true,
+        onUpdate: redraw,
+        onComplete: () => {
+          redraw();
+          rest();
+        },
       });
-      if (still) {
-        animating = false;
-        entered = true;
+    };
+    const hold = () => {
+      gsap.killTweensOf(state);
+      startMoving();
+    };
+    const cycle = (dir: 1 | -1) => {
+      if (paginated) settle(Math.round(target) + dir);
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((btn) =>
+      btn.addEventListener('click', () => cycle(btn.dataset.dir === 'right' ? 1 : -1)),
+    );
+    layout.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      cycle(e.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    /** Where to stop after a gesture: the nearest card, but always at least one on a clear flick. */
+    const landing = (from: number, projected: number) => {
+      const travelled = projected - from;
+      let to = Math.round(projected);
+      if (to === Math.round(from) && Math.abs(travelled) > 0.15) to += Math.sign(travelled);
+      return Math.max(Math.round(from) - HALF, Math.min(Math.round(from) + HALF, to));
+    };
+
+    // Drag and swipe: the fan follows the pointer. touch-action pan-y (see the style block)
+    // leaves vertical scrolling to the page and sends sideways movement here.
+    let drag: { id: number; x: number; y: number; from: number; active: boolean; samples: { x: number; time: number }[] } | null = null;
+    let swallowClick = false;
+    layout.addEventListener('pointerdown', (e) => {
+      if (!paginated || e.button !== 0) return;
+      swallowClick = false;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: state.pos, active: false, samples: [{ x: e.clientX, time: e.timeStamp }] };
+    });
+    layout.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.active) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+        drag.active = true;
+        hold();
+        drag.from = state.pos;
+        drag.x = e.clientX;
+        layout.setPointerCapture(e.pointerId);
+        layout.classList.add('is-dragging');
+        return;
       }
-      syncCentre();
+      state.pos = drag.from - dx / step;
+      drag.samples.push({ x: e.clientX, time: e.timeStamp });
+      while (drag.samples.length > 2 && e.timeStamp - drag.samples[0].time > 90) drag.samples.shift();
+      redraw();
+    });
+    const release = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      layout.classList.remove('is-dragging');
+      if (!d.active) return;
+      swallowClick = true;
+      const first = d.samples[0];
+      const last = d.samples[d.samples.length - 1];
+      const stale = e.timeStamp - last.time > 80;
+      const velocity = stale || last.time === first.time ? 0 : (last.x - first.x) / (last.time - first.time); // px per ms
+      settle(landing(d.from, state.pos - (velocity * 130) / step));
     };
+    layout.addEventListener('pointerup', release);
+    layout.addEventListener('pointercancel', release);
+    layout.addEventListener('dragstart', (e) => e.preventDefault());
+    layout.addEventListener(
+      'click',
+      (e) => {
+        if (swallowClick) e.preventDefault();
+        swallowClick = false;
+      },
+      true,
+    );
 
-    const cycle = (direction: 'left' | 'right') => {
-      if (animating || !paginated) return;
-      centre = direction === 'right' ? (centre + 1) % total : (centre - 1 + total) % total;
-      activeSlot = null;
-      render(direction);
-    };
+    // Two-finger sideways swipe on a trackpad. Vertical scrolling is left to the page.
+    let wheelFrom: number | null = null;
+    let wheelTimer = 0;
+    layout.addEventListener(
+      'wheel',
+      (e) => {
+        if (!paginated || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault(); // also stops the browser's swipe-to-go-back
+        e.stopPropagation();
+        if (wheelFrom === null) {
+          hold();
+          wheelFrom = state.pos;
+        }
+        const next = state.pos + (e.deltaX * (e.deltaMode === 1 ? 16 : 1)) / (step * 1.5);
+        state.pos = Math.max(wheelFrom - HALF, Math.min(wheelFrom + HALF, next));
+        redraw();
+        window.clearTimeout(wheelTimer);
+        wheelTimer = window.setTimeout(() => {
+          const from = wheelFrom!;
+          wheelFrom = null;
+          settle(landing(from, state.pos));
+        }, 110);
+      },
+      { passive: false },
+    );
 
-    // Hover: lift the hovered card and push its neighbours outwards.
-    const hoverLayout = (hovered: number | null) => {
-      const mult = widthMultiplier(window.innerWidth);
-      const hM = yMult();
-      const centreSlot = visible.size >> 1;
-      visible.forEach((slot, i) => {
-        const el = cards[i];
-        const base = slotConfig(slotCount, slot);
-        let x = base.x * mult, y = base.y * hM, rot = base.rot, scale = base.scale, delay = 0;
-        if (hovered !== null) {
-          const distance = Math.abs(slot - hovered);
+    // Hover (mouse only): lift the hovered card and push its neighbours outwards.
+    const hoverFan = (index: number | null) => {
+      const slotOf = (i: number) => (paginated ? Math.round(offset(i)) + HALF : i);
+      const slots = paginated ? MAX_VISIBLE : total;
+      const centreSlot = slots >> 1;
+      const active = index === null ? null : slotOf(index);
+      cards.forEach((_, i) => {
+        const slot = slotOf(i);
+        const to = { x: 0, y: 0, rot: 0, scale: 0 };
+        let delay = 0;
+        if (active !== null && slot >= 0 && slot < slots) {
+          const distance = Math.abs(slot - active);
           delay = distance * 0.02;
-          if (slot === hovered) {
-            y -= 2.5 * hM;
-            scale *= 1.08;
+          if (slot === active) {
+            to.y = -2.5;
+            to.scale = 0.08;
           } else {
             const normalised = centreSlot > 0 ? (slot - centreSlot) / centreSlot : 0;
             const push = 8 * (1 - Math.abs(normalised)) * (1 + 0.2 * Math.max(0, 3 - distance));
-            const side = slot < hovered ? -1 : 1;
-            x += side * push * mult;
-            rot += (side * 3) / (distance + 1);
-            if (slot === visible.size - 1 && hovered < centreSlot) y -= 1 * hM;
-            if (slot === 0 && hovered > centreSlot) y -= 1 * hM;
+            const side = slot < active ? -1 : 1;
+            to.x = side * push;
+            to.rot = (side * 3) / (distance + 1);
+            if ((slot === slots - 1 && active < centreSlot) || (slot === 0 && active > centreSlot)) to.y = -1;
           }
-        } else delay = Math.abs(slot - centreSlot) * 0.02;
-        gsap.to(el, { x: `${x}rem`, y: `${y}rem`, rotation: rot, scale, duration: t(0.5), delay: t(delay), ease: 'elastic.out(1,.75)', overwrite: 'auto' });
-        gsap.set(el, { zIndex: base.zIndex });
+        }
+        gsap.to(lift[i], { ...to, duration: t(0.45), delay: t(delay), ease: 'power3.out', overwrite: true, onUpdate: redraw });
       });
     };
-
-    cards.forEach((el, i) => {
-      el.addEventListener('mouseenter', () => {
-        hovered = el;
-        play(el);
+    cards.forEach((card, i) => {
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || moving || drag || !entered) return;
+        hovered = card;
+        play(card);
+        hoverFan(i);
       });
-      el.addEventListener('mouseleave', () => {
-        hovered = null;
-        if (el !== centreCard()) pause(el);
-      });
-      el.addEventListener('mouseenter', () => {
-        const slot = visible.get(i);
-        if (animating || slot === undefined) return;
-        window.clearTimeout(leaveTimer);
-        if (activeSlot !== slot) {
-          activeSlot = slot;
-          hoverLayout(slot);
-        }
+      card.addEventListener('pointerleave', () => {
+        if (hovered === card) hovered = null;
+        if (card !== centreCard()) pause(card);
       });
     });
-    layout.addEventListener('mouseleave', () => {
-      if (animating) return;
-      window.clearTimeout(leaveTimer);
-      leaveTimer = window.setTimeout(() => {
-        activeSlot = null;
-        hoverLayout(null);
-      }, 50);
+    layout.addEventListener('pointerleave', () => {
+      if (!moving) hoverFan(null);
     });
-
-    root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((btn) =>
-      btn.addEventListener('click', () => cycle(btn.dataset.dir as 'left' | 'right')),
-    );
-    layout.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') cycle('right');
-      if (e.key === 'ArrowLeft') cycle('left');
-    });
-
-    // Swipe on touch screens. Pointer events, not touch events: the browser can cancel a touch
-    // sequence once it starts a horizontal pan, which would drop the swipe. With touch-action
-    // pan-y (see the style block) vertical scrolling stays with the page and sideways drags reach here.
-    let swipeX: number | null = null;
-    layout.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') return;
-      swipeX = e.clientX;
-    });
-    layout.addEventListener('pointerup', (e) => {
-      if (swipeX === null) return;
-      const dx = e.clientX - swipeX;
-      swipeX = null;
-      if (Math.abs(dx) > 40) cycle(dx < 0 ? 'right' : 'left');
-    });
-    layout.addEventListener('pointercancel', () => (swipeX = null));
 
     let resizeRaf = 0;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
-        if (!animating) hoverLayout(activeSlot);
+        measure();
+        redraw();
       });
     });
 
     // Fan out when the carousel first scrolls into view.
+    const open = () => {
+      // Have every poster ready before its card swings into view, so nothing decodes mid-swipe.
+      cards.forEach((card) => {
+        const image = card.querySelector('img');
+        if (!image) return;
+        image.loading = 'eager';
+        image.decode().catch(() => {});
+      });
+      const order = cards.map((_, i) => i).sort((a, b) => offset(a) - offset(b));
+      order
+        .filter((i) => !paginated || Math.abs(offset(i)) <= HALF)
+        .forEach((i, slot) => gsap.to(enter[i], { k: 1, duration: t(1.2), delay: t(0.2 + slot * 0.06), ease: 'elastic.out(1.05,.78)', onUpdate: redraw }));
+      cards.forEach((_, i) => {
+        if (paginated && Math.abs(offset(i)) > HALF) enter[i].k = 1;
+      });
+      gsap.delayedCall(t(1.1), () => {
+        entered = true;
+        redraw();
+        if (!moving) rest();
+      });
+    };
+
+    measure();
+    draw();
+    let opened = false;
     new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
@@ -367,8 +514,10 @@ const arrow =
           cards.forEach(pause);
           return;
         }
-        if (!entered && !animating) render(null);
-        else play(centreCard());
+        if (!opened) {
+          opened = true;
+          open();
+        } else if (!moving) play(centreCard());
       },
       { threshold: 0.25 },
     ).observe(layout);
