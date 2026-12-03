@@ -12,7 +12,7 @@ export const getStaticPaths = (async () => {
     { route: 'blog', card: { tone: 'cream', kicker: 'Blog', headline: 'The BizMeUp blog.' } },
     ...services.map((s) => ({
       route: `services/${s.id}`,
-      card: { tone: 'cream' as const, kicker: s.data.title, headline: s.data.posterHeadline },
+      card: { tone: 'cream' as const, kicker: s.data.title, headline: s.data.headline ?? s.data.posterHeadline },
     })),
     ...cases.map((c) => ({
       route: `work/${c.id}`,

@@ -32,6 +32,13 @@ export const posterStyles: Record<string, PosterStyle> = {
     illustration: { src: phoneScroll, height: '42%', textGap: '41%', right: '56px', bleed: true },
     tape: { color: 'rgba(255,255,255,0.6)', rotate: 4, style: 'top:-12px;left:34px' },
   },
+  'google-business-profile-management': {
+    rotate: -1.5,
+    bg: 'blue',
+    text: 'white',
+    minHeight: 300,
+    tape: { color: 'rgba(253,246,236,0.7)', rotate: 4, style: 'top:-12px;left:34px' },
+  },
   'content-strategy': {
     rotate: -2,
     bg: 'blue',

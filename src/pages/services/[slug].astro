@@ -48,7 +48,7 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
         <h1
           class="m-0 font-display text-[46px] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso sm:text-[clamp(48px,6.2vw,92px)]"
         >
-          {d.posterHeadline}
+          {d.headline ?? d.posterHeadline}
         </h1>
         {
           d.intro.length > 0 ? (
@@ -101,6 +101,25 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.prices.length > 0 && (
+      <section class="bg-white px-5 py-16 md:px-10 lg:px-16 lg:py-24">
+        <div class="mx-auto flex max-w-[1280px] flex-col gap-8">
+          <h2 class={sectionTitle}>What it costs.</h2>
+          <ul class="m-0 list-none rounded-[8px] bg-white px-6 py-2 text-espresso shadow-[var(--shadow-poster)]">
+            {d.prices.map((row) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-espresso/10 py-4 text-[17px] last:border-0">
+                <span class="font-semibold">{row.name}</span>
+                <span><strong>{row.price}</strong> {row.unit}</span>
+              </li>
+            ))}
+          </ul>
+          {d.notes.map((note) => <p class="m-0 text-[17px] font-semibold text-espresso">{note}</p>)}
         </div>
       </section>
     )
