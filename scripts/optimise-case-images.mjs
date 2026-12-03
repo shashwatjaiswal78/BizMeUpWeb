@@ -36,6 +36,9 @@ const cases = [
     // The capture includes the phone browser's address bar at the bottom; trim it off.
     mobile: { file: 'Elemento Mobile.jpeg', cropBottom: 108 },
   },
+  { slug: 'pianowali', hero: { file: 'PianoWali Hero.png', trim: 0 }, full: 'PianoWali Full Page.png', mobile: { file: 'PianoWali Mobile.png' } },
+  { slug: 'ahllya-mystic', hero: { file: 'Ahllya Mystic Hero.png', trim: 0 }, full: 'Ahllya Mystic Full Page.png', mobile: { file: 'Ahllya Mystic Mobile.png' } },
+  { slug: 'artist-bridge', hero: { file: 'Artist Bridge Hero.png', trim: 0 }, full: 'Artist Bridge Full Page.png', mobile: { file: 'Artist Bridge Mobile.png' } },
 ];
 
 const HERO_WIDTH = 1920;
