@@ -8,7 +8,7 @@ intro:
   - "Strategy and content planning come first, then we create, publish and report. Every package lists exactly what you get."
 posterColor: "mustard"
 order: 2
-seoTitle: "Social Media Management Agency | BizMeUp"
+seoTitle: "Social Media Management Agency in Lucknow | BizMeUp"
 seoDescription: "Social media strategy, reels, posts, stories, shoots and monthly reporting. Packages from ₹18,000 a month with clear deliverables."
 caseTags: ["Social media", "Content strategy"]
 processTitle: "How social media happens."

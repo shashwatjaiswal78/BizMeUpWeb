@@ -35,13 +35,13 @@ export function localBusiness(base?: URL) {
     telephone: '+917309138731',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Mohali',
-      addressRegion: 'Punjab',
+      addressLocality: 'Lucknow',
+      addressRegion: 'Uttar Pradesh',
       addressCountry: 'IN',
     },
     areaServed: [
-      { '@type': 'City', name: 'Mohali' },
-      { '@type': 'City', name: 'Chandigarh' },
+      { '@type': 'City', name: 'Lucknow' },
+      { '@type': 'Country', name: 'India' },
     ],
     parentOrganization: { '@id': abs('/#organization', base) },
   };
@@ -72,8 +72,8 @@ export function serviceSchema(service: Service, base?: URL) {
     url: abs(`/services/${service.id}/`, base),
     provider: { '@id': abs('/#business', base) },
     areaServed: [
-      { '@type': 'City', name: 'Mohali' },
-      { '@type': 'City', name: 'Chandigarh' },
+      { '@type': 'City', name: 'Lucknow' },
+      { '@type': 'Country', name: 'India' },
     ],
     ...(price
       ? {

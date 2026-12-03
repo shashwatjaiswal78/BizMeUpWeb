@@ -4,7 +4,7 @@
 export const site = {
   name: 'BizMeUp',
   tagline: 'Turning Business Challenges into Success Stories',
-  location: 'Mohali / Chandigarh, India',
+  location: 'Lucknow, India',
   // Shown in the footer
   country: 'India',
   email: 'mail.bizmeup@gmail.com',

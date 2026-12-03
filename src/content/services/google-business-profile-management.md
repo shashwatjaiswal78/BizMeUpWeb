@@ -8,7 +8,7 @@ posterColor: "blue"
 startingPrice: "₹5,000/month"
 priceShort: "₹5,000/month"
 order: 3
-seoTitle: "Google Business Profile Management | BizMeUp"
+seoTitle: "Google Business Profile Management in Lucknow | BizMeUp"
 seoDescription: "Google Business Profile setup, optimisation and monthly management: accurate information, posts, photos, review responses and reporting."
 processTitle: "How profile management happens."
 intro:

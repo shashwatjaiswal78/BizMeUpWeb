@@ -10,7 +10,7 @@ posterColor: "orange"
 startingPrice: "₹6,999"
 priceShort: "₹6,999"
 order: 1
-seoTitle: "Website Development Company | BizMeUp"
+seoTitle: "Website Development Company in Lucknow | BizMeUp"
 seoDescription: "Landing pages, business websites and online stores from ₹6,999: mobile-responsive, with enquiry forms, WhatsApp and basic on-page SEO."
 caseTags: ["Website", "Website redesign", "Shopify build", "Custom Liquid", "Next.js build", "Jobs portal", "Landing page"]
 processTitle: "How a website happens."
