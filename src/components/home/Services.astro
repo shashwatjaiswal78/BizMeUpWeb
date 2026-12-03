@@ -4,6 +4,7 @@
  * the other three as quieter white cards.
  */
 import Tape from '../ui/Tape.astro';
+import Sticker from '../ui/Sticker.astro';
 
 const services = [
   { id: 'websites', title: 'Website Design & Development', primary: true, text: 'Professional, responsive websites that showcase your business, build credibility and make it easier for customers to take action.' },
@@ -45,9 +46,16 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
               style={`--r:${looks[s.id]?.rotate ?? 0}deg`}
             >
               <Tape color={looks[s.id]?.tape ?? 'rgba(255,255,255,0.6)'} rotate={-3} style="top:-12px;left:34px" />
-              <span aria-hidden="true" class:list={['inline-flex h-16 w-16 items-center justify-center rounded-full', looks[s.id]?.icon]}>
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
-              </span>
+              <div class="@container flex w-full items-start justify-between gap-3">
+                <span aria-hidden="true" class:list={['inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full', looks[s.id]?.icon]}>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
+                </span>
+                {s.id === 'websites' && (
+                  <Sticker shape="pill" tone="espresso" rotate={8} class="shrink-0 whitespace-nowrap @max-[260px]:px-3 @max-[260px]:text-[15px]">
+                    Starting ₹6,999
+                  </Sticker>
+                )}
+              </div>
               <h3 class="m-0 font-display text-[clamp(30px,2.8vw,40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.title}</h3>
               <p class="m-0 text-[17px] leading-normal">{s.text}</p>
               <a href={`/services/${s.id}/`} class="mt-auto text-[17px] font-semibold text-inherit underline underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:text-inherit">
