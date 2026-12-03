@@ -23,17 +23,17 @@ export const testimonials: Testimonial[] = [
   {
     name: 'Nikhil Anand',
     initials: 'NA',
-    role: 'Elemento, Tiles and Sanitaryware',
+    role: 'Elemento, Tiles and Sanitaryware, Gorakhpur',
     business: 'Elemento',
     quote:
       'We needed a website that could handle a large product catalogue and still load fast. BizMeUp delivered exactly that. The site is clean, professional, and our sales inquiries went up noticeably within the first month of going live. They understood our industry right away.',
     tone: 'mustard',
   },
   {
-    name: 'Ahllya Sangeeta',
+    name: 'Ahalya Sangeeta',
     initials: 'AS',
-    role: 'Ahllya Mystic Numerology',
-    business: 'Ahllya Mystic Numerology',
+    role: 'Ahllya Mystic, Lucknow',
+    business: 'Ahllya Mystic',
     quote:
       'I wanted a website that felt spiritual and trustworthy, not generic. BizMeUp took the time to understand the soul of my practice and built something that truly reflects it. My clients frequently tell me the website made them feel comfortable reaching out. That says everything.',
     tone: 'blue',
