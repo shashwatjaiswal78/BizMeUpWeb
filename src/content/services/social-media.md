@@ -32,7 +32,7 @@ whatYouGet:
   - { title: "Scheduling and publishing", text: "Posted for you on the agreed dates." }
   - { title: "Monthly performance report", text: "What was published and how it performed." }
 faqs:
-  - { question: "How much content do I get each month?", answer: "Starter: 4 reels, 4 static or carousel posts, 8 stories and 1 shoot day. Growth: 6 reels, 6 posts, 10 stories and 1 shoot day. Premium: 10 reels, 8 posts, 15 stories and up to 2 shoot days." }
+  - { question: "How much content do I get each month?", answer: "Starter: 4 reels, 4 static or carousel posts, 8 stories and 1 shoot day. Growth: 6 reels, 6 posts, 10 stories and up to 2 shoot days. Premium: 10 reels, 8 posts, 15 stories and up to 2 shoot days." }
   - { question: "Is there a quarterly price?", answer: "Yes, prepaid for 3 months: Starter ₹48,000, Growth ₹81,000, Premium ₹1,20,000." }
   - { question: "Is advertising included?", answer: "No. Meta and Google Ads management and the advertising budget are separate." }
   - { question: "Which platforms do you manage?", answer: "Primarily Instagram, Facebook and LinkedIn. We confirm the platforms for your package before starting." }

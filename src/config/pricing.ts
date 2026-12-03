@@ -84,7 +84,7 @@ export const socialPlans: (Plan & { quarterly: string })[] = [
     name: 'Growth',
     price: '₹30,000',
     unit: '/month',
-    features: ['6 reels', '6 static or carousel posts', '10 stories', '1 shoot day', ...socialCommon],
+    features: ['6 reels', '6 static or carousel posts', '10 stories', 'Up to 2 shoot days', ...socialCommon],
     quarterly: '₹81,000 for 3 months',
   },
   {
@@ -128,7 +128,7 @@ export const growthPackage: Plan = {
     '6 reels',
     '6 static or carousel posts',
     '10 stories',
-    '1 shoot day',
+    'Up to 2 shoot days',
     'Social media content planning and publishing',
     'Google Business Profile management',
     '4 Google posts a month',
