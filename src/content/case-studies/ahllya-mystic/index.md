@@ -5,14 +5,14 @@ industry: "Astrology and Numerology"
 location: "India"
 services: ["Next.js build"]
 servicesDone: ["UI/UX Design", "Services Website", "Free Calculators", "Booking Pages", "Blog"]
-featured: false
-order: 6
+featured: true
+order: 5
 resultHeadline: "Consultations, reports and free Kundli tools, online."
 problem: "Six years of astrology practice, and no website to explain the services or let people book."
 stats:
   - { label: "Tech stack", value: "Next.js" }
   - { label: "Category", value: "Services website" }
-  - { label: "Before this", value: "No website" }
+  - { label: "Starting point", value: "Built from scratch" }
 mockupDesktop: "./hero.webp"
 fullPage: "./full.webp"
 mockupMobile: "./mobile.webp"

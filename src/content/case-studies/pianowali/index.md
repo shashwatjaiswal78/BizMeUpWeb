@@ -6,13 +6,13 @@ location: "India"
 services: ["Next.js build", "Landing page"]
 servicesDone: ["UI/UX Design", "Course Website", "Landing Page", "Payment Link"]
 featured: false
-order: 5
+order: 7
 resultHeadline: "A piano course you can join online."
 problem: "A piano teacher with a beginner course to offer, and no website to explain it or take enrolments."
 stats:
   - { label: "Tech stack", value: "Next.js" }
   - { label: "Category", value: "Course website" }
-  - { label: "Before this", value: "No website" }
+  - { label: "Starting point", value: "Built from scratch" }
 mockupDesktop: "./hero.webp"
 fullPage: "./full.webp"
 mockupMobile: "./mobile.webp"

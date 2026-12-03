@@ -5,14 +5,14 @@ industry: "Artist Booking and Events"
 location: "Delhi and Lucknow"
 services: ["Website"]
 servicesDone: ["UI/UX Design", "Booking Website", "Artist Directory", "Enquiry Form"]
-featured: false
-order: 7
+featured: true
+order: 6
 resultHeadline: "260+ acts, one place to book them."
 problem: "A pan-India artist booking company with a large roster and no website to browse it or send an enquiry."
 stats:
   - { label: "Tech stack", value: "Custom build" }
   - { label: "Category", value: "Booking website" }
-  - { label: "Before this", value: "No website" }
+  - { label: "Starting point", value: "Built from scratch" }
 mockupDesktop: "./hero.webp"
 fullPage: "./full.webp"
 mockupMobile: "./mobile.webp"
