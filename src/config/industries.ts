@@ -1,4 +1,4 @@
-// The five industry landing pages. Each entry drives its card on the homepage and
+// The industry landing pages. Each entry drives its card on the industries page and
 // its page at /industries/<slug>/. Content avoids results, guarantees and claims
 // BizMeUp cannot show.
 
@@ -7,7 +7,7 @@ import { enquireHref } from './site';
 export interface Industry {
   slug: string;
   name: string;
-  art: 'restaurant' | 'hotel' | 'healthcare' | 'realestate' | 'interior';
+  art: 'restaurant' | 'hotel' | 'healthcare' | 'realestate' | 'interior' | 'education' | 'events' | 'retail' | 'professional';
   tone: 'orange' | 'mustard' | 'blue' | 'espresso' | 'white';
   card: string;
   headline: string;
@@ -281,5 +281,201 @@ export const industries: Industry[] = [
     cases: ['elemento'],
     seoTitle: 'Website Design for Interior Designers and Architects | BizMeUp',
     seoDescription: 'Portfolio websites, project case studies, social content and local visibility for interior design and architecture studios.',
+  },
+  {
+    slug: 'education-coaching',
+    name: 'Education & Coaching',
+    art: 'education',
+    tone: 'orange',
+    card: 'Courses, teachers and fees explained clearly enough to enrol.',
+    headline: 'Help Students Choose You With Confidence.',
+    intro: 'Students and parents compare teachers, institutes and courses before they get in touch. Show what you teach, who teaches it, what it costs and how to join.',
+    cta: 'Get a Free Education Digital Presence Audit',
+    discovery: [
+      { title: 'They search a subject or skill', text: 'A course, exam or skill, often with a place name or the word “online”.' },
+      { title: 'They check who teaches', text: 'Experience, teaching style and whether it suits a beginner.' },
+      { title: 'They look for the details', text: 'Syllabus, timings, fees and what is included.' },
+      { title: 'They ask before they pay', text: 'A message, a call or a short enquiry is often the last step before enrolling.' },
+    ],
+    challenges: [
+      'Course details spread across chats and posters.',
+      'No website to explain the syllabus and fees.',
+      'The same questions answered again and again.',
+      'Teaching that is good but rarely shown.',
+      'Enrolment and payment that take too many steps.',
+    ],
+    solutions: [
+      { title: 'Course and institute websites', text: 'Courses, curriculum, teacher profiles, fees and answers to common questions.' },
+      { title: 'Enrolment and enquiry options', text: 'Enquiry forms, WhatsApp buttons or a payment link, depending on how you take admissions.' },
+      { title: 'Social content', text: 'Lesson clips, tips and introductions that show how you teach.' },
+      { title: 'Google Business Profile', text: 'For centres students visit: accurate location, timings, photos and review replies.' },
+      { title: 'Search and ads', text: 'Local SEO and campaigns around admissions and new batches.' },
+    ],
+    examples: [
+      { title: 'Content', items: ['Short lesson clips', 'Teacher introductions', 'Student practice moments, with consent', 'Answers to common questions'] },
+      { title: 'Campaigns', items: ['New batch announcements', 'Admission season enquiries', 'Free demo class invitations', 'Course launches'] },
+    ],
+    recommended: [
+      web('One place that explains the course and takes enquiries.'),
+      social('To show your teaching between admission seasons.'),
+      ads('For new batches and launches, with the ad budget separate.'),
+    ],
+    compliance:
+      'Course information, fees and any results must be accurate and approved by you. We do not promise marks, ranks, jobs or admissions. Photos, videos or work by students are used only with their consent, or a parent’s consent for children.',
+    faqs: [
+      { question: 'I teach on my own. Is a website worth it?', answer: 'It can be, if people ask you the same things before joining. A single page can cover the course, your experience, the fee and how to enrol.' },
+      { question: 'Can students pay through the website?', answer: 'We can link to a payment page from your payment provider. A full learning platform with logins is a bigger job that we would scope and quote separately.' },
+      { question: 'Can you record the course videos?', answer: 'Course production is not part of a website package. Tell us what you need and we will say what we can cover.' },
+      rankings,
+    ],
+    cases: ['pianowali'],
+    seoTitle: 'Website Design for Teachers, Coaching and Courses | BizMeUp',
+    seoDescription: 'Course and coaching websites, enrolment enquiries and social content for teachers, institutes and online courses.',
+  },
+  {
+    slug: 'events-entertainment',
+    name: 'Events & Entertainment',
+    art: 'events',
+    tone: 'mustard',
+    card: 'Acts, work and videos that planners can browse and enquire about.',
+    headline: 'Be the Act They Book.',
+    intro: 'Planners want to see the performance before they ask for a price. Put your acts, videos and past work where they can browse them and send the date.',
+    cta: 'Get a Free Events Digital Presence Audit',
+    discovery: [
+      { title: 'They search by occasion', text: 'Wedding bands, corporate anchors, DJs and event planners in a city.' },
+      { title: 'They watch the videos', text: 'Real performance clips do most of the persuading.' },
+      { title: 'They compare options', text: 'Style, line-up, past events and how clearly things are explained.' },
+      { title: 'They ask about a date', text: 'Date, city, venue and budget, usually on WhatsApp.' },
+    ],
+    challenges: [
+      'Videos and photos buried in old posts.',
+      'No single page that shows every act or service.',
+      'Enquiries that arrive without a date or city.',
+      'Relying only on word of mouth and listing sites.',
+      'Profiles that still show old line-ups.',
+    ],
+    solutions: [
+      { title: 'Artist, agency and planner websites', text: 'Acts, services, galleries and videos, organised by occasion.' },
+      { title: 'Searchable directories', text: 'For agencies with many acts: categories, filters and a page for each.' },
+      { title: 'Enquiry forms', text: 'Ask for the date, city, event type and budget up front.' },
+      { title: 'Social content', text: 'Performance reels, behind the scenes and event recaps.' },
+      { title: 'Search and ads', text: 'Pages and campaigns around wedding and event season.' },
+    ],
+    examples: [
+      { title: 'Content', items: ['Performance highlight reels', 'Soundcheck and backstage clips', 'Artist introductions', 'Event recaps'] },
+      { title: 'Campaigns', items: ['Wedding season enquiries', 'Corporate year-end events', 'Festive and New Year bookings'] },
+    ],
+    recommended: [
+      web('A page planners can open, browse and forward.'),
+      social('To keep recent performances visible.'),
+      ads('Around busy seasons, with the ad budget separate.'),
+    ],
+    faqs: [
+      { question: 'Can each act have its own page?', answer: 'Yes. A page per act or service makes it easy to share one link with a planner.' },
+      { question: 'Can we show videos on the website?', answer: 'Yes. Please confirm you have the right to show the videos, music and client events before we publish them.' },
+      { question: 'Do you take bookings and payments online?', answer: 'Most event bookings start with an enquiry and a quote. Online payments can be reviewed and quoted separately.' },
+      rankings,
+    ],
+    cases: ['artist-bridge'],
+    seoTitle: 'Website Design for Artists and Event Businesses | BizMeUp',
+    seoDescription: 'Websites, artist directories, performance reels and enquiry forms for performers, booking agencies and event planners.',
+  },
+  {
+    slug: 'fashion-retail',
+    name: 'Fashion & Retail',
+    art: 'retail',
+    tone: 'blue',
+    card: 'Products shown well, online or in store, with an easy way to buy.',
+    headline: 'Make Your Products Hard to Scroll Past.',
+    intro: 'Shoppers see a product on their phone long before they buy it. Show it clearly, explain the details and make buying or visiting simple.',
+    cta: 'Get a Free Retail Digital Presence Audit',
+    discovery: [
+      { title: 'They discover on social', text: 'Reels, posts and recommendations often come first.' },
+      { title: 'They look closely', text: 'Photos from several angles, sizes, materials and price.' },
+      { title: 'They check whether to trust you', text: 'Reviews, delivery, returns and who is behind the brand.' },
+      { title: 'They buy online or visit', text: 'A checkout, a WhatsApp order or directions to the shop.' },
+    ],
+    challenges: [
+      'Orders handled one message at a time.',
+      'Product photos that undersell the quality.',
+      'No store of your own beyond marketplaces and social pages.',
+      'Sizes, delivery and returns left unclear.',
+      'Ads sending people to pages that are hard to buy from.',
+    ],
+    solutions: [
+      { title: 'Online stores', text: 'Shopify and other store builds with product pages and checkout.' },
+      { title: 'Catalogue websites', text: 'For shops that sell in person: collections, enquiries and directions.' },
+      { title: 'Google Business Profile', text: 'Accurate shop hours, location, photos and review replies.' },
+      { title: 'Product social content', text: 'Styling reels, product close-ups and new arrivals.' },
+      { title: 'Meta and Google Ads', text: 'Campaigns for collections and seasons, tracked to what people do next.' },
+    ],
+    examples: [
+      { title: 'Content', items: ['Styling and try-on reels', 'Product close-ups', 'How it is made', 'New arrivals'] },
+      { title: 'Campaigns', items: ['Festive collections', 'Season launches', 'End of season offers', 'Store visit promotions'] },
+    ],
+    recommended: [
+      web('A store or catalogue that shows your range properly.'),
+      social('To keep new products in front of people.'),
+      ads('Once the store is ready to receive visitors.'),
+    ],
+    faqs: [
+      { question: 'Do we need a full online store?', answer: 'Not always. If most sales happen in person or on WhatsApp, a catalogue with enquiry buttons may be the better first step.' },
+      { question: 'Who adds new products?', answer: 'We can set up the store so your team can add products. We will agree who handles the first upload.' },
+      { question: 'Are payment and delivery charges included?', answer: 'No. Platform subscriptions, payment gateway fees and delivery services are charged by those providers.' },
+      rankings,
+    ],
+    cases: ['kutsu-shoes'],
+    seoTitle: 'Online Store and Retail Website Design | BizMeUp',
+    seoDescription: 'Shopify and catalogue websites, product content and campaigns for fashion, footwear, jewellery and retail businesses.',
+  },
+  {
+    slug: 'professional-services',
+    name: 'Professional Services',
+    art: 'professional',
+    tone: 'espresso',
+    card: 'Expertise explained clearly, so people trust you before they ask.',
+    headline: 'Earn Trust Before the First Conversation.',
+    intro: 'When people choose an expert, they read first and contact later. This covers recruiters, legal practices, consultants and consultation practices: show who you are, what you help with and how to reach you.',
+    cta: 'Get a Free Professional Digital Presence Audit',
+    discovery: [
+      { title: 'They search a problem or a service', text: 'What they need help with, sometimes with a place name.' },
+      { title: 'They check the person', text: 'Experience, qualifications and areas of work.' },
+      { title: 'They read how it works', text: 'The process, what to prepare and, where you publish them, fees.' },
+      { title: 'They make a careful first contact', text: 'A short enquiry, a call or a booked consultation.' },
+    ],
+    challenges: [
+      'No website to confirm you are who a referral said you are.',
+      'Services described in language clients do not use.',
+      'Different visitors, such as employers and candidates, sent to the same page.',
+      'Booking and follow-up done by hand.',
+      'Uncertainty about what your profession allows you to publish.',
+    ],
+    solutions: [
+      { title: 'Practice and firm websites', text: 'Profiles, services or practice areas and clear contact details.' },
+      { title: 'Separate routes for each audience', text: 'Such as one path for candidates and another for employers.' },
+      { title: 'Consultation booking pages', text: 'Packages, what to expect and an easy way to request a time.' },
+      { title: 'Useful articles', text: 'Plain answers to common questions, approved by you.' },
+      { title: 'Search and profile upkeep', text: 'Local SEO and Google Business Profile work where your profession permits it.' },
+    ],
+    examples: [
+      { title: 'Content', items: ['Founder and team introductions', 'Answers to common questions', 'What to expect at a first meeting', 'Plain language guides'] },
+      { title: 'Trust builders', items: ['Qualifications and experience', 'How you work', 'Privacy and fee information'] },
+    ],
+    recommended: [
+      web('A clear, credible site is usually the first step.'),
+      gbp('Where your profession allows it.'),
+      social('Only where permitted, and when you can approve content regularly.'),
+    ],
+    compliance:
+      'Some professions restrict advertising. Under Bar Council of India rules, advocates may not advertise or solicit work, so for law practices we build informational websites only, with no ads or lead generation. For any practice, you approve the content and we do not promise outcomes.',
+    faqs: [
+      { question: 'Can a law firm or advocate have a website?', answer: 'We keep it informational, such as profiles, areas of practice and contact details. Please check the current Bar Council of India rules for your practice. We do not run ads or lead generation for advocates.' },
+      { question: 'Can clients book and pay for a consultation?', answer: 'We can set up booking enquiries or link to your payment provider. Anything more detailed is reviewed and quoted separately.' },
+      { question: 'Will you write about our subject?', answer: 'We draft in plain language from what you tell us. You check it for accuracy and approve it before it is published.' },
+      rankings,
+    ],
+    cases: ['nevoxel-marine-recruitment', 'ahllya-mystic'],
+    seoTitle: 'Website Design for Professional Services | BizMeUp',
+    seoDescription: 'Websites for recruiters, legal practices, consultants and consultation practices that explain your work and build trust.',
   },
 ];

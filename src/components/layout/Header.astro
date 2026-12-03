@@ -33,13 +33,13 @@ const { tone = 'light', wide = false } = Astro.props;
       {
         nav.map((item) =>
           item.children ? (
-            <div class="nav-item relative flex items-center gap-1">
+            <div class="nav-item relative flex items-center">
               <a href={item.href} class="nav-link text-base font-medium no-underline">
                 {item.label}
               </a>
               <button
                 type="button"
-                class="nav-toggle inline-flex h-8 w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
+                class="nav-toggle -mr-[7px] -ml-px inline-flex h-8 w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
                 aria-expanded="false"
                 aria-controls={`menu-${item.label.toLowerCase()}`}
                 aria-label={`Show ${item.label.toLowerCase()} pages`}

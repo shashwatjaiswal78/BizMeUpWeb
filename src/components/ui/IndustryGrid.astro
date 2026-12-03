@@ -1,5 +1,5 @@
 ---
-/** Five industry cards, each linking to its landing page. */
+/** Industry cards, each linking to its landing page. From 1024px: three across, picture beside text. */
 import IndustryArt from './IndustryArt.astro';
 import { industries } from '../../config/industries';
 
@@ -11,18 +11,18 @@ const { headingLevel: Heading = 'h3' } = Astro.props;
 const panel = { orange: 'bg-orange', mustard: 'bg-mustard', blue: 'bg-blue', espresso: 'bg-cream-deep', white: 'bg-cream' };
 ---
 
-<ul class="m-0 flex list-none flex-wrap justify-center gap-6 p-0 lg:gap-7">
+<ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
   {
     industries.map((i) => (
-      <li class="industry-card relative flex w-full flex-col overflow-hidden rounded-[6px] bg-white text-espresso shadow-[var(--shadow-poster)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(20%-23px)]">
-        <div class:list={['px-6 pt-5', panel[i.tone]]}>
+      <li class="industry-card relative flex flex-col overflow-hidden rounded-[6px] bg-white text-espresso shadow-[var(--shadow-poster)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none lg:flex-row">
+        <div class:list={['px-6 pt-5 lg:flex lg:w-[36%] lg:flex-none lg:items-center lg:px-3 lg:pt-0', panel[i.tone]]}>
           <IndustryArt kind={i.art} class="mx-auto max-w-[260px]" />
         </div>
-        <div class="flex flex-1 flex-col gap-3 p-6 xl:p-4">
-          <Heading class="m-0 font-display text-[26px] leading-[1.05] xl:text-[21px] font-extrabold tracking-[-0.02em]">{i.name}</Heading>
-          <p class="m-0 text-[17px] leading-normal text-espresso-soft xl:text-[15px]">{i.card}</p>
-          <a href={`/industries/${i.slug}/`} class="mt-auto text-[16px] font-semibold text-orange-deep after:absolute after:inset-0 after:content-['']">
-            {i.name} solutions &rarr;
+        <div class="flex min-w-0 flex-1 flex-col gap-3 p-6 lg:gap-2 lg:p-4">
+          <Heading class="m-0 font-display text-[26px] leading-[1.05] font-extrabold tracking-[-0.02em] lg:text-[20px]">{i.name}</Heading>
+          <p class="m-0 text-[17px] leading-normal text-espresso-soft lg:text-[14px] lg:leading-snug">{i.card}</p>
+          <a href={`/industries/${i.slug}/`} class="mt-auto text-[16px] font-semibold text-orange-deep after:absolute after:inset-0 after:content-[''] lg:text-[14px]">
+            View solutions<span class="sr-only"> for {i.name}</span> &rarr;
           </a>
         </div>
       </li>

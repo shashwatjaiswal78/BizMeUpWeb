@@ -1,6 +1,6 @@
 ---
 /**
- * Flat illustrations for the five industries, drawn in the same line style as the Process art.
+ * Flat illustrations for the industries, drawn in the same line style as the Process art.
  * Used because there are no approved photographs for most of these industries.
  */
 import type { Industry } from '../../config/industries';
@@ -67,6 +67,58 @@ const { kind, class: className } = Astro.props;
       <path d="M156 34h28l-8-20h-12z" fill="var(--color-mustard)" class="ln" />
       <rect x="66" y="14" width="40" height="28" rx="2" fill="var(--color-white)" class="ln" />
       <path d="M71 36l10-10 8 7 6-5 7 8" fill="none" class="ln thin" />
+    </g>
+  )}
+  {kind === 'education' && (
+    <g>
+      <rect x="56" y="42" width="88" height="56" rx="5" fill="var(--color-white)" class="ln" />
+      <path d="M44 116l12-18h88l12 18z" fill="var(--color-cream)" class="ln" />
+      <path d="M91 56v28l24-14z" fill="var(--color-orange)" class="ln" />
+      <path d="M100 8l34 12-34 12-34-12z" fill="var(--color-espresso)" class="ln" />
+      <path d="M134 20v16" class="ln" />
+      <circle cx="134" cy="38" r="4" fill="var(--color-mustard)" class="ln thin" />
+      <rect x="160" y="104" width="28" height="12" rx="2" fill="var(--color-blue)" class="ln" />
+      <rect x="163" y="92" width="22" height="12" rx="2" fill="var(--color-mustard)" class="ln" />
+      <path d="M21 92l-3-30M28 92V56M34 92l5-28" class="ln" />
+      <rect x="16" y="90" width="22" height="26" rx="3" fill="var(--color-mustard)" class="ln" />
+    </g>
+  )}
+  {kind === 'events' && (
+    <g>
+      <path d="M38 28L74 116H20zM162 28l18 88h-54z" fill="var(--color-white)" />
+      <path d="M22 16l20-8 8 20-20 8zM178 16l-20-8-8 20 20 8z" fill="var(--color-orange)" class="ln" />
+      <rect x="89" y="28" width="22" height="42" rx="11" fill="var(--color-espresso)" class="ln" />
+      <path d="M95 40h10M95 49h10M95 58h10" stroke="var(--color-white)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M80 56a20 22 0 0 0 40 0M100 78v36M84 116h32" fill="none" class="ln" />
+      <rect x="28" y="92" width="36" height="24" rx="3" fill="var(--color-blue)" class="ln" />
+      <ellipse cx="46" cy="92" rx="18" ry="5" fill="var(--color-cream)" class="ln" />
+      <path d="M26 66l16 20M66 66L50 86" class="ln" />
+      <path d="M144 98V70l24-6v28" fill="none" class="ln" />
+      <ellipse cx="138" cy="99" rx="7" ry="5.5" fill="var(--color-mustard)" class="ln" />
+      <ellipse cx="162" cy="93" rx="7" ry="5.5" fill="var(--color-mustard)" class="ln" />
+    </g>
+  )}
+  {kind === 'retail' && (
+    <g>
+      <path d="M20 46l16-10c4 8 16 8 20 0l16 10-8 15-7-3v38H35V58l-7 3z" fill="var(--color-white)" class="ln" />
+      <path d="M82 50V40a18 18 0 0 1 36 0v10" fill="none" class="ln" />
+      <path d="M68 48h64l8 68H60z" fill="var(--color-orange)" class="ln" />
+      <path d="M90 70h20v20l-10 8-10-8z" fill="var(--color-white)" class="ln thin" />
+      <circle cx="100" cy="78" r="3" fill="var(--color-espresso)" />
+      <path d="M146 80c8 4 14 22 30 24 8 1 12 5 12 12h-26l-10-14v14h-6z" fill="var(--color-mustard)" class="ln" />
+    </g>
+  )}
+  {kind === 'professional' && (
+    <g>
+      <path d="M84 56V44h32v12" fill="none" class="ln" />
+      <rect x="56" y="56" width="88" height="60" rx="7" fill="var(--color-blue)" class="ln" />
+      <path d="M56 82h88" class="ln" />
+      <rect x="91" y="75" width="18" height="14" rx="3" fill="var(--color-mustard)" class="ln" />
+      <rect x="16" y="64" width="30" height="42" rx="2" fill="var(--color-white)" class="ln" />
+      <path d="M22 74h18M22 82h18M22 90h10" class="ln thin" />
+      <circle cx="39" cy="98" r="7" fill="var(--color-orange)" class="ln thin" />
+      <path d="M142 14h44v28h-26l-12 11V42h-6z" fill="var(--color-white)" class="ln" />
+      <path d="M153 28h1M164 28h1M175 28h1" class="ln" />
     </g>
   )}
 </svg>

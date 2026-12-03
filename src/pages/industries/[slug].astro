@@ -138,7 +138,7 @@ const section = 'px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,6vh,96px)]';
       <section class:list={[section, 'bg-cream-deep']}>
         <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-[clamp(20px,4vh,40px)]">
           <h2 class={h2}>Related work.</h2>
-          <div class:list={['grid grid-cols-1 gap-8', related.length > 1 && 'md:grid-cols-2 xl:grid-cols-4 xl:gap-4']}>
+          <div class:list={['grid grid-cols-1 gap-8', related.length === 2 && 'max-w-[880px] md:grid-cols-2', related.length > 2 && 'md:grid-cols-2 xl:grid-cols-4 xl:gap-4']}>
             {related.map((entry) => <CaseTile entry={entry} compact={related.length > 1} wide={related.length === 1} />)}
           </div>
         </div>
