@@ -35,7 +35,7 @@ const related = await getCaseStudies((c) => caseServiceSlugs(c, services).includ
 // Hero poster: same colours, tape and rotation as on the wall, at a size that fits beside the headline.
 const { class: _wallClass, large: _large, collapsible: _c, ...style } = posterStyles[service.id];
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: d.title }];
-const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso';
+const sectionTitle = 'm-0 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso';
 ---
 
 <BaseLayout
@@ -46,13 +46,13 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
   schema={[serviceSchema(service, Astro.site)]}
 >
   <!-- Hero -->
-  <section class="bg-cream px-5 pt-28 pb-20 md:px-10 lg:px-16 lg:pt-36 lg:pb-28">
+  <section class="bg-cream px-5 pt-28 pb-20 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,144px)] lg:pb-[clamp(40px,7vh,112px)]">
     <div class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 lg:gap-20">
       <div class="flex max-w-[680px] flex-[1_1_520px] flex-col gap-7">
         <Breadcrumbs items={crumbs} />
         <span class="text-[17px] font-semibold text-orange-deep">{d.title}</span>
         <h1
-          class="m-0 font-display text-[46px] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso sm:text-[clamp(48px,6.2vw,92px)]"
+          class="m-0 font-display text-[46px] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso sm:text-[clamp(48px,min(6.2vw,8.8vh),92px)]"
         >
           {d.headline}
         </h1>
@@ -60,11 +60,11 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
           d.intro.length > 0 ? (
             <div class="flex max-w-[520px] flex-col gap-4">
               {d.intro.map((p) => (
-                <p class="m-0 text-[19px] leading-normal sm:text-[21px]">{p}</p>
+                <p class="m-0 text-[clamp(17px,2.4vh,19px)] leading-normal sm:text-[clamp(17px,2.4vh,21px)]">{p}</p>
               ))}
             </div>
           ) : (
-            <p class="m-0 max-w-[520px] text-[19px] leading-normal sm:text-[21px]">{d.shortDescription}</p>
+            <p class="m-0 max-w-[520px] text-[clamp(17px,2.4vh,19px)] leading-normal sm:text-[clamp(17px,2.4vh,21px)]">{d.shortDescription}</p>
           )
         }
         {
@@ -96,20 +96,20 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
   <!-- What you get -->
   {
     d.whatYouGet.length > 0 && (
-      <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-40">
+      <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-[clamp(40px,7vh,160px)]">
         <div class="mx-auto max-w-[1280px] border-t-2 border-espresso pt-10">
           <h2 class={sectionTitle}>What you get.</h2>
-          <ul class="m-0 mt-10 grid list-none grid-cols-1 gap-x-12 gap-y-7 p-0 md:grid-cols-2">
+          <ul class="m-0 mt-10 list-none p-0 md:columns-2 md:gap-x-12 lg:mt-[clamp(24px,4vh,40px)]">
             {d.whatYouGet.map((item) => (
-              <li class="flex items-start gap-4">
+              <li class="mb-7 flex break-inside-avoid items-start gap-4 lg:mb-[clamp(16px,3vh,28px)]">
                 <span aria-hidden="true" class="mt-0.5 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-espresso text-mustard">
                   <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor">
                     <path d="M13.5 3.5 6 11 2.5 7.5l-1 1L6 13l8.5-8.5z" />
                   </svg>
                 </span>
                 <div class="flex flex-col gap-1">
-                  <h3 class="m-0 font-display text-[24px] leading-[1.15] font-extrabold tracking-[-0.02em] text-espresso">{item.title}</h3>
-                  <p class="m-0 text-[17px] leading-normal">{item.text}</p>
+                  <h3 class="m-0 font-display text-[clamp(20px,2.8vh,24px)] leading-[1.15] font-extrabold tracking-[-0.02em] text-espresso">{item.title}</h3>
+                  <p class="m-0 text-[clamp(15px,2.2vh,17px)] leading-normal">{item.text}</p>
                 </div>
               </li>
             ))}
@@ -138,16 +138,16 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
   <!-- Related case files -->
   {
     related.length > 0 && (
-      <section class="bg-blue px-5 py-24 text-cream md:px-10 lg:px-16 lg:py-40">
+      <section class="bg-blue px-5 py-24 text-cream md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,160px)]">
         <div class="mx-auto max-w-[1280px]">
           <div class="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
-            <h2 class="m-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-cream">
+            <h2 class="m-0 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-cream">
               Related case files.
             </h2>
             <Button href="/work/" variant="cream">See all our work</Button>
           </div>
-          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {related.slice(0, 4).map((entry) => <CaseTile entry={entry} />)}
+          <div class:list={['grid grid-cols-1 gap-8 md:grid-cols-2', 'xl:grid-cols-4 xl:gap-4']}>
+            {related.slice(0, 4).map((entry) => <CaseTile entry={entry} compact />)}
           </div>
         </div>
       </section>
@@ -157,7 +157,7 @@ const sectionTitle = 'm-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95
   <!-- FAQ -->
   {
     d.faqs.length > 0 && (
-      <section class="bg-cream px-5 py-24 md:px-10 lg:px-16 lg:py-40">
+      <section class="bg-cream px-5 py-24 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,160px)]">
         <div class="mx-auto flex max-w-[1280px] flex-wrap gap-12 lg:gap-16">
           <h2 class:list={[sectionTitle, 'flex-[1_1_300px]']}>Questions, answered.</h2>
           <div class="min-w-0 flex-[2_1_560px]">

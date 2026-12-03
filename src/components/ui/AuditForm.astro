@@ -9,13 +9,13 @@ const services = ['Websites', 'Social media', 'Content strategy', 'Performance m
 const budgets = ['Under ₹25K', '₹25K to ₹50K', '₹50K to ₹1L', '₹1L and above'];
 
 const field =
-  'w-full min-h-12 rounded-[10px] border border-espresso-line bg-white p-3.5 font-body text-base text-espresso placeholder:text-muted aria-[invalid=true]:border-orange';
-const labelCls = 'flex flex-col gap-2 text-sm font-medium';
+  'w-full min-h-12 rounded-[10px] border border-espresso-line bg-white p-3.5 font-body text-base lg:min-h-11 lg:py-[clamp(8px,1.3vh,14px)] text-espresso placeholder:text-muted aria-[invalid=true]:border-orange';
+const labelCls = 'flex flex-col gap-2 text-sm font-medium lg:gap-[clamp(4px,1vh,8px)]';
 ---
 
 <div class="audit-form-wrap min-w-0 flex-[1_1_480px]">
   <form
-    class="audit-form flex flex-col gap-[22px] rounded-[16px] border border-mustard/45 bg-white p-6 text-espresso sm:p-9"
+    class="audit-form flex flex-col gap-[22px] lg:gap-[clamp(10px,1.8vh,22px)] rounded-[16px] border border-mustard/45 bg-white p-6 text-espresso sm:p-9 lg:p-[clamp(20px,3vh,36px)]"
     novalidate
     data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT ?? ''}
   >
@@ -75,7 +75,7 @@ const labelCls = 'flex flex-col gap-2 text-sm font-medium';
 
     <button
       type="submit"
-      class="min-h-[52px] cursor-pointer rounded-full border-0 bg-orange-deep px-6 py-[18px] font-body text-[17px] font-semibold text-white shadow-[0_10px_20px_rgba(180,71,44,0.28)] transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 motion-reduce:transform-none"
+      class="min-h-[52px] cursor-pointer rounded-full border-0 bg-orange-deep px-6 py-[18px] lg:py-[clamp(12px,2vh,18px)] font-body text-[17px] font-semibold text-white shadow-[0_10px_20px_rgba(180,71,44,0.28)] transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 motion-reduce:transform-none"
     >
       Book my audit
     </button>
@@ -86,12 +86,12 @@ const labelCls = 'flex flex-col gap-2 text-sm font-medium';
   </form>
 
   <div
-    class="audit-success flex flex-col items-start gap-6 rounded-[16px] border border-mustard/45 bg-white p-6 text-espresso sm:p-9"
+    class="audit-success flex flex-col items-start gap-6 rounded-[16px] border border-mustard/45 bg-white p-6 text-espresso sm:p-9 lg:p-[clamp(20px,3vh,36px)]"
     tabindex="-1"
     role="status"
     hidden
   >
-    <p class="m-0 font-display text-[clamp(28px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.03em]">
+    <p class="m-0 font-display text-[clamp(28px,min(3vw,3.8vh),40px)] leading-[1.05] font-extrabold tracking-[-0.03em]">
       Audit booked. We’ll message you on WhatsApp within one working day.
     </p>
     <a

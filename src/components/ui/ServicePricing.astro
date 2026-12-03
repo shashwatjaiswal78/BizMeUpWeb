@@ -14,14 +14,14 @@ const priced = ['websites', 'social-media', 'google-business-profile-management'
 
 {
   priced.includes(service) && (
-    <section class="bg-white px-5 py-16 md:px-10 lg:px-16 lg:py-24">
-      <div class="mx-auto flex max-w-[1280px] flex-col items-start gap-8">
-        <h2 class="m-0 font-display text-[clamp(36px,4.4vw,64px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
+    <section class="bg-white px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,96px)]">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-start gap-8 lg:gap-[clamp(18px,3vh,32px)]">
+        <h2 class="m-0 font-display text-[clamp(36px,min(4.4vw,6.1vh),64px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
           What it costs.
         </h2>
 
         {service === 'websites' && (
-          <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
             {websitePlans.map((plan) => <li><PricingCard plan={plan} /></li>)}
           </ul>
         )}

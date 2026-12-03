@@ -31,14 +31,14 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, 
   schema={[articleSchema(post, Astro.site)]}
 >
   <article>
-    <header class="bg-cream px-5 pt-32 pb-12 md:px-10 lg:px-16 lg:pt-44 lg:pb-16">
+    <header class="bg-cream px-5 pt-32 pb-12 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,64px)]">
       <div class="mx-auto flex max-w-[860px] flex-col gap-6">
         <Breadcrumbs items={crumbs} />
         <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
           <time datetime={d.publishedAt.toISOString()}>{formatDate(d.publishedAt)}</time>
           {d.tags.map((t) => <span class="rounded-full bg-cream-deep px-3 py-1 font-semibold text-espresso-soft">{t}</span>)}
         </div>
-        <h1 class="m-0 font-display text-[clamp(44px,6vw,88px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-espresso">
+        <h1 class="m-0 font-display text-[clamp(44px,min(6vw,8.4vh),88px)] leading-[0.92] font-extrabold tracking-[-0.045em] text-espresso">
           {d.title}
         </h1>
         <p class="m-0 text-[clamp(19px,1.8vw,24px)] leading-[1.45] text-espresso-soft">{d.description}</p>
@@ -53,7 +53,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, 
       )
     }
 
-    <div class="post-body bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-24">
+    <div class="post-body bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,96px)]">
       <div class="mx-auto max-w-[860px]">
         <div class="max-w-[760px]">
           <Content />

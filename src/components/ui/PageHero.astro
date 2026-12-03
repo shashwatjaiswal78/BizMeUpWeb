@@ -13,15 +13,15 @@ interface Props {
 const { title, crumbs, kicker, intro } = Astro.props;
 ---
 
-<section class="bg-cream px-5 pt-28 pb-16 md:px-10 lg:px-16 lg:pt-36 lg:pb-24">
+<section class="bg-cream px-5 pt-28 pb-16 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,144px)] lg:pb-[clamp(40px,7vh,96px)]">
   <div class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-12 lg:gap-20">
     <div class="flex min-w-0 flex-[1_1_520px] flex-col items-start gap-6">
       <Breadcrumbs items={crumbs} />
       {kicker && <span class="text-[17px] font-semibold text-orange-deep">{kicker}</span>}
-      <h1 class="m-0 max-w-[900px] text-balance font-display text-[clamp(40px,6vw,88px)] leading-[0.94] font-extrabold tracking-[-0.04em] text-espresso">
+      <h1 class="m-0 max-w-[900px] text-balance font-display text-[clamp(40px,min(6vw,8.4vh),88px)] leading-[0.94] font-extrabold tracking-[-0.04em] text-espresso">
         {title}
       </h1>
-      {intro && <p class="m-0 max-w-[640px] text-[19px] leading-normal text-espresso-soft sm:text-[21px]">{intro}</p>}
+      {intro && <p class="m-0 max-w-[640px] text-[clamp(17px,2.4vh,19px)] leading-normal text-espresso-soft sm:text-[clamp(17px,2.4vh,21px)]">{intro}</p>}
       {
         Astro.slots.has('actions') && (
           <div class="flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap">

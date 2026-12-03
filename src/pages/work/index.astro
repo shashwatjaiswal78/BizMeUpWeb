@@ -21,13 +21,13 @@ const filters = [
   image="/og/work.png"
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Work' }]}
 >
-  <section class="bg-cream px-5 pt-32 pb-14 md:px-10 lg:px-16 lg:pt-44 lg:pb-20">
+  <section class="bg-cream px-5 pt-32 pb-14 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,80px)]">
     <div class="mx-auto flex max-w-[1280px] flex-col gap-10">
       <div class="flex flex-col gap-4">
-        <h1 class="m-0 font-display text-[clamp(48px,7vw,112px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-espresso">
+        <h1 class="m-0 font-display text-[clamp(48px,min(7vw,10.7vh),112px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-espresso">
           The Case Files.
         </h1>
-        <p class="m-0 text-[19px] sm:text-[21px]">Real businesses. Real problems. Lights&nbsp;on.</p>
+        <p class="m-0 text-[clamp(17px,2.4vh,19px)] sm:text-[clamp(17px,2.4vh,21px)]">Real businesses. Real problems. Lights&nbsp;on.</p>
       </div>
 
       <div class="work-filters hidden flex-wrap gap-2.5" role="group" aria-label="Filter by service">
@@ -47,7 +47,7 @@ const filters = [
     </div>
   </section>
 
-  <section class="bg-blue px-5 py-16 md:px-10 lg:px-16 lg:py-28">
+  <section class="bg-blue px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,112px)]">
     <div class="mx-auto max-w-[1280px]">
       <p class="work-count m-0 mb-8 text-[15px] text-white" aria-live="polite">
         {cases.length} case files

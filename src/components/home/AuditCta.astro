@@ -20,7 +20,7 @@ const Heading = page ? 'h1' : 'h2';
   id="audit"
   class:list={[
     'relative overflow-hidden bg-orange-deep px-5 text-cream md:px-10 lg:px-16',
-    page ? 'pt-32 pb-12 lg:pt-44 lg:pb-20' : 'pt-12 pb-12 lg:pt-20 lg:pb-20',
+    page ? 'pt-32 pb-12 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,80px)]' : 'pt-12 pb-12 lg:pt-20 lg:pb-[clamp(40px,7vh,80px)]',
   ]}
 >
   <div
@@ -33,11 +33,11 @@ const Heading = page ? 'h1' : 'h2';
   <div class="relative mx-auto flex max-w-[1280px] flex-wrap items-start gap-12 lg:gap-[72px]">
     <div class="flex flex-[1_1_440px] flex-col gap-7">
       <Heading
-        class="m-0 font-display text-[clamp(56px,8vw,128px)] leading-[0.88] font-extrabold tracking-[-0.05em] text-white"
+        class="m-0 font-display text-[clamp(56px,min(8vw,12.2vh),128px)] leading-[0.88] font-extrabold tracking-[-0.05em] text-white"
       >
         Ready to be seen?
       </Heading>
-      <p class="m-0 max-w-[480px] text-[19px] leading-normal text-white sm:text-[21px]">
+      <p class="m-0 max-w-[480px] text-[clamp(17px,2.4vh,19px)] leading-normal text-white sm:text-[clamp(17px,2.4vh,21px)]">
         Get a free visibility audit. We’ll show you exactly what’s keeping you invisible, and how to fix it.
       </p>
       <ul class="m-0 flex flex-col gap-3 p-0 text-[17px] text-white/80 list-none">

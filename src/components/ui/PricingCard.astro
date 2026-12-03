@@ -18,22 +18,22 @@ const { plan, quarterly, headingLevel: Heading = 'h3', interest = plan.name } = 
 <article
   id={plan.id}
   class:list={[
-    'flex h-full flex-col gap-5 rounded-[8px] p-7 shadow-[var(--shadow-poster)]',
+    'flex h-full flex-col gap-5 rounded-[8px] p-7 shadow-[var(--shadow-poster)] lg:gap-[clamp(10px,1.8vh,20px)] lg:p-[clamp(16px,2.6vh,28px)]',
     plan.featured ? 'bg-espresso text-cream' : 'bg-white text-espresso',
   ]}
 >
   <div class="flex flex-col gap-2">
     {plan.featured && <span class="self-start rounded-full bg-mustard px-3.5 py-1.5 text-[13px] font-semibold text-espresso">Recommended</span>}
-    <Heading class:list={['m-0 font-display text-[28px] leading-[1.05] font-extrabold tracking-[-0.02em]', plan.featured ? 'text-cream' : 'text-espresso']}>
+    <Heading class:list={['m-0 font-display text-[clamp(21px,3vh,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]', plan.featured ? 'text-cream' : 'text-espresso']}>
       {plan.name}
     </Heading>
-    {plan.summary && <p class="m-0 text-base leading-normal">{plan.summary}</p>}
+    {plan.summary && <p class="m-0 text-[clamp(14px,2vh,16px)] leading-snug">{plan.summary}</p>}
   </div>
   <p class="m-0 flex flex-wrap items-baseline gap-x-2">
-    <span class="font-display text-[44px] leading-none font-extrabold tracking-[-0.035em]">{plan.price}</span>
+    <span class="font-display text-[clamp(32px,5vh,44px)] leading-none font-extrabold tracking-[-0.035em]">{plan.price}</span>
     <span class="text-base font-semibold">{plan.unit}</span>
   </p>
-  <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-base leading-snug">
+  <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-[clamp(14px,2vh,16px)] leading-snug lg:gap-[clamp(4px,0.9vh,10px)]">
     {
       plan.features.map((f) => (
         <li class="flex items-start gap-2.5">

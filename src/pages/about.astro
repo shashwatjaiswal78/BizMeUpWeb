@@ -20,9 +20,9 @@ const values = [
   image="/og/about.png"
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
 >
-  <section class="bg-cream px-5 pt-32 pb-20 md:px-10 lg:px-16 lg:pt-44 lg:pb-28">
+  <section class="bg-cream px-5 pt-32 pb-20 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,112px)]">
     <div class="mx-auto flex max-w-[1280px] flex-col gap-10">
-      <h1 class="m-0 max-w-[1100px] font-display text-[clamp(48px,7vw,112px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-espresso">
+      <h1 class="m-0 max-w-[1100px] font-display text-[clamp(48px,min(7vw,10.7vh),112px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-espresso">
         Turning Business Challenges into Success Stories
       </h1>
       <p class="m-0 max-w-[760px] text-[clamp(20px,2vw,28px)] leading-[1.4] text-espresso-soft">
@@ -32,11 +32,11 @@ const values = [
   </section>
 
   <FounderNote>
-    <p class="m-0 max-w-[600px] text-[19px] leading-[1.55] text-espresso-soft sm:text-[21px]">
+    <p class="m-0 max-w-[600px] text-[clamp(17px,2.4vh,19px)] leading-[1.55] text-espresso-soft sm:text-[clamp(17px,2.4vh,21px)]">
       I started BizMeUp after years of watching great products and honest businesses get drowned out, not because they
       weren’t good enough, but because nobody could find them. The work was always there. The visibility wasn’t.
     </p>
-    <p class="m-0 max-w-[600px] text-[19px] leading-[1.55] text-espresso-soft sm:text-[21px]">
+    <p class="m-0 max-w-[600px] text-[clamp(17px,2.4vh,19px)] leading-[1.55] text-espresso-soft sm:text-[clamp(17px,2.4vh,21px)]">
       So we built a studio for exactly those businesses: resorts, showrooms, stores and firms with something real to
       offer and a story worth telling. We handle the websites, the content and the campaigns, and we stay small so the
       people you talk to are the people doing the work.
@@ -45,9 +45,9 @@ const values = [
 
   <Process title="How BizMeUp works." />
 
-  <section class="bg-cream px-5 py-24 md:px-10 lg:px-16 lg:py-40">
+  <section class="bg-cream px-5 py-24 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,160px)]">
     <div class="mx-auto max-w-[1280px]">
-      <h2 class="m-0 border-t-2 border-espresso pt-10 font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
+      <h2 class="m-0 border-t-2 border-espresso pt-10 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
         What we stand for.
       </h2>
       <ul class="mt-16 grid list-none grid-cols-1 gap-11 p-0 md:grid-cols-3">

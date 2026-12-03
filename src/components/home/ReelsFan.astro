@@ -14,21 +14,21 @@ interface Props {
 const { showLink = true } = Astro.props;
 ---
 
-<section class="overflow-hidden bg-cream px-5 py-16 text-espresso md:px-10 lg:px-16 lg:py-20">
+<section class="overflow-hidden bg-cream px-5 py-16 text-espresso md:px-10 lg:px-16 lg:py-[clamp(28px,4.4vh,80px)]">
   <div class="mx-auto max-w-[1280px]">
-    <h2 class="m-0 font-display text-[clamp(40px,5vw,76px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
+    <h2 class="m-0 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
       Content that stops the scroll.
     </h2>
     <p class="m-0 mt-4 max-w-[480px] text-[17px] leading-normal text-espresso-soft sm:text-[19px]">Reels we’ve made for brands that wanted to be seen.</p>
   </div>
 
-  <div class="mt-8 lg:mt-10">
+  <div class="mt-8 lg:mt-[clamp(12px,2.4vh,40px)]">
     <CardFanCarousel cards={resolvedReels} label="Reels we’ve made for clients" />
   </div>
 
   {
     showLink && (
-      <div class="mt-6 flex justify-center">
+      <div class="mt-6 flex justify-center lg:mt-[clamp(10px,2vh,24px)]">
         <Button href="/services/social-media/" variant="espresso" size="sm">See our social work</Button>
       </div>
     )

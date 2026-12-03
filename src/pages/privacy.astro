@@ -54,21 +54,21 @@ const sections = [
   description="How BizMeUp collects, uses and protects your personal information."
   breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
 >
-  <section class="bg-cream px-5 pt-32 pb-16 md:px-10 lg:px-16 lg:pt-44 lg:pb-20">
+  <section class="bg-cream px-5 pt-32 pb-16 md:px-10 lg:px-16 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,80px)]">
     <div class="mx-auto flex max-w-[820px] flex-col gap-6">
-      <h1 class="m-0 font-display text-[clamp(40px,6vw,88px)] leading-[0.92] font-extrabold tracking-[-0.04em] text-espresso">
+      <h1 class="m-0 font-display text-[clamp(40px,min(6vw,8.4vh),88px)] leading-[0.92] font-extrabold tracking-[-0.04em] text-espresso">
         Privacy policy
       </h1>
       <p class="m-0 text-[17px] text-espresso/70">Effective date: 6 October 2026.</p>
     </div>
   </section>
 
-  <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-40">
+  <section class="bg-cream px-5 pb-24 md:px-10 lg:px-16 lg:pb-[clamp(40px,7vh,160px)]">
     <div class="mx-auto flex max-w-[820px] flex-col gap-12">
       {
         sections.map((s) => (
           <div class="flex flex-col gap-4 border-t-2 border-espresso pt-8">
-            <h2 class="m-0 font-display text-[clamp(26px,3vw,40px)] leading-[1.05] font-extrabold tracking-[-0.03em] text-espresso">
+            <h2 class="m-0 font-display text-[clamp(26px,min(3vw,3.8vh),40px)] leading-[1.05] font-extrabold tracking-[-0.03em] text-espresso">
               {s.heading}
             </h2>
             {s.body.map((p) => <p class="m-0 text-[18px] leading-[1.6] text-espresso-soft">{p}</p>)}
