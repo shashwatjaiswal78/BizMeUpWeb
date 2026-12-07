@@ -20,6 +20,21 @@
   }
 }
 
+/* Homepage section rhythm (December 2026, modelled on artistbridge.in): one gap above and below every
+   section, the same in every section, so the divider lines sit exactly halfway. Scales with screen height
+   on desktop (52px at 700px tall, 67px at 900px, 80px at 1080px). --section-head-gap is the space from a
+   section's heading block to its content. */
+:root {
+  --section-space: 56px;
+  --section-head-gap: 28px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --section-space: clamp(48px, 7.4vh, 96px);
+    --section-head-gap: clamp(24px, 3vh, 32px);
+  }
+}
+
 @layer base {
   html {
     /* Keeps anchor targets clear of the fixed header */
@@ -39,11 +54,12 @@
     overflow-x: hidden;
   }
 
+  /* Text accents use the brand orange (client request, December 2026; was orange-deep). */
   a {
-    color: var(--color-orange-deep);
+    color: var(--color-orange);
   }
   a:hover {
-    color: var(--color-orange-deeper);
+    color: var(--color-espresso);
   }
 
   :focus-visible {
@@ -64,6 +80,19 @@
 }
 
 @layer components {
+  /* Homepage sections: shared vertical padding and one heading size (statement headlines excepted). */
+  .section-y {
+    padding-top: var(--section-space);
+    padding-bottom: var(--section-space);
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(40px, min(5vw, 7.2vh), 76px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
   /* Headline styles shared across sections, values from the reference file */
   .display {
     font-family: var(--font-display);

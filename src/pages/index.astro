@@ -4,13 +4,14 @@ import { organization, localBusiness } from '../lib/schema';
 import Hero from '../components/home/Hero.astro';
 import StatBar from '../components/home/StatBar.astro';
 import Manifesto from '../components/home/Manifesto.astro';
+import ServicesBand from '../components/home/ServicesBand.astro';
 import Services from '../components/home/Services.astro';
 import CaseFiles from '../components/home/CaseFiles.astro';
 import ReelsFan from '../components/home/ReelsFan.astro';
 import Process from '../components/home/Process.astro';
 import WhyUs from '../components/home/WhyUs.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import FounderNote from '../components/home/FounderNote.astro';
+import Founders from '../components/home/Founders.astro';
 import HomeBlog from '../components/home/HomeBlog.astro';
 import AuditCta from '../components/home/AuditCta.astro';
 ---
@@ -25,13 +26,23 @@ import AuditCta from '../components/home/AuditCta.astro';
   <Hero />
   <StatBar />
   <Manifesto />
-  <FounderNote />
+  <ServicesBand />
   <Services />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
   <ReelsFan />
-  <CaseFiles />
-  <Process />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
+  <Founders />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
   <WhyUs />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
+  <Process />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
+  <CaseFiles />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
   <Testimonials />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
   <HomeBlog />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
   <AuditCta />
+  <div aria-hidden="true" class="h-px bg-espresso/10"></div>
 </BaseLayout>

@@ -17,7 +17,7 @@ export function organization(base?: URL) {
     slogan: site.tagline,
     email: site.email,
     telephone: '+917309138731',
-    founder: { '@type': 'Person', name: 'Shashwat Jaiswal' },
+    founder: { '@type': 'Person', name: 'Arihan Jaiswal' },
     sameAs: [site.instagram.url, site.linkedin.url].filter(Boolean),
     logo: abs('/icon-512.png', base),
   };
@@ -36,7 +36,9 @@ export function localBusiness(base?: URL) {
     telephone: '+917309138731',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: '41, Eldeco Greens, Gomti Nagar',
       addressLocality: 'Lucknow',
+      postalCode: '226010',
       addressRegion: 'Uttar Pradesh',
       addressCountry: 'IN',
     },
@@ -110,7 +112,7 @@ export function articleSchema(post: Post, base?: URL) {
     datePublished: d.publishedAt.toISOString(),
     url: abs(`/blog/${post.id}`, base),
     image: abs(`/og/blog/${post.id}.png`, base),
-    author: { '@type': 'Person', name: 'Shashwat Jaiswal' },
+    author: { '@type': 'Person', name: 'Arihan Jaiswal' },
     publisher: { '@id': abs('/#organization', base) },
     keywords: d.tags.join(', '),
   };

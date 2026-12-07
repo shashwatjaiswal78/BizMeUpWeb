@@ -6,18 +6,21 @@
  */
 import { Picture } from 'astro:assets';
 import Tape from '../ui/Tape.astro';
-import founderPhoto from '../../assets/founder/shashwat.webp';
+import founderPhoto from '../../assets/founder/founder.webp';
+
+// The homepage uses the shared section rhythm (global.css); other pages keep their own spacing.
+const home = Astro.url.pathname === '/';
 ---
 
 <!-- Cream between the white Manifesto and Services, so the colour change itself divides the sections. -->
-<section id="founder" class="bg-cream px-5 pt-16 pb-24 md:px-10 lg:px-16 lg:pt-20 lg:pb-[110px]">
+<section id="founder" class:list={['bg-cream px-5 md:px-10 lg:px-16', home ? 'section-y' : 'pt-16 pb-24 lg:pt-20 lg:pb-[110px]']}>
   <div class="mx-auto flex max-w-[1100px] flex-wrap items-center gap-10 sm:gap-14 lg:gap-[72px]">
     <div class="relative w-full max-w-[360px] flex-[0_1_360px] max-sm:mx-auto max-sm:w-[86%]" style="transform:rotate(-3deg)">
       <Tape color="rgba(244,185,66,0.75)" width={110} height={30} rotate={4} style="top:-14px;left:50%;margin-left:-55px" />
       <div class="aspect-[4/5] overflow-hidden border-[14px] border-white bg-espresso-soft" style="box-shadow:var(--shadow-poster-lg)">
         <Picture
           src={founderPhoto}
-          alt="Shashwat Jaiswal, founder of BizMeUp, smiling with a cup of coffee"
+          alt="Arihan Jaiswal, founder of BizMeUp, smiling with a cup of coffee"
           widths={[360, 540, 720]}
           sizes="(min-width: 640px) 332px, 76vw"
           formats={['avif']}
@@ -29,15 +32,17 @@ import founderPhoto from '../../assets/founder/shashwat.webp';
       </div>
     </div>
 
-    <div class="flex flex-[1_1_420px] flex-col gap-6 max-lg:contents">
+    <div class:list={['flex flex-[1_1_420px] flex-col max-lg:contents', home ? 'gap-[var(--section-head-gap)]' : 'gap-6']}>
       <h2
-        class="m-0 w-full font-display text-[clamp(44px,min(5.4vw,7.6vh),80px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-espresso max-lg:order-first max-lg:mb-2"
+        class:list={['w-full text-espresso max-lg:order-first max-lg:mb-2', home ? 'section-title' : 'm-0 font-display text-[clamp(44px,min(5.4vw,7.6vh),80px)] leading-[0.95] font-extrabold tracking-[-0.04em]']}
       >
-        Hi, I’m <span class="text-orange-deep">Shashwat</span>
+        Hi, I’m <span class="text-orange">Arihan</span>
       </h2>
       <div class="flex flex-col gap-5 max-lg:w-full">
         <p class="m-0 max-w-[600px] text-[clamp(17px,2.4vh,19px)] leading-[1.55] text-espresso-soft sm:text-[clamp(17px,2.4vh,21px)]">
-          I’ve spent five years in marketing, across brand management, social and paid ads, watching good businesses lose
+          I’ve spent five years in marketing, across brand management, social and paid ads, working with names like{' '}
+          <strong class="font-semibold text-espresso">the Indian Air Force</strong>{' '}and{' '}
+          <strong class="font-semibold text-espresso">the Hyatt group</strong>. And all along, I watched good businesses lose
           to louder ones.
         </p>
         <p class="m-0 max-w-[600px] text-[clamp(17px,2.4vh,19px)] leading-[1.55] text-espresso-soft sm:text-[clamp(17px,2.4vh,21px)]">

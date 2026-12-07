@@ -16,6 +16,17 @@ export const site = {
   whatsappMessage: "Hi BizMeUp, I’d like a free visibility audit.",
 };
 
+/** Office addresses, shown on the contact page. The first is the head office (also used in LocalBusiness schema). */
+export const offices: { city: string; label?: string; lines: string[] }[] = [
+  { city: 'Lucknow', label: 'Head Office', lines: ['41, Eldeco Greens, Gomti Nagar,', 'Lucknow, 226010'] },
+  { city: 'Mumbai (Thane)', lines: ['Solus, Hiranandani Business Park,', '1511, Thane, Maharashtra 400607'] },
+  { city: 'Gurgaon', lines: ['J-307, Rail Vihar, Sector 15, Part II,', 'Gurgaon, 122001'] },
+];
+
+/** Google Maps search link for an office address. */
+export const mapsUrl = (lines: string[]) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lines.join(' ').replace(/,\s*$/, ''))}`;
+
 export const nav: { label: string; href: string; children?: { label: string; href: string }[] }[] = [
   {
     label: 'Services',

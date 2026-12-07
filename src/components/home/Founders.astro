@@ -1,0 +1,529 @@
+---
+/**
+ * "Hi, we’re BizMeUp." (homepage; About tells the longer story in AboutStory). One shared story in the middle, the two founders
+ * on the outer edges as taped prints over pop-art halftone backings. Each print wears a comic speech-bubble name
+ * tag and two floating fact stickers.
+ *
+ * Motion (client request, December 2026): when the section scrolls in, the bubbles and stickers pop in with a
+ * small overshoot, then keep a gentle float (paused off screen). Transform and opacity only. No-JS and reduced
+ * motion: everything shows, still.
+ *
+ * Layout: desktop (1200px+) print | story | print. Below that: heading, the two prints side by side, then the
+ * story. The fact stickers show from 768px (the story already carries the same facts).
+ */
+import { Picture } from 'astro:assets';
+import Tape from '../ui/Tape.astro';
+import Button from '../ui/Button.astro';
+import arihanPhoto from '../../assets/founder/founder.webp';
+import maneswitaPhoto from '../../assets/team/maneswita.webp';
+
+const founders = [
+  {
+    id: 'arihan',
+    first: 'Arihan',
+    role: 'Founder',
+    photo: arihanPhoto,
+    alt: 'Arihan Jaiswal, founder of BizMeUp, smiling with a cup of coffee',
+    position: '50% 35%',
+    zoom: 1,
+    side: 'left',
+    facts: [
+      { label: 'Indian Air Force', icon: 'plane' },
+      { label: 'Hyatt group', icon: 'hotel' },
+    ],
+  },
+  {
+    id: 'maneswita',
+    first: 'Maneswita',
+    role: 'Creative Director & Co-Founder',
+    photo: maneswitaPhoto,
+    alt: 'Maneswita Jaiswal, Creative Director and Co-Founder of BizMeUp, smiling outdoors',
+    position: '50% 30%',
+    // Wide shot: crop in so her face reads at the same size as Arihan's.
+    zoom: 1.35,
+    side: 'right',
+    facts: [
+      { label: '500+ live shows', icon: 'note' },
+      { label: 'Artist Bridge', icon: 'mic' },
+    ],
+  },
+] as const;
+
+// Line icons for the fact stickers (24px grid, stroked).
+const icons: Record<string, string> = {
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />',
+  hotel: '<path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16" /><path d="M2 21h20M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2" />',
+  note: '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8" />',
+};
+---
+
+<section id="founders" class="founders section-y overflow-hidden bg-cream px-5 text-espresso md:px-10 lg:px-16" data-founders>
+  <div class="founders-layout mx-auto max-w-[1280px]">
+    <div class="founders-head">
+      <h2 class="section-title text-balance">Hi, we’re <span class="text-orange">BizMeUp</span>.</h2>
+      <p class="m-0 mt-4 text-[17px] leading-normal font-semibold text-espresso sm:text-[19px]">Brother and sister. A planner and a natural.</p>
+    </div>
+
+    {
+      founders.map((f, i) => (
+        <div class:list={['founder', `founder--${f.side}`]}>
+          <div class="founder-frame">
+            <span aria-hidden="true" class="founder-dots" />
+            <div class="founder-print">
+              <Tape color="rgba(244,185,66,0.8)" width={78} height={24} rotate={f.side === 'left' ? 5 : -5} style="top:-12px;left:50%;margin-left:-39px" />
+              <div class="aspect-[4/5] overflow-hidden border-[10px] border-white bg-espresso-soft" style="box-shadow:var(--shadow-poster-lg)">
+                <Picture
+                  src={f.photo}
+                  alt={f.alt}
+                  widths={[240, 360, 500]}
+                  sizes="(min-width: 1200px) 290px, (min-width: 768px) 230px, 45vw"
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  quality={78}
+                  loading="lazy"
+                  class="block h-full w-full object-cover"
+                  style={`object-position:${f.position};transform:scale(${f.zoom});transform-origin:${f.position}`}
+                  pictureAttributes={{ class: 'block h-full w-full' }}
+                />
+              </div>
+            </div>
+
+            <p class="pop bubble-wrap m-0" style={`--d:${i * 160}ms`}>
+              <span class="bubble float" style={`--fd:${i ? 4.6 : 4}s;--fdelay:${i ? -1.3 : 0}s`}>
+                <span class="bubble-role">{f.role}</span>
+                <span class="bubble-name font-display">{f.first}</span>
+              </span>
+            </p>
+
+            {f.facts.map((fact, j) => (
+              <span aria-hidden="true" class:list={['pop fact-wrap', `fact-${j}`]} style={`--d:${320 + i * 160 + j * 120}ms`}>
+                <span class="fact float" style={`--fd:${3.4 + j * 0.9}s;--fdelay:${-(i + j) * 0.8}s`}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[fact.icon]} />
+                  {fact.label}
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <div class="founders-story">
+      <p class="m-0">
+        <strong class="name-a">Arihan</strong> has spent five years in marketing, across brand management, social and paid
+        ads, for names like the Indian Air Force and the Hyatt group. <strong class="name-m">Maneswita</strong> is a drummer,
+        DJ and composer with 500+ shows and counting, who also manages artists at Artist Bridge and was the highest-voted
+        contestant in a competition in Australia.
+      </p>
+      <p class="founders-pull m-0 font-display">He plans the route. She finds the shortcut.</p>
+      <p class="m-0">
+        Different stages, same thing we kept seeing: good businesses losing to louder ones. So we put the two crafts
+        together. Arihan works on how the right people find you. Maneswita works on what makes them stop, look and
+        remember. <strong class="font-semibold text-espresso">The sibling debates stay off your invoice.</strong>
+      </p>
+      <div class="founders-close">
+        <p class="m-0">Small on purpose, so you always work with the two of us.</p>
+        <Button href="/about#team" variant="outline" size="sm" class="shrink-0">Meet the team</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Layout ---------- */
+  .founders-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'head head'
+      'a m'
+      'story story';
+    column-gap: clamp(16px, 5vw, 40px);
+  }
+  .founders-head {
+    grid-area: head;
+    text-align: center;
+  }
+  .founder--left {
+    grid-area: a;
+  }
+  .founder--right {
+    grid-area: m;
+  }
+  .founders-story {
+    grid-area: story;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-espresso-soft);
+  }
+  .founder {
+    /* Room above for the bubble on phones and tablets. */
+    padding: 64px 0 var(--section-head-gap);
+    margin-top: var(--section-head-gap);
+    display: flex;
+    justify-content: center;
+  }
+  .founder-frame {
+    position: relative;
+    width: min(100%, 230px);
+  }
+  /* Pull line: the turn in the story, set as display type between the two body paragraphs. */
+  .founders-pull {
+    position: relative;
+    padding-left: 18px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-espresso);
+    text-wrap: balance;
+  }
+  .founders-pull::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    bottom: 0.12em;
+    width: 5px;
+    border-radius: 3px;
+    background: linear-gradient(var(--color-orange) 50%, var(--color-mustard) 50%);
+  }
+  .founders-close {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(25 25 25 / 0.1);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-espresso);
+  }
+  .founders-close p {
+    flex: 1 1 240px;
+  }
+
+  @media (min-width: 640px) {
+    .founders-story {
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .founders-layout {
+      grid-template-columns: clamp(190px, min(20vw, 40vh), 290px) minmax(0, 600px) clamp(190px, min(20vw, 40vh), 290px);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        'a head m'
+        'a story m';
+      justify-content: space-between;
+      align-items: center;
+      column-gap: clamp(40px, 5vw, 96px);
+    }
+    .founders-head {
+      align-self: end;
+      text-align: left;
+    }
+    .founders-story {
+      align-self: start;
+      margin: var(--section-head-gap) 0 0;
+      gap: clamp(12px, 2vh, 18px);
+      font-size: clamp(16px, 2.4vh, 18px);
+    }
+    .founders-pull {
+      font-size: clamp(21px, 3.4vh, 27px);
+    }
+    .founder {
+      padding: 0;
+      margin: 0;
+      align-self: center;
+    }
+    .founder-frame {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Print and halftone backing ---------- */
+  .founder-print {
+    position: relative;
+    z-index: 1;
+    transform: rotate(-3deg);
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .founder--right .founder-print {
+    transform: rotate(3deg);
+  }
+  .founder-dots {
+    position: absolute;
+    inset: 18px -14px -16px 16px;
+    border-radius: 6px;
+    background: radial-gradient(var(--color-blue) 1.6px, transparent 1.9px) 0 0 / 11px 11px;
+    transform: rotate(4deg);
+    opacity: 0.55;
+  }
+  .founder--right .founder-dots {
+    inset: 18px 16px -16px -14px;
+    background-image: radial-gradient(var(--color-orange) 1.6px, transparent 1.9px);
+    transform: rotate(-4deg);
+  }
+  @media (hover: hover) {
+    .founder-frame:hover .founder-print {
+      transform: rotate(0deg) translateY(-4px);
+    }
+  }
+
+  /* ---------- Speech-bubble name tags (pop art) ---------- */
+  .bubble-wrap {
+    position: absolute;
+    z-index: 3;
+    top: -58px;
+    left: -10px;
+    --tilt: -6deg;
+  }
+  .founder--right .bubble-wrap {
+    left: auto;
+    right: -10px;
+    --tilt: 5deg;
+  }
+  .bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 17px 10px;
+    border-radius: 14px;
+    background: var(--color-orange-deep);
+    color: var(--color-white);
+    box-shadow: 4px 4px 0 var(--color-espresso);
+    transform: rotate(var(--tilt));
+    white-space: nowrap;
+    transition: scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @media (hover: hover) {
+    .founder-frame:hover .bubble {
+      scale: 1.06;
+    }
+  }
+  .founder--right .bubble {
+    background: var(--color-mustard);
+    color: var(--color-espresso);
+  }
+  /* Tail pointing down at the photo. */
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 26px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    box-shadow: 4px 4px 0 var(--color-espresso);
+    transform: rotate(45deg) skew(8deg, 8deg);
+  }
+  .founder--right .bubble::after {
+    left: auto;
+    right: 26px;
+  }
+  /* Phones: each bubble stays inside its own column (the long role wraps) so the two never overlap. */
+  @media (max-width: 639px) {
+    .bubble {
+      max-width: calc(100% + 10px);
+      padding: 7px 12px 8px;
+      white-space: normal;
+    }
+    .bubble-wrap {
+      max-width: 100%;
+    }
+    .bubble-role {
+      line-height: 1.25;
+    }
+    .bubble-name {
+      font-size: 20px;
+    }
+  }
+  .bubble-role {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .bubble-name {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 640px) {
+    .bubble-name {
+      font-size: 28px;
+    }
+    .bubble-role {
+      font-size: 11px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .bubble-wrap {
+      top: -40px;
+      left: -26px;
+    }
+    .founder--right .bubble-wrap {
+      right: -26px;
+    }
+    .bubble-name {
+      font-size: clamp(26px, 4.4vh, 34px);
+    }
+  }
+
+  /* ---------- Floating fact stickers (desktop) ---------- */
+  .fact-wrap {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .fact-wrap {
+      display: block;
+      position: absolute;
+      z-index: 2;
+    }
+    .founder--left .fact-0 {
+      left: -34px;
+      bottom: 30%;
+    }
+    .founder--left .fact-1 {
+      right: -30px;
+      bottom: -10px;
+    }
+    .founder--right .fact-0 {
+      right: -34px;
+      bottom: 30%;
+    }
+    .founder--right .fact-1 {
+      left: -30px;
+      bottom: -10px;
+    }
+  }
+  .fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 9999px;
+    background: var(--color-white);
+    color: var(--color-espresso);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--shadow-poster);
+    transform: rotate(var(--tilt, -3deg));
+  }
+  .fact-1 .fact {
+    --tilt: 3deg;
+  }
+  .fact svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--color-orange);
+  }
+  .founder--right .fact svg {
+    color: var(--color-blue);
+  }
+
+  /* ---------- Names in the story ---------- */
+  .name-a,
+  .name-m {
+    font-weight: 700;
+    color: var(--color-espresso);
+  }
+  .name-a {
+    color: var(--color-orange);
+  }
+  .name-m {
+    background: linear-gradient(var(--color-mustard), var(--color-mustard)) 0 88% / 100% 0.32em no-repeat;
+  }
+
+  /* ---------- Motion ---------- */
+  /* Idle float: the inner element bobs, so it never fights the outer pop-in transform. */
+  .float {
+    animation: founders-float var(--fd, 4s) ease-in-out var(--fdelay, 0s) infinite;
+  }
+  @keyframes founders-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -7px;
+    }
+  }
+  .founders:not(.is-visible) .float {
+    animation-play-state: paused;
+  }
+  /* Pop-in, only once the script has armed it (no-JS shows everything). */
+  .founders[data-armed] .pop {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .founders[data-armed].is-in .pop {
+    animation: founders-pop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) forwards;
+  }
+  @keyframes founders-pop {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .founders[data-armed].is-in .pop {
+      animation: none;
+    }
+    .founders[data-armed] .pop {
+      opacity: 1;
+      scale: 1;
+    }
+    .founder-print {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-founders]').forEach((section) => {
+    if (section.dataset.ready) return;
+    section.dataset.ready = 'true';
+    if (!('IntersectionObserver' in window)) {
+      section.classList.add('is-in', 'is-visible');
+      return;
+    }
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) section.dataset.armed = '';
+    // Pop in once, when the section's top has come a quarter of the way up the screen (works however tall it is).
+    const popper = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('is-in');
+          popper.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -25% 0px' },
+    );
+    popper.observe(section);
+    // Float only while on screen.
+    new IntersectionObserver(([entry]) => section.classList.toggle('is-visible', entry.isIntersecting)).observe(section);
+  });
+</script>

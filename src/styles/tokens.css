@@ -23,6 +23,8 @@
   --color-cream-deep: #EFE2CC;
   --color-muted: #666666;
   --color-dashed: #D6C4A8;
+  /* Paper: a cooler off-white, the homepage reels section background (client request, December 2026). */
+  --color-paper: #FAF8F2;
 
   /* Link hover from the reference file (a:hover) */
   --color-orange-deeper: #8F3620;

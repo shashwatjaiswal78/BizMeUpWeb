@@ -37,7 +37,7 @@ const { plan, quarterly, headingLevel: Heading = 'h3', interest = plan.name } = 
     {
       plan.features.map((f) => (
         <li class="flex items-start gap-2.5">
-          <svg aria-hidden="true" class:list={['mt-0.5 h-4 w-4 flex-none', plan.featured ? 'text-mustard' : 'text-orange-deep']} viewBox="0 0 16 16" fill="currentColor">
+          <svg aria-hidden="true" class:list={['mt-0.5 h-4 w-4 flex-none', plan.featured ? 'text-mustard' : 'text-orange']} viewBox="0 0 16 16" fill="currentColor">
             <path d="M13.5 3.5 6 11 2.5 7.5l-1 1L6 13l8.5-8.5z" />
           </svg>
           {f}

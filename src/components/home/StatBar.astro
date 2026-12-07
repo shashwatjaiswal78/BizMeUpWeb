@@ -4,18 +4,25 @@
  * cream hero and the Manifesto: 6px corners and the posters' soft drop shadow (no outline), and the four stats divided by
  * near-invisible lines (espresso at 10%). Desktop: one row of four; phones and tablets: a 2 x 2 grid.
  * On desktop screens at least 800px tall the bar rises 40px into the hero's bottom padding so it peeks
- * above the fold. Static (no motion).
+ * above the fold.
+ *
+ * Motion (client request, December 2026): when the bar scrolls in, each number counts up from zero with a strong
+ * ease-out, so it races at first and slows right down as it lands (the ad spend rolls through lakhs and lands on
+ * "₹1 Cr"). On landing the number gives a small bump and its "+" pops in. Staggered left to right.
+ * No-JS and reduced motion: the final numbers, still. Screen readers always get the final value.
  */
 const stats = [
-  { value: '5+', label: 'Years in business' },
-  { value: '40+', label: 'Clients' },
-  { value: '120+', label: 'Projects delivered' },
-  { value: '₹1 Cr+', label: 'Ad spend managed' },
+  { value: '5', suffix: '+', count: 5, label: 'Years in business' },
+  { value: '40', suffix: '+', count: 40, label: 'Clients' },
+  { value: '120', suffix: '+', count: 120, label: 'Projects delivered' },
+  // Counts in lakhs (0 to 100), then lands on ₹1 Cr.
+  { value: '₹1 Cr', suffix: '+', count: 100, mode: 'crore', label: 'Ad spend managed' },
 ];
 ---
 
 <section
   aria-label="BizMeUp in numbers"
+  data-stat-bar
   class="stat-bar relative z-10 bg-cream px-5 pt-4 pb-6 md:px-10 lg:bg-[linear-gradient(var(--color-cream)_50%,var(--color-white)_50%)] lg:px-16 lg:py-0 lg:[@media(min-height:800px)]:-mt-10"
 >
   <!-- Desktop: the background splits cream over white exactly at the bar's midline, so it sits on the seam. -->
@@ -32,8 +39,13 @@ const stats = [
             i > 0 && 'lg:border-l',
           ]}
         >
-          <span class="font-display text-[34px] leading-none font-extrabold tracking-[-0.035em] text-espresso sm:text-[44px]">
-            {stat.value}
+          <span class="sr-only">{stat.value + stat.suffix}</span>
+          <span
+            aria-hidden="true"
+            class="stat-value font-display text-[34px] leading-none font-extrabold tracking-[-0.035em] text-espresso tabular-nums sm:text-[44px]"
+            style={`--d:${i * 140}ms`}
+          >
+            <span class="stat-num" data-count={stat.count} data-mode={stat.mode} data-final={stat.value}>{stat.value}</span><span class="stat-suffix">{stat.suffix}</span>
           </span>
           <span class="text-sm font-semibold text-muted sm:text-[15px]">{stat.label}</span>
         </li>
@@ -41,3 +53,85 @@ const stats = [
     }
   </ul>
 </section>
+
+<style>
+  .stat-value {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .stat-suffix {
+    display: inline-block;
+  }
+  /* Armed by the script: the "+" waits, then pops in as its number lands. */
+  .stat-bar[data-armed] .stat-suffix {
+    opacity: 0;
+    scale: 0.3;
+  }
+  .stat-bar[data-armed] .is-landed .stat-suffix {
+    animation: stat-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .stat-bar[data-armed] .is-landed {
+    animation: stat-bump 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes stat-pop {
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes stat-bump {
+    40% {
+      scale: 1.08;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stat-bar]').forEach((bar) => {
+    if (bar.dataset.ready) return;
+    bar.dataset.ready = 'true';
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const nums = [...bar.querySelectorAll<HTMLElement>('[data-count]')];
+    const show = (el: HTMLElement, v: number) => {
+      const target = Number(el.dataset.count);
+      if (v >= target) el.textContent = el.dataset.final ?? String(target);
+      else if (el.dataset.mode === 'crore') el.textContent = v === 0 ? '₹0' : `₹${v} L`;
+      else el.textContent = String(v);
+    };
+    bar.dataset.armed = '';
+    nums.forEach((el) => show(el, 0));
+
+    // Exponential ease-out: fast start, a long slow landing.
+    const ease = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    const run = () => {
+      const start = performance.now();
+      nums.forEach((el, i) => {
+        const target = Number(el.dataset.count);
+        const delay = i * 140;
+        const duration = 1500 + i * 150;
+        const tick = (now: number) => {
+          const t = Math.max(0, (now - start - delay) / duration);
+          show(el, Math.round(target * ease(t)));
+          if (t < 1) requestAnimationFrame(tick);
+          else el.parentElement?.classList.add('is-landed');
+        };
+        requestAnimationFrame(tick);
+      });
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          io.disconnect();
+          run();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(bar.querySelector('ul') ?? bar);
+  });
+</script>

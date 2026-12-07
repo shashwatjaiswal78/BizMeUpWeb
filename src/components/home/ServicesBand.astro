@@ -1,0 +1,69 @@
+---
+/**
+ * Thin mustard band under the Manifesto: the services scroll right to left in a loop (espresso type,
+ * espresso four-point stars between them). Pauses on hover. Reduced motion: a static, wrapped row.
+ * Names come from the services collection, shortened here so the band stays punchy.
+ */
+import { getListedServices } from '../../lib/content';
+
+const short: Record<string, string> = {
+  websites: 'Websites',
+  'social-media': 'Social Media',
+  'google-business-profile-management': 'Google Business Profile',
+  'seo-and-blogs': 'SEO & Content',
+  'performance-marketing': 'Performance Marketing',
+  automations: 'Marketing Automation',
+};
+const names = (await getListedServices()).map((s) => short[s.id] ?? s.data.title);
+// Three copies so the loop never shows a gap, even on very wide screens.
+const copies = [0, 1, 2];
+---
+
+<section aria-label="Our services" class="services-band overflow-hidden border-y-2 border-espresso bg-mustard text-espresso">
+  <div class="band-track flex w-max">
+    {
+      copies.map((copy) => (
+        <ul class="band-copy m-0 flex list-none items-center p-0" aria-hidden={copy > 0 ? 'true' : undefined}>
+          {names.map((name) => (
+            <li class="flex items-center">
+              <span class="px-5 py-3.5 font-display text-[17px] leading-none font-extrabold tracking-[-0.01em] whitespace-nowrap uppercase sm:px-7 sm:text-[21px] lg:py-4 lg:text-[24px]">
+                {name}
+              </span>
+              <svg aria-hidden="true" class="h-4 w-4 flex-none sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .band-track {
+    animation: band-scroll 45s linear infinite;
+  }
+  .services-band:hover .band-track {
+    animation-play-state: paused;
+  }
+  @keyframes band-scroll {
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band-track {
+      animation: none;
+      width: auto;
+      justify-content: center;
+    }
+    .band-copy {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .band-copy[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

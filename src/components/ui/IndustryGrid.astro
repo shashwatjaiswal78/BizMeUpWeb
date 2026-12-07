@@ -21,7 +21,7 @@ const panel = { orange: 'bg-orange', mustard: 'bg-mustard', blue: 'bg-blue', esp
         <div class="flex min-w-0 flex-1 flex-col gap-3 p-6 lg:gap-2 lg:p-4">
           <Heading class="m-0 font-display text-[26px] leading-[1.05] font-extrabold tracking-[-0.02em] lg:text-[20px]">{i.name}</Heading>
           <p class="m-0 text-[17px] leading-normal text-espresso-soft lg:text-[14px] lg:leading-snug">{i.card}</p>
-          <a href={`/industries/${i.slug}/`} class="mt-auto text-[16px] font-semibold text-orange-deep after:absolute after:inset-0 after:content-[''] lg:text-[14px]">
+          <a href={`/industries/${i.slug}/`} class="mt-auto text-[16px] font-semibold text-orange after:absolute after:inset-0 after:content-[''] lg:text-[14px]">
             View solutions<span class="sr-only"> for {i.name}</span> &rarr;
           </a>
         </div>

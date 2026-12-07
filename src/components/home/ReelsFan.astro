@@ -12,23 +12,25 @@ interface Props {
 }
 
 const { showLink = true } = Astro.props;
+// The homepage uses the shared section rhythm (global.css); other pages keep their own spacing.
+const home = Astro.url.pathname === '/';
 ---
 
-<section class="overflow-hidden bg-cream px-5 py-16 text-espresso md:px-10 lg:px-16 lg:py-[clamp(28px,4.4vh,80px)]">
+<section class:list={['overflow-hidden px-5 text-espresso md:px-10 lg:px-16', home ? 'section-y bg-paper' : 'bg-cream py-16 lg:py-[clamp(28px,4.4vh,80px)]']}>
   <div class="mx-auto max-w-[1280px]">
-    <h2 class="m-0 font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em]">
+    <h2 class="section-title">
       Content that stops the scroll.
     </h2>
     <p class="m-0 mt-4 max-w-[480px] text-[17px] leading-normal text-espresso-soft sm:text-[19px]">Reels we’ve made for brands that wanted to be seen.</p>
   </div>
 
-  <div class="mt-8 lg:mt-[clamp(12px,2.4vh,40px)]">
+  <div class:list={[home ? 'mt-[var(--section-head-gap)]' : 'mt-8 lg:mt-[clamp(12px,2.4vh,40px)]']}>
     <CardFanCarousel cards={resolvedReels} label="Reels we’ve made for clients" />
   </div>
 
   {
     showLink && (
-      <div class="mt-6 flex justify-center lg:mt-[clamp(10px,2vh,24px)]">
+      <div class:list={['mt-6 flex justify-center', home ? 'lg:mt-[clamp(8px,1.4vh,24px)]' : 'lg:mt-[clamp(10px,2vh,24px)]']}>
         <Button href="/services/social-media/" variant="espresso" size="sm">See our social work</Button>
       </div>
     )

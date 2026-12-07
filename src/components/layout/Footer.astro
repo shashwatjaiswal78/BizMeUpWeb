@@ -1,5 +1,5 @@
 ---
-import { site, nav } from '../../config/site';
+import { site, nav, offices } from '../../config/site';
 import { getListedServices } from '../../lib/content';
 import Logo from '../ui/Logo.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
@@ -78,7 +78,9 @@ const colLink = 'text-[17px] text-espresso no-underline hover:underline';
         <div class="flex flex-col gap-3">
           <a href={`mailto:${site.email}`} class={colLink}>{site.email}</a>
           <a href={site.phone.href} class={colLink}>{site.phone.label}</a>
-          <span class="text-[17px]">{site.location}</span>
+          <a href="/contact/#offices" class={`${colLink} flex flex-col gap-1`} aria-label="Our offices: Lucknow (Head Office), Mumbai (Thane) and Gurgaon">
+            {offices.map((o) => <span>{o.label ? `${o.city} (${o.label})` : o.city}</span>)}
+          </a>
           <span class="-ml-2.5 mt-1 flex gap-1">
             {
               socials.map((s) =>

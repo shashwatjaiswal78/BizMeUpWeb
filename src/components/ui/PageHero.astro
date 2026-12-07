@@ -17,7 +17,7 @@ const { title, crumbs, kicker, intro } = Astro.props;
   <div class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-12 lg:gap-20">
     <div class="flex min-w-0 flex-[1_1_520px] flex-col items-start gap-6">
       <Breadcrumbs items={crumbs} />
-      {kicker && <span class="text-[17px] font-semibold text-orange-deep">{kicker}</span>}
+      {kicker && <span class="text-[17px] font-semibold text-orange">{kicker}</span>}
       <h1 class="m-0 max-w-[900px] text-balance font-display text-[clamp(40px,min(6vw,8.4vh),88px)] leading-[0.94] font-extrabold tracking-[-0.04em] text-espresso">
         {title}
       </h1>

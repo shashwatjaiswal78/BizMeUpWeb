@@ -51,7 +51,7 @@ export const posterStyles: Record<string, PosterStyle> = {
     rotate: 1.5,
     bg: 'white',
     text: 'espresso',
-    linkColor: 'orange-deep',
+    linkColor: 'orange',
     minHeight: 320,
     // A ₹1 coin (the headline's "Put ₹1 in"); it sits left of the corner so the hover peel never covers it.
     illustration: { src: rupeeCoin, height: '40%', textGap: '50%', right: '72px', bottom: '16px', dropShadow: true },
@@ -71,7 +71,7 @@ export const posterStyles: Record<string, PosterStyle> = {
     rotate: 1.5,
     bg: 'white',
     text: 'espresso',
-    headlineColor: 'orange-deep',
+    headlineColor: 'orange',
     minHeight: 320,
     illustration: { src: robotThinking, height: '44%', textGap: '36%', right: '56px' },
     tape: { color: 'rgba(244,185,66,0.55)', rotate: -4, style: 'top:-12px;right:36px' },

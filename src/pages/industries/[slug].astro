@@ -114,7 +114,7 @@ const section = 'px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(40px,6vh,96px)]';
           i.recommended.map((r) => (
             <li class="relative flex flex-col gap-3 rounded-[8px] bg-cream p-6">
               <h3 class="m-0 font-display text-[24px] leading-[1.05] font-extrabold tracking-[-0.02em] text-espresso">{r.name}</h3>
-              <p class="m-0 text-[17px] font-semibold text-orange-deep">{r.price}</p>
+              <p class="m-0 text-[17px] font-semibold text-orange">{r.price}</p>
               <p class="m-0 text-[17px] leading-normal">{r.why}</p>
               <a href={r.href} class="mt-auto text-base font-semibold after:absolute after:inset-0 after:content-['']">
                 {r.href.startsWith('/') ? 'See what’s included' : 'Enquire Now'}<span class="sr-only">: {r.name}</span>

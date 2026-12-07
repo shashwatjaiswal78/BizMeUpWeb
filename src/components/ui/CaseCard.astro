@@ -24,7 +24,7 @@ const number = String(d.order).padStart(2, '0');
   data-case-index={index}
 >
   <div class="case-text flex min-w-0 flex-[1_1_300px] flex-col gap-5">
-    <span class="text-[15px] font-semibold text-orange-deep">Case {number} / {d.industry}</span>
+    <span class="text-[15px] font-semibold text-orange">Case {number} / {d.industry}</span>
     <h3 class="m-0 text-xl font-semibold">{d.title}</h3>
     <p
       class="case-result m-0 font-display text-[clamp(28px,min(2.8vw,4vh),42px)] leading-[1.02] font-extrabold tracking-[-0.03em] text-espresso"
@@ -36,7 +36,7 @@ const number = String(d.order).padStart(2, '0');
         <p class="m-0 text-[15px] font-semibold text-muted">{d.stats.map((s) => s.value).join(' · ')}</p>
       )
     }
-    <a href={`/work/${entry.id}`} class="mt-1 text-[17px] font-semibold text-orange-deep">Open the case file &rarr;</a>
+    <a href={`/work/${entry.id}`} class="mt-1 text-[17px] font-semibold text-orange">Open the case file &rarr;</a>
   </div>
 
   <div class="relative min-w-0 flex-[1.25_1_400px] self-center">
@@ -85,7 +85,7 @@ const number = String(d.order).padStart(2, '0');
      service tags and link) stays visible while the section is pinned. */
   @media (min-width: 900px) {
     .case-card {
-      padding: clamp(24px, 4.6svh, 44px);
+      padding: clamp(24px, 4.4svh, 44px);
       column-gap: clamp(24px, 3vw, 40px);
     }
     .case-text {

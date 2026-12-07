@@ -13,12 +13,12 @@ const cases = (await getCollection('case-studies', ({ data }) => data.featured))
 const total = cases.length;
 ---
 
-<section id="work" class="case-files overflow-hidden bg-blue py-12 text-cream lg:py-[60px]" data-total={total}>
+<section id="work" class="case-files overflow-hidden section-y bg-blue text-cream" data-total={total}>
   <div class="case-wrap">
-    <div class="case-head mb-10 flex flex-wrap items-end justify-between gap-6 px-5 md:px-10 lg:mb-14 lg:px-16">
+    <div class="case-head mb-[var(--section-head-gap)] flex flex-wrap items-end justify-between gap-6 px-5 md:px-10 lg:px-16">
       <div class="flex flex-col gap-4">
         <h2
-          class="case-title m-0 font-display text-[clamp(48px,min(7vw,10.7vh),112px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-cream"
+          class="case-title section-title text-cream"
         >
           The Case Files.
         </h2>
@@ -90,17 +90,6 @@ const total = cases.length;
     transition: opacity 250ms ease;
   }
 
-  @media (min-width: 900px) {
-    .case-head {
-      margin-bottom: clamp(20px, 4svh, 56px);
-    }
-    .case-head > div:first-child {
-      gap: clamp(6px, 1.4svh, 16px);
-    }
-    .case-title {
-      font-size: clamp(48px, min(7vw, 11svh), 112px);
-    }
-  }
 </style>
 
 <script>

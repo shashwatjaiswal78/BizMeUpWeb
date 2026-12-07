@@ -12,10 +12,10 @@ const badges = { orange: 'bg-orange text-espresso', mustard: 'bg-mustard text-es
 const curly = (text: string) => text.replace(/'/g, '’');
 ---
 
-<section class="reviews bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(28px,4.4vh,96px)]">
-  <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-10 lg:gap-[clamp(18px,3.4vh,56px)]">
-    <div class="flex flex-col items-center gap-3 text-center">
-      <h2 class="m-0 text-balance font-display text-[clamp(40px,min(5vw,7.2vh),76px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
+<section class="reviews bg-cream section-y px-5 md:px-10 lg:px-16">
+  <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-[var(--section-head-gap)]">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <h2 class="section-title text-balance text-espresso">
         Don’t take our word for it.
       </h2>
       <p class="m-0 text-[17px] leading-normal text-espresso-soft sm:text-[19px]">What clients say about working with BizMeUp.</p>

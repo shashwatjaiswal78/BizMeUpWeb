@@ -3,11 +3,16 @@
 import ServiceCards from '../ui/ServiceCards.astro';
 ---
 
-<section id="services" class="bg-cream px-5 py-16 md:px-10 lg:px-16 lg:py-[clamp(28px,4.4vh,96px)]">
-  <div class="mx-auto flex max-w-[1280px] flex-col gap-12 lg:gap-[clamp(24px,4vh,48px)]">
-    <h2 class="m-0 max-w-[1000px] text-balance font-display text-[clamp(36px,min(4.8vw,6.4vh),72px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso">
-      Everything Your Business Needs to Build a Stronger Digital Presence.
-    </h2>
+<section id="services" class="bg-cream section-y px-5 md:px-10 lg:px-16">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-[var(--section-head-gap)]">
+    <div>
+      <h2 class="section-title max-w-[1000px] text-balance text-espresso">
+        Pick your power-up.
+      </h2>
+      <p class="m-0 mt-4 max-w-[480px] text-[17px] leading-normal text-espresso-soft sm:text-[19px] lg:max-w-none">
+        Six ways to get your business seen. Pick one, or stack a few.
+      </p>
+    </div>
     <ServiceCards />
   </div>
 </section>

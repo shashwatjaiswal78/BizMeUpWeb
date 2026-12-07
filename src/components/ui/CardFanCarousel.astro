@@ -115,14 +115,11 @@ const arrow =
     .fan-layout { height: 34rem; }
     .fan-card { --card-w: 15rem; }
   }
+  /* Desktop: the fan follows the screen height so the section (heading, fan, controls and button) fits one
+     screen: about 21rem tall at 700px, 30rem at 900px, the full 38rem from about 1100px. */
   @media (min-width: 1024px) {
-    .fan-layout { height: 38rem; }
-    .fan-card { --card-w: 17rem; }
-  }
-  /* Short laptop screens: keep the fan and its controls within one screen. */
-  @media (min-width: 1024px) and (max-height: 760px) {
-    .fan-layout { height: 30rem; }
-    .fan-card { --card-w: 14rem; }
+    .fan-layout { height: clamp(18rem, calc(66vh - 120px), 38rem); }
+    .fan-card { --card-w: clamp(8.5rem, calc((66vh - 120px) * 0.46), 17rem); }
   }
 </style>
 

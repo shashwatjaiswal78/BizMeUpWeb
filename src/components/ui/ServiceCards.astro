@@ -32,17 +32,17 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
 };
 ---
 
-<div class="flex flex-col gap-9 lg:gap-[clamp(20px,3.6vh,36px)]">
+<div class="flex flex-col gap-9 lg:gap-[clamp(16px,2.6vh,36px)]">
   <ul class="m-0 grid list-none grid-cols-1 gap-9 p-0 lg:grid-cols-3 lg:gap-7">
     {
       primary.map((s) => (
         <li
-          class:list={['service-card relative flex flex-col items-start gap-5 rounded-[6px] p-8 shadow-[var(--shadow-poster)] lg:min-h-[clamp(230px,36vh,400px)] lg:gap-[clamp(10px,2vh,20px)] lg:p-[clamp(20px,3.4vh,32px)]', looks[s.id]?.card]}
+          class:list={['service-card relative flex flex-col items-start gap-5 rounded-[6px] p-8 shadow-[var(--shadow-poster)] lg:min-h-[clamp(230px,34vh,400px)] lg:gap-[clamp(8px,1.6vh,20px)] lg:p-[clamp(18px,2.8vh,32px)]', looks[s.id]?.card]}
           style={`--r:${looks[s.id]?.rotate ?? 0}deg`}
         >
           <Tape color={looks[s.id]?.tape ?? 'rgba(255,255,255,0.6)'} rotate={-3} style="top:-12px;left:34px" />
           <div class="@container flex w-full items-center justify-between gap-3">
-            <span aria-hidden="true" class:list={['inline-flex h-16 w-16 shrink-0 lg:h-[clamp(48px,7vh,64px)] lg:w-[clamp(48px,7vh,64px)] items-center justify-center rounded-full', looks[s.id]?.icon]}>
+            <span aria-hidden="true" class:list={['inline-flex h-16 w-16 shrink-0 lg:h-[clamp(40px,6vh,64px)] lg:w-[clamp(40px,6vh,64px)] items-center justify-center rounded-full', looks[s.id]?.icon]}>
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
             </span>
             {s.id === 'websites' && (
@@ -51,7 +51,7 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
               </Sticker>
             )}
           </div>
-          <Heading class="m-0 font-display text-[clamp(30px,min(2.8vw,3.8vh),40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.data.title}</Heading>
+          <Heading class="m-0 font-display text-[clamp(26px,min(2.8vw,3.8vh),40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.data.title}</Heading>
           <p class="m-0 text-[clamp(15px,2.1vh,17px)] leading-normal">{s.data.shortDescription}</p>
           <a href={`/services/${s.id}/`} class="mt-auto text-[17px] font-semibold text-inherit underline underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:text-inherit">
             View service<span class="sr-only">: {s.data.title}</span>
@@ -63,13 +63,13 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
   <ul class="m-0 grid list-none grid-cols-1 gap-7 p-0 md:grid-cols-3">
     {
       secondary.map((s) => (
-        <li class="service-card relative flex flex-col items-start gap-3.5 rounded-[6px] bg-white p-6 text-espresso lg:gap-[clamp(8px,1.5vh,14px)] lg:p-[clamp(16px,2.6vh,24px)] shadow-[var(--shadow-poster)]">
-          <span aria-hidden="true" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream lg:h-[clamp(34px,5.4vh,48px)] lg:w-[clamp(34px,5.4vh,48px)]">
+        <li class="service-card relative flex flex-col items-start gap-3.5 rounded-[6px] bg-white p-6 text-espresso lg:gap-[clamp(8px,1.5vh,14px)] lg:p-[clamp(14px,2.2vh,24px)] shadow-[var(--shadow-poster)]">
+          <span aria-hidden="true" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream lg:h-[clamp(30px,4.6vh,48px)] lg:w-[clamp(30px,4.6vh,48px)]">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
           </span>
           <Heading class="m-0 font-display text-[clamp(20px,2.9vh,24px)] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.data.title}</Heading>
           <p class="m-0 text-[clamp(14px,2vh,16px)] leading-normal text-espresso-soft">{s.data.shortDescription}</p>
-          <a href={`/services/${s.id}/`} class="mt-auto text-base font-semibold text-orange-deep after:absolute after:inset-0 after:content-['']">
+          <a href={`/services/${s.id}/`} class="mt-auto text-base font-semibold text-orange after:absolute after:inset-0 after:content-['']">
             View service<span class="sr-only">: {s.data.title}</span>
           </a>
         </li>

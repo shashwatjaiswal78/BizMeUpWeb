@@ -1,0 +1,484 @@
+---
+/**
+ * Core team (About page), in the homepage Founders' pop-art language: each person is a taped print over a halftone
+ * backing in their tone colour, wearing a comic speech-bubble name tag (role + first name) and one floating
+ * expertise sticker. Below the print: one line and two pills ("Read bio" opens a native <dialog>, "Say hi" opens
+ * WhatsApp addressed to that person). Anyone without a photo gets a monogram print in their tone colour.
+ *
+ * Motion: bubbles and stickers pop in when the grid scrolls in, then float (paused off screen).
+ * No-JS and reduced motion: everything shows, still.
+ */
+import { Picture } from 'astro:assets';
+import Tape from './Tape.astro';
+import { team, initials } from '../../config/team';
+import { whatsappUrl } from '../../config/site';
+
+const avatar: Record<string, string> = {
+  orange: 'bg-orange text-espresso',
+  mustard: 'bg-mustard text-espresso',
+  blue: 'bg-blue text-white',
+  espresso: 'bg-espresso text-cream',
+};
+const pill =
+  'inline-flex items-center justify-center rounded-full px-5 py-3 text-base font-semibold whitespace-nowrap no-underline cursor-pointer border-0 transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none';
+---
+
+<section id="team" class="team section-y overflow-hidden border-t border-espresso/10 bg-cream px-5 text-espresso md:px-10 lg:px-16" data-team>
+  <div class="mx-auto max-w-[1280px]">
+    <div>
+      <h2 class="section-title">The core team.</h2>
+      <p class="m-0 mt-4 max-w-[560px] text-[17px] leading-normal font-semibold sm:text-[19px] lg:max-w-none">
+        The people you’ll actually work with, from the first audit to launch day.
+      </p>
+    </div>
+
+    <ul class="team-grid m-0 grid list-none p-0">
+      {
+        team.map((m, i) => {
+          const [first, ...rest] = m.name.split(' ');
+          const flip = i % 2 === 1;
+          return (
+            <li class:list={['member', `member--${m.tone}`, { 'member--flip': flip }]}>
+              <div class="member-frame">
+                <span aria-hidden="true" class="member-dots" />
+                <div class="member-print">
+                  <Tape color="rgba(244,185,66,0.8)" width={70} height={22} rotate={flip ? -5 : 5} style="top:-11px;left:50%;margin-left:-35px" />
+                  <div class="member-photo overflow-hidden border-[9px] border-white" style="box-shadow:var(--shadow-poster-lg)">
+                    {m.photo ? (
+                      <Picture
+                        src={m.photo}
+                        alt={`${m.name}, ${m.role}, BizMeUp`}
+                        widths={[260, 400, 560]}
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 320px, 300px"
+                        formats={['avif']}
+                        fallbackFormat="webp"
+                        quality={78}
+                        loading="lazy"
+                        class="block h-full w-full object-cover"
+                        style={`object-position:${m.photoPosition ?? '50% 25%'};transform:scale(${m.photoZoom ?? 1});transform-origin:${m.photoPosition ?? '50% 25%'}`}
+                        pictureAttributes={{ class: 'block h-full w-full' }}
+                      />
+                    ) : (
+                      <span aria-hidden="true" class="monogram font-display">
+                        {initials(m.name)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <h3 class="pop bubble-wrap m-0" style={`--d:${i * 140}ms`}>
+                  <span class="bubble float" style={`--fd:${4 + (i % 2) * 0.6}s;--fdelay:${-i * 0.9}s`}>
+                    <span class="bubble-role">
+                      {m.role.split(' & ').map((part, k) => <>{k > 0 && ' & '}<span class="whitespace-nowrap">{part}</span></>)}
+                      <span class="sr-only">, </span>
+                    </span>
+                    <span class="bubble-name font-display">
+                      {first}
+                      <span class="sr-only"> {rest.join(' ')}</span>
+                    </span>
+                  </span>
+                </h3>
+
+                <span aria-hidden="true" class="pop fact-wrap" style={`--d:${300 + i * 140}ms`}>
+                  <span class="fact float" style={`--fd:${3.6 + (i % 3) * 0.5}s;--fdelay:${-(i + 1) * 0.7}s`}>{m.expertise[0]}</span>
+                </span>
+              </div>
+
+              <p class="member-short m-0">{m.short}</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-4">
+                <button
+                  type="button"
+                  class:list={[pill, 'bg-espresso text-cream']}
+                  data-team-open={m.id}
+                  aria-haspopup="dialog"
+                  aria-label={`Read bio: ${m.name}`}
+                >
+                  Read bio
+                </button>
+                <a
+                  href={whatsappUrl(`Hi BizMeUp, I’d like to speak with ${first}.`)}
+                  target="_blank"
+                  rel="noopener"
+                  class:list={[pill, 'bg-white text-espresso hover:text-espresso']}
+                  style="box-shadow:var(--shadow-poster)"
+                  aria-label={`Say hi to ${m.name} on WhatsApp`}
+                >
+                  Say hi
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+
+  {
+    team.map((m) => (
+      <dialog class="team-dialog" data-team-dialog={m.id} aria-labelledby={`team-${m.id}-name`}>
+        <div class="team-dialog-body relative max-h-[inherit] overflow-y-auto overscroll-contain rounded-[32px] bg-white p-7 text-espresso sm:p-10" data-lenis-prevent>
+          <button
+            type="button"
+            class="team-close absolute top-4 right-4 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-0 bg-espresso text-cream"
+            aria-label="Close"
+          >
+            <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15" /></svg>
+          </button>
+          {m.photo ? (
+            <Picture
+              src={m.photo}
+              alt=""
+              widths={[160]}
+              formats={['avif']}
+              fallbackFormat="webp"
+              loading="lazy"
+              class="block h-20 w-20 rounded-full object-cover object-[50%_22%]"
+              pictureAttributes={{ class: 'block h-20 w-20' }}
+            />
+          ) : (
+            <span aria-hidden="true" class:list={['inline-flex h-20 w-20 items-center justify-center rounded-full font-display text-[28px] font-extrabold tracking-[-0.02em]', avatar[m.tone]]}>
+              {initials(m.name)}
+            </span>
+          )}
+          <h2 id={`team-${m.id}-name`} class="m-0 mt-6 pr-12 font-display text-[clamp(32px,5vw,44px)] leading-[1] font-extrabold tracking-[-0.03em]">
+            {m.name}
+          </h2>
+          <p class="m-0 mt-3 text-sm font-semibold tracking-[0.06em] text-orange uppercase">
+            {m.role.split(' & ').map((part, i) => <>{i > 0 && ' & '}<span class="whitespace-nowrap">{part}</span></>)}
+          </p>
+          <ul class="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Expertise">
+            {m.expertise.map((e) => (
+              <li class="rounded-full bg-cream px-3.5 py-1.5 text-sm font-medium text-espresso-soft">{e}</li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-col gap-4">
+            {m.bio.map((p) => (
+              <p class="m-0 text-[17px] leading-[1.6] text-espresso-soft">{p}</p>
+            ))}
+          </div>
+        </div>
+      </dialog>
+    ))
+  }
+</section>
+
+<style>
+  /* One column on phones, two from 640px, four from 1024px. Top padding leaves room for the bubbles. */
+  .team-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px 24px;
+    max-width: 300px;
+    margin: calc(var(--section-head-gap) + 48px) auto 0;
+  }
+  @media (min-width: 640px) {
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 72px clamp(24px, 4vw, 40px);
+      max-width: 680px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .team-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px clamp(28px, 2.6vw, 44px);
+      max-width: none;
+      margin-top: calc(var(--section-head-gap) + 40px);
+    }
+  }
+
+  .member {
+    display: flex;
+    flex-direction: column;
+  }
+  .member-frame {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  /* ---------- Print, halftone backing, monogram ---------- */
+  .member {
+    --tone: var(--color-orange-deep);
+    --tone-ink: var(--color-white);
+    --dots: var(--color-orange);
+    --shadow-ink: var(--color-espresso);
+  }
+  .member--mustard {
+    --tone: var(--color-mustard);
+    --tone-ink: var(--color-espresso);
+    --dots: var(--color-mustard);
+  }
+  .member--blue {
+    --tone: var(--color-blue);
+    --tone-ink: var(--color-white);
+    --dots: var(--color-blue);
+  }
+  .member--espresso {
+    --tone: var(--color-espresso);
+    --tone-ink: var(--color-cream);
+    --dots: rgb(25 25 25 / 0.55);
+    --shadow-ink: var(--color-orange);
+  }
+  .member-print {
+    position: relative;
+    z-index: 1;
+    transform: rotate(-2.5deg);
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .member--flip .member-print {
+    transform: rotate(2.5deg);
+  }
+  .member-photo {
+    aspect-ratio: 4 / 5;
+    background: var(--tone);
+  }
+  @media (min-width: 1024px) {
+    .member-photo {
+      aspect-ratio: auto;
+      height: clamp(200px, 36vh, 340px);
+    }
+  }
+  .member-dots {
+    position: absolute;
+    inset: 16px -12px -14px 14px;
+    border-radius: 6px;
+    background: radial-gradient(var(--dots) 1.6px, transparent 1.9px) 0 0 / 11px 11px;
+    transform: rotate(4deg);
+    opacity: 0.6;
+  }
+  .member--mustard .member-dots {
+    opacity: 0.95;
+  }
+  .member--flip .member-dots {
+    inset: 16px 14px -14px -12px;
+    transform: rotate(-4deg);
+  }
+  /* No photo yet: a pop-art monogram print (big initials over a halftone wash of the same colour). */
+  .monogram {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(rgb(255 255 255 / 0.16) 1.8px, transparent 2.1px) 0 0 / 12px 12px;
+    color: var(--tone-ink);
+    font-size: clamp(84px, 11vh, 120px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+  @media (hover: hover) {
+    .member-frame:hover .member-print {
+      transform: rotate(0deg) translateY(-4px);
+    }
+    .member-frame:hover .bubble {
+      scale: 1.06;
+    }
+  }
+
+  /* ---------- Speech-bubble name tags ---------- */
+  .bubble-wrap {
+    position: absolute;
+    z-index: 3;
+    top: -50px;
+    left: -12px;
+    max-width: calc(100% + 12px);
+    --tilt: -5deg;
+  }
+  .member--flip .bubble-wrap {
+    left: auto;
+    right: -12px;
+    --tilt: 4deg;
+  }
+  .bubble {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 15px 9px;
+    border-radius: 14px;
+    background: var(--tone);
+    color: var(--tone-ink);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    transform: rotate(var(--tilt));
+    transition: scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 24px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+    transform: rotate(45deg) skew(8deg, 8deg);
+  }
+  .member--flip .bubble::after {
+    left: auto;
+    right: 24px;
+  }
+  .bubble-role {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .bubble-name {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 1024px) {
+    .bubble-name {
+      font-size: clamp(22px, min(2vw, 4vh), 30px);
+    }
+  }
+
+  /* ---------- Floating expertise sticker ---------- */
+  .fact-wrap {
+    position: absolute;
+    z-index: 2;
+    right: -10px;
+    bottom: -14px;
+  }
+  .member--flip .fact-wrap {
+    right: auto;
+    left: -10px;
+  }
+  .fact {
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 9999px;
+    background: var(--color-white);
+    color: var(--color-espresso);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--shadow-poster);
+    transform: rotate(3deg);
+  }
+  .member--flip .fact {
+    transform: rotate(-3deg);
+  }
+
+  .member-short {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-espresso-soft);
+  }
+  @media (min-width: 1024px) {
+    .member-short {
+      font-size: 15px;
+    }
+  }
+
+  /* ---------- Motion ---------- */
+  .float {
+    animation: team-float var(--fd, 4s) ease-in-out var(--fdelay, 0s) infinite;
+  }
+  @keyframes team-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -6px;
+    }
+  }
+  .team:not(.is-visible) .float {
+    animation-play-state: paused;
+  }
+  .team[data-armed] .pop {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .team[data-armed].is-in .pop {
+    animation: team-pop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) forwards;
+  }
+  @keyframes team-pop {
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .team-dialog {
+    width: min(560px, 92vw);
+    max-width: none;
+    max-height: 88vh;
+    max-height: 88dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .team-dialog::backdrop {
+    background: rgba(25, 25, 25, 0.8);
+  }
+  .team-dialog-body {
+    box-shadow: var(--shadow-poster-lg);
+  }
+  .team-dialog[open] {
+    animation: team-in 220ms ease-out;
+  }
+  @keyframes team-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .team[data-armed].is-in .pop {
+      animation: none;
+    }
+    .team[data-armed] .pop {
+      opacity: 1;
+      scale: 1;
+    }
+    .member-print,
+    .bubble {
+      transition: none;
+    }
+    .team-dialog[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { setSmoothScrollPaused } from '../../scripts/motion';
+  import { armPopIn } from '../../scripts/pop-in';
+
+  armPopIn('[data-team]');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-team-open]').forEach((open) => {
+    if (open.dataset.ready) return;
+    open.dataset.ready = 'true';
+    const dialog = document.querySelector<HTMLDialogElement>(`[data-team-dialog="${open.dataset.teamOpen}"]`);
+    if (!dialog) return;
+    const close = dialog.querySelector<HTMLButtonElement>('.team-close');
+
+    let lockedPage = false;
+    open.addEventListener('click', () => {
+      dialog.showModal();
+      // Desktop: pausing smooth scroll locks the page. Elsewhere hide overflow.
+      lockedPage = !setSmoothScrollPaused(true);
+      if (lockedPage) document.documentElement.style.overflow = 'hidden';
+    });
+    close?.addEventListener('click', () => dialog.close());
+    // Clicking the backdrop (outside the card) closes the pop-up.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (lockedPage) document.documentElement.style.overflow = '';
+      setSmoothScrollPaused(false);
+      open.focus({ preventScroll: true });
+    });
+  });
+</script>

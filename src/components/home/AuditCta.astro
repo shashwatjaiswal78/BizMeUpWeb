@@ -20,7 +20,7 @@ const Heading = page ? 'h1' : 'h2';
   id="audit"
   class:list={[
     'relative overflow-hidden bg-orange-deep px-5 text-cream md:px-10 lg:px-16',
-    page ? 'pt-32 pb-12 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,80px)]' : 'pt-12 pb-12 lg:pt-20 lg:pb-[clamp(40px,7vh,80px)]',
+    page ? 'pt-32 pb-12 lg:pt-[clamp(96px,14vh,176px)] lg:pb-[clamp(40px,7vh,80px)]' : 'section-y',
   ]}
 >
   <div
@@ -55,11 +55,19 @@ const Heading = page ? 'h1' : 'h2';
         Chat on WhatsApp
       </Button>
       {
+        !page && (
+          <p class="m-0 flex items-start gap-3 text-[17px] leading-normal text-white/80">
+            <svg aria-hidden="true" class="mt-0.5 h-5 w-5 flex-none text-mustard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            <span><a href="/contact/#offices" class="text-white underline underline-offset-4 hover:text-white">Offices in Lucknow, Mumbai and Gurgaon.</a> Working with businesses across India.</span>
+          </p>
+        )
+      }
+      {
         page && (
           <address class="mt-4 flex flex-col gap-2 text-lg text-white not-italic">
             <a href={`mailto:${site.email}`} class="text-white hover:text-white">{site.email}</a>
             <a href={site.phone.href} class="text-white hover:text-white">{site.phone.label}</a>
-            <span>{site.location}</span>
+            <a href="#offices" class="text-white underline underline-offset-4 hover:text-white">Offices in Lucknow, Mumbai and Gurgaon</a>
           </address>
         )
       }

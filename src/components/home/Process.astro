@@ -12,12 +12,21 @@
  * Idle loops pause while the section is off screen. Animations use transform and opacity only;
  * staggers come from a --d (delay) custom property on each animated part.
  */
+import { headPath, W_76 } from '../../scripts/grow-arrow';
+
 interface Props {
   title?: string;
   steps?: Array<{ title: string; text: string }>;
 }
 
-const { title = 'Spot. Plan. Build. Grow.', steps: customSteps } = Astro.props;
+const { title, steps: customSteps } = Astro.props;
+// Default heading (homepage): the four words joined by small, plain arrows (client request, December 2026).
+// Pages with their own title keep plain text.
+const flow = !title;
+const flowWords = ['Spot', 'Plan', 'Build', 'Grow'];
+const growHead = headPath(W_76);
+// The homepage uses the shared section rhythm (global.css); other pages keep their own spacing.
+const home = Astro.url.pathname === '/';
 
 const defaultSteps = [
   { key: 'spot', title: 'Spot.', text: 'We find what’s keeping you invisible.' },
@@ -32,12 +41,39 @@ const steps = customSteps && customSteps.length === 4
 const rows = [36, 54, 72];
 ---
 
-<section class="process bg-mustard px-5 pt-16 pb-12 text-espresso md:px-10 lg:px-16 lg:pt-20 lg:pb-14">
+<section class:list={['process bg-mustard px-5 text-espresso md:px-10 lg:px-16', home ? 'section-y' : 'pt-16 pb-12 lg:pt-20 lg:pb-14']}>
   <div class="mx-auto max-w-[1280px]">
-    <h2 class="m-0 text-balance font-display text-[clamp(36px,min(4.4vw,6.1vh),64px)] leading-[0.95] font-extrabold tracking-[-0.04em]">
-      {title}
+    <h2
+      class:list={['text-balance', home ? 'section-title' : 'm-0 font-display text-[clamp(36px,min(4.4vw,6.1vh),64px)] leading-[0.95] font-extrabold tracking-[-0.04em]']}
+      data-flow={flow ? '' : undefined}
+    >
+      {
+        flow ? (
+          <span class="flow">
+            {flowWords.map((word, i) => (
+              <span class="flow-item">
+                {i > 0 && (
+                  <>
+                    <svg aria-hidden="true" class="flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style={`--d:${(i - 1) * 120}ms`}>
+                      <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                    <span class="sr-only">, </span>
+                  </>
+                )}
+                {word === 'Grow' ? (
+                  <span class="grow-word">Grow<span class="grow-anchor" aria-hidden="true"><span class="grow-ext"><span class="grow-clone">w<span class="grow-probe" /></span><svg class="grow-head" viewBox="0 0 800 900"><path d={growHead} /></svg></span></span></span>
+                ) : (
+                  word
+                )}
+              </span>
+            ))}
+          </span>
+        ) : (
+          title
+        )
+      }
     </h2>
-    <ol class="process-steps mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 lg:mt-12 lg:grid-cols-4">
+    <ol class:list={['process-steps grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 lg:grid-cols-4', home ? 'mt-[var(--section-head-gap)]' : 'mt-10 lg:mt-12']}>
       {
         steps.map((step, i) => (
           <li class="step" data-step={i}>
@@ -145,6 +181,114 @@ const rows = [36, 54, 72];
 </section>
 
 <style>
+  /* ---------- Heading: Spot -> Plan -> Build -> Grow ---------- */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.14em;
+    row-gap: 0.06em;
+  }
+  .flow-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14em;
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    width: 0.5em;
+    height: 0.5em;
+    flex: none;
+    margin: 0 0.04em;
+    translate: 0 0.04em;
+  }
+  /* "Grow": the font's own "w", with its last (rising) stroke carried on up into an arrow. The shaft is a copy of
+     the same "w", clipped to the top of that stroke and slid up along it (so it always matches the letter); only the
+     arrowhead is drawn. scripts/grow-arrow.ts fits the head and the copy's baseline (--gb, set by the script, so
+     without JS none of this shows). Markup keeps no whitespace between "Grow" and the zero-size anchor. */
+  .grow-word {
+    white-space: nowrap;
+  }
+  .grow-anchor {
+    position: relative;
+    display: inline-block;
+    width: 0;
+    height: 0;
+    vertical-align: baseline;
+  }
+  .grow-ext {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    /* Grows up out of the letter: origin on the stroke at the x-height. */
+    transform-origin: -0.15em -0.53em;
+  }
+  .grow-word[data-fitted] .grow-ext {
+    display: block;
+  }
+  .grow-clone {
+    position: absolute;
+    right: 0;
+    top: calc(var(--gb) * -1);
+    white-space: nowrap;
+    translate: var(--gx) calc(var(--shaft) * -1);
+    /* Just the top of the last stroke: from the x-height down 0.18em (0.12em of shaft plus 0.06em of overlap).
+       The left edge leans with the stroke and stays clear of the w's middle strokes. */
+    clip-path: polygon(
+      calc(100% - 0.2em) calc(var(--gb) - 0.6em),
+      calc(100% + 0.15em) calc(var(--gb) - 0.6em),
+      calc(100% + 0.15em) calc(var(--gb) - 0.528em + var(--shaft) + 0.06em),
+      calc(100% - 0.229em) calc(var(--gb) - 0.528em + var(--shaft) + 0.06em)
+    );
+  }
+  .grow-probe {
+    display: inline-block;
+    width: 0;
+    height: 0;
+  }
+  .grow-head {
+    position: absolute;
+    left: -0.5em;
+    bottom: 0;
+    width: 0.8em;
+    height: 0.9em;
+    overflow: visible;
+    fill: var(--color-espresso);
+  }
+  @media (max-width: 1023px) {
+    /* Room for the arrow when the heading wraps onto two lines. */
+    .flow {
+      row-gap: 0.14em;
+    }
+  }
+
+  /* Armed by the script: the arrows slide in, one after another, then Grow's arrow shoots up. */
+  [data-flow][data-armed] .grow-ext {
+    scale: 1 0;
+  }
+  [data-flow][data-armed].is-in .grow-ext {
+    animation: grow-up 650ms cubic-bezier(0.34, 1.56, 0.64, 1) 560ms forwards;
+  }
+  @keyframes grow-up {
+    to {
+      scale: 1 1;
+    }
+  }
+  [data-flow][data-armed] .flow-arrow {
+    opacity: 0;
+    translate: -0.15em 0.04em;
+  }
+  [data-flow][data-armed].is-in .flow-arrow {
+    animation: flow-in 400ms ease-out var(--d) forwards;
+  }
+  @keyframes flow-in {
+    to {
+      opacity: 1;
+      translate: 0 0.04em;
+    }
+  }
+
   /* ---------- Finished state: what no-JS and reduced-motion visitors see ---------- */
   .process {
     --tile: 96px; /* sticker diameter; the rail's node sits level with the sticker's centre */
@@ -531,6 +675,39 @@ const rows = [36, 54, 72];
 
 <script>
   import { gsap, ScrollTrigger, MOTION_OK } from '../../scripts/motion';
+  import { armPopIn } from '../../scripts/pop-in';
+  import { headPath, measureW, shiftX, SHAFT } from '../../scripts/grow-arrow';
+
+  armPopIn('[data-flow]');
+
+  // Fit Grow's arrow to the w as drawn at the current size (and again whenever the heading size changes).
+  document.querySelectorAll<HTMLElement>('.grow-word').forEach((word) => {
+    const ext = word.querySelector<HTMLElement>('.grow-ext');
+    const probe = word.querySelector<HTMLElement>('.grow-probe');
+    const head = word.querySelector('.grow-head path');
+    if (!ext || !probe || !head) return;
+    const fit = () => {
+      const m = measureW(word);
+      if (!m) return;
+      const size = parseFloat(getComputedStyle(word).fontSize);
+      word.dataset.fitted = ''; // show first: the probe can't be measured while hidden
+      ext.style.setProperty('--shaft', `${SHAFT}em`);
+      ext.style.setProperty('--gx', `${shiftX(m)}em`);
+      // Baseline of the copy, from its top (the copy's top is set to minus this, so its baseline meets the anchor).
+      ext.style.setProperty('--gb', `${probe.offsetTop / size}em`);
+      head.setAttribute('d', headPath(m));
+    };
+    document.fonts.ready.then(() => {
+      let last = 0;
+      new ResizeObserver(() => {
+        const size = parseFloat(getComputedStyle(word).fontSize);
+        if (size !== last) {
+          last = size;
+          fit();
+        }
+      }).observe(word);
+    });
+  });
 
   document.querySelectorAll<HTMLElement>('.process').forEach((section) => {
     if (!window.matchMedia(MOTION_OK).matches) return;

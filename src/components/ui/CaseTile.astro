@@ -40,7 +40,7 @@ const Heading = headingLevel;
     )
   }
   <div class={wide ? 'flex min-w-0 flex-col items-start gap-4' : 'contents'}>
-  <span class="text-[15px] font-semibold text-orange-deep">Case {caseNumber(entry)} / {d.industry}</span>
+  <span class="text-[15px] font-semibold text-orange">Case {caseNumber(entry)} / {d.industry}</span>
   <Heading class="m-0 text-xl font-semibold">{d.title}</Heading>
   <p class:list={['m-0 font-display text-[clamp(34px,min(3.4vw,4.6vh),48px)] leading-[0.95] font-extrabold tracking-[-0.035em] text-espresso', compact && 'xl:text-[24px] xl:leading-[1.02]']}>
     {d.resultHeadline}
