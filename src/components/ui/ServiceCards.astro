@@ -1,7 +1,8 @@
 ---
 /**
  * The six main services. The three primary ones are large, coloured posters;
- * the other three are quieter white cards. Copy comes from the services collection.
+ * the other three are quieter white cards. Copy comes from the services collection: each card leads with the
+ * outcome (cardOutcome), then the problem it solves and how (cardText), then a link to the service page.
  */
 import Tape from './Tape.astro';
 import Sticker from './Sticker.astro';
@@ -51,10 +52,13 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
               </Sticker>
             )}
           </div>
-          <Heading class="m-0 font-display text-[clamp(26px,min(2.8vw,3.8vh),40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.data.title}</Heading>
-          <p class="m-0 text-[clamp(15px,2.1vh,17px)] leading-normal">{s.data.shortDescription}</p>
+          <div class="flex flex-col gap-2">
+            <Heading class="m-0 font-display text-[clamp(26px,min(2.8vw,3.8vh),40px)] leading-[0.98] font-extrabold tracking-[-0.035em]">{s.data.title}</Heading>
+            {s.data.cardOutcome && <p class="m-0 font-display text-[clamp(19px,2.6vh,22px)] leading-tight font-bold tracking-[-0.015em]">{s.data.cardOutcome}</p>}
+          </div>
+          <p class="m-0 text-[clamp(15px,2.1vh,17px)] leading-normal">{s.data.cardText ?? s.data.shortDescription}</p>
           <a href={`/services/${s.id}/`} class="mt-auto text-[17px] font-semibold text-inherit underline underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:text-inherit">
-            View service<span class="sr-only">: {s.data.title}</span>
+            {s.data.cardCta ?? 'View service'}<span class="sr-only">: {s.data.title}</span>
           </a>
         </li>
       ))
@@ -64,13 +68,18 @@ const looks: Record<string, { card: string; icon: string; tape: string; rotate: 
     {
       secondary.map((s) => (
         <li class="service-card relative flex flex-col items-start gap-3.5 rounded-[6px] bg-white p-6 text-espresso lg:gap-[clamp(8px,1.5vh,14px)] lg:p-[clamp(14px,2.2vh,24px)] shadow-[var(--shadow-poster)]">
-          <span aria-hidden="true" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-cream lg:h-[clamp(30px,4.6vh,48px)] lg:w-[clamp(30px,4.6vh,48px)]">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
-          </span>
-          <Heading class="m-0 font-display text-[clamp(20px,2.9vh,24px)] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.data.title}</Heading>
-          <p class="m-0 text-[clamp(14px,2vh,16px)] leading-normal text-espresso-soft">{s.data.shortDescription}</p>
+          <div class="flex items-start gap-3.5">
+            <span aria-hidden="true" class="inline-flex h-12 w-12 flex-none items-center justify-center rounded-full bg-cream lg:h-[clamp(36px,5.4vh,48px)] lg:w-[clamp(36px,5.4vh,48px)]">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.id]} />
+            </span>
+            <div class="flex flex-col gap-1">
+              <Heading class="m-0 font-display text-[clamp(20px,2.9vh,24px)] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.data.title}</Heading>
+              {s.data.cardOutcome && <p class="m-0 text-[clamp(15px,2.1vh,17px)] leading-snug font-bold text-orange">{s.data.cardOutcome}</p>}
+            </div>
+          </div>
+          <p class="m-0 text-[clamp(14px,2vh,16px)] leading-normal text-espresso-soft">{s.data.cardText ?? s.data.shortDescription}</p>
           <a href={`/services/${s.id}/`} class="mt-auto text-base font-semibold text-orange after:absolute after:inset-0 after:content-['']">
-            View service<span class="sr-only">: {s.data.title}</span>
+            {s.data.cardCta ?? 'View service'}<span class="sr-only">: {s.data.title}</span>
           </a>
         </li>
       ))

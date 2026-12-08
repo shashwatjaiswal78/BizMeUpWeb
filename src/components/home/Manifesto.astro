@@ -9,9 +9,6 @@
  * "problem." inline (kept on the same line with nowrap) with its top on the cap height.
  */
 const before = 'It’s not a product problem. It’s a'.split(' ');
-// Client request (December 2026): the first "product problem." settles in grey, so the eye lands on
-// "visibility problem." (exact grey from the client's screenshot).
-const tone: Record<number, string> = { 3: 'text-[#8D8D8D]', 4: 'text-[#8D8D8D]' };
 const after = 'problem.';
 
 // One mark: a rounded block with a hook whose tip is softened to match Bricolage's terminals (40 x 70 units).
@@ -27,7 +24,7 @@ const mark =
       <svg aria-hidden="true" class="quote-open quote-mark block text-espresso/30" viewBox="0 0 92 70" fill="currentColor">
         <path d={mark} /><path d={mark} transform="translate(52 0)" />
       </svg>
-      {before.map((word, i) => <><span class:list={['reveal-word inline-block', tone[i]]}>{word}</span>{' '}</>)}<span
+      {before.map((word) => <><span class="reveal-word inline-block">{word}</span>{' '}</>)}<span
         class="reveal-word skip-ink relative z-0 inline-block text-orange"
         >visibility<span
           aria-hidden="true"

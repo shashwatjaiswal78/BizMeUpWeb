@@ -12,15 +12,15 @@ const panels = [
   {
     chapter: 'Chapter 1: Arihan',
     title: 'He plans the route.',
-    text: 'Five years in marketing, across brand management, social and paid ads, for names like the Indian Air Force and the Hyatt group. Arihan learned how the right people find a business, and why so many never do.',
+    text: 'Five years in marketing across brand management, social media and paid advertising, including work for the Indian Air Force and the Hyatt group. Arihan turns what a business wants into a practical plan: who to reach, where to find them and what to say.',
     burst: 'Found you!',
     tone: 'orange',
     icon: '<circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" />',
   },
   {
     chapter: 'Chapter 2: Maneswita',
-    title: 'She finds the shortcut.',
-    text: 'A drummer, DJ and composer with 500+ shows and counting, who also manages artists at Artist Bridge. On stage you get seconds to win a room, so Maneswita knows what makes people stop, look and remember.',
+    title: 'She brings the creative spark.',
+    text: 'A professional drummer, DJ and composer with 500+ shows and recordings, who also works in artist management and live entertainment at Artist Bridge. Years of reading crowds taught Maneswita what makes an audience stop, feel something and remember a name.',
     burst: 'Ba-dum!',
     tone: 'mustard',
     icon: '<path d="m2 2 8 8M22 2l-8 8" /><ellipse cx="12" cy="9" rx="10" ry="5" /><path d="M7 13.4v7.9M12 14v8M17 13.4v7.9M2 9v8a10 5 0 0 0 20 0V9" />',
@@ -28,7 +28,7 @@ const panels = [
   {
     chapter: 'Chapter 3: BizMeUp',
     title: 'So we turned the lights on.',
-    text: 'Two stages, one pattern: good businesses losing to louder ones. So we put the two crafts together. BizMeUp builds the websites, content and campaigns, and stays small on purpose, so the people you talk to are the people doing the work.',
+    text: 'Between us we kept seeing the same pattern: good businesses losing to louder ones. A plan without creativity gets ignored, and creativity without a plan goes nowhere. BizMeUp puts both to work for businesses that have something real to offer but struggle with visibility, their website or their marketing.',
     burst: 'Lights on!',
     tone: 'blue',
     icon: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4" />',
@@ -100,7 +100,7 @@ const burstPoints = Array.from({ length: 40 }, (_, i) => {
 
   /* ---------- Panel ---------- */
   .panel {
-    --tone: var(--color-orange-deep);
+    --tone: var(--color-orange);
     --tone-ink: var(--color-white);
     --dots: var(--color-orange);
     position: relative;
@@ -113,7 +113,7 @@ const burstPoints = Array.from({ length: 40 }, (_, i) => {
     transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .panel--mustard {
-    --tone: var(--color-mustard);
+    --tone: var(--color-pop-mustard);
     --tone-ink: var(--color-espresso);
     --dots: var(--color-mustard);
   }

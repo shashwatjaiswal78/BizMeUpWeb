@@ -9,7 +9,7 @@
  * motion: everything shows, still.
  *
  * Layout: desktop (1200px+) print | story | print. Below that: heading, the two prints side by side, then the
- * story. The fact stickers show from 768px (the story already carries the same facts).
+ * story. All the text is centred (client request, December 2026). The fact stickers show from 768px (the story already carries the same facts).
  */
 import { Picture } from 'astro:assets';
 import Tape from '../ui/Tape.astro';
@@ -21,9 +21,9 @@ const founders = [
   {
     id: 'arihan',
     first: 'Arihan',
-    role: 'Founder',
+    role: 'Founder & CEO',
     photo: arihanPhoto,
-    alt: 'Arihan Jaiswal, founder of BizMeUp, smiling with a cup of coffee',
+    alt: 'Arihan Jaiswal, Founder and CEO of BizMeUp, smiling with a cup of coffee',
     position: '50% 35%',
     zoom: 1,
     side: 'left',
@@ -37,10 +37,9 @@ const founders = [
     first: 'Maneswita',
     role: 'Creative Director & Co-Founder',
     photo: maneswitaPhoto,
-    alt: 'Maneswita Jaiswal, Creative Director and Co-Founder of BizMeUp, smiling outdoors',
-    position: '50% 30%',
-    // Wide shot: crop in so her face reads at the same size as Arihan's.
-    zoom: 1.35,
+    alt: 'Maneswita Jaiswal, Creative Director and Co-Founder of BizMeUp, playing the drums under warm stage lights',
+    position: '45% 0%',
+    zoom: 1,
     side: 'right',
     facts: [
       { label: '500+ live shows', icon: 'note' },
@@ -116,7 +115,10 @@ const icons: Record<string, string> = {
         DJ and composer with 500+ shows and counting, who also manages artists at Artist Bridge and was the highest-voted
         contestant in a competition in Australia.
       </p>
-      <p class="founders-pull m-0 font-display">He plans the route. She finds the shortcut.</p>
+      <p class="founders-pull m-0 font-display">
+        <span class="block">He plans the route.</span>{' '}
+        <span class="block">She brings the creative spark.</span>
+      </p>
       <p class="m-0">
         Different stages, same thing we kept seeing: good businesses losing to louder ones. So we put the two crafts
         together. Arihan works on how the right people find you. Maneswita works on what makes them stop, look and
@@ -162,6 +164,8 @@ const icons: Record<string, string> = {
     font-size: 17px;
     line-height: 1.6;
     color: var(--color-espresso-soft);
+    text-align: center;
+    text-wrap: balance;
   }
   .founder {
     /* Room above for the bubble on phones and tablets. */
@@ -176,8 +180,6 @@ const icons: Record<string, string> = {
   }
   /* Pull line: the turn in the story, set as display type between the two body paragraphs. */
   .founders-pull {
-    position: relative;
-    padding-left: 18px;
     font-size: 22px;
     font-weight: 800;
     line-height: 1.15;
@@ -187,19 +189,18 @@ const icons: Record<string, string> = {
   }
   .founders-pull::before {
     content: '';
-    position: absolute;
-    left: 0;
-    top: 0.12em;
-    bottom: 0.12em;
-    width: 5px;
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin: 0 auto 12px;
     border-radius: 3px;
-    background: linear-gradient(var(--color-orange) 50%, var(--color-mustard) 50%);
+    background: linear-gradient(90deg, var(--color-orange) 50%, var(--color-mustard) 50%);
   }
   .founders-close {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 12px 20px;
     margin-top: 4px;
     padding-top: 16px;
@@ -208,10 +209,6 @@ const icons: Record<string, string> = {
     line-height: 1.45;
     color: var(--color-espresso);
   }
-  .founders-close p {
-    flex: 1 1 240px;
-  }
-
   @media (min-width: 640px) {
     .founders-story {
       font-size: 18px;
@@ -231,7 +228,6 @@ const icons: Record<string, string> = {
     }
     .founders-head {
       align-self: end;
-      text-align: left;
     }
     .founders-story {
       align-self: start;
@@ -301,7 +297,7 @@ const icons: Record<string, string> = {
     gap: 2px;
     padding: 9px 17px 10px;
     border-radius: 14px;
-    background: var(--color-orange-deep);
+    background: var(--color-orange);
     color: var(--color-white);
     box-shadow: 4px 4px 0 var(--color-espresso);
     transform: rotate(var(--tilt));
@@ -314,7 +310,7 @@ const icons: Record<string, string> = {
     }
   }
   .founder--right .bubble {
-    background: var(--color-mustard);
+    background: var(--color-pop-mustard);
     color: var(--color-espresso);
   }
   /* Tail pointing down at the photo. */
@@ -374,7 +370,7 @@ const icons: Record<string, string> = {
   }
   @media (min-width: 1200px) {
     .bubble-wrap {
-      top: -40px;
+      top: -66px;
       left: -26px;
     }
     .founder--right .bubble-wrap {

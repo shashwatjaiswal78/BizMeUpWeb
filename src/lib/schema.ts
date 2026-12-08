@@ -17,7 +17,7 @@ export function organization(base?: URL) {
     slogan: site.tagline,
     email: site.email,
     telephone: '+917309138731',
-    founder: { '@type': 'Person', name: 'Arihan Jaiswal' },
+    founder: { '@type': 'Person', name: 'Arihan Jaiswal', jobTitle: 'Founder & CEO' },
     sameAs: [site.instagram.url, site.linkedin.url].filter(Boolean),
     logo: abs('/icon-512.png', base),
   };

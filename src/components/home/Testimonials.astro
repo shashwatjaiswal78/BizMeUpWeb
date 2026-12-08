@@ -2,8 +2,10 @@
 /**
  * Testimonials: three client cards with a round badge sitting over the top edge, the middle
  * card dropped lower. Each shows a five star rating (added at BizMeUp's request). The badge
- * shows initials until a client photo is supplied. No rating structured data.
+ * shows the client's photo or logo when one is set in config/testimonials.ts, initials until then. Each card names
+ * the client in full, with designation (only where given) and business. No rating structured data.
  */
+import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import { testimonials } from '../../config/testimonials';
 
@@ -28,9 +30,9 @@ const curly = (text: string) => text.replace(/'/g, '’');
             <figure class="relative m-0 flex flex-col items-center gap-3 rounded-[18px] bg-white px-6 pt-14 pb-7 text-center shadow-[var(--shadow-poster)]">
               <span
                 aria-hidden="true"
-                class:list={['absolute -top-11 left-1/2 flex h-[88px] w-[88px] -translate-x-1/2 items-center justify-center rounded-full border-4 border-white font-display text-[30px] font-extrabold tracking-[-0.03em] shadow-[var(--shadow-poster)]', badges[t.tone]]}
+                class:list={['absolute -top-11 left-1/2 flex h-[88px] w-[88px] -translate-x-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-white font-display text-[30px] font-extrabold tracking-[-0.03em] shadow-[var(--shadow-poster)]', badges[t.tone]]}
               >
-                {t.initials}
+                {t.photo ? <Image src={t.photo} alt="" width={176} height={176} class="h-full w-full object-cover" loading="lazy" /> : t.initials}
               </span>
               <span role="img" aria-label="Rated 5 out of 5" class="flex gap-1.5 text-mustard">
                 {[1, 2, 3, 4, 5].map(() => (
@@ -41,9 +43,12 @@ const curly = (text: string) => text.replace(/'/g, '’');
               </span>
               <figcaption class="flex flex-col gap-1">
                 <span class="text-[19px] font-bold text-espresso">{t.name}</span>
-                <span class="text-[14px] leading-snug text-muted">{t.role}</span>
+                <span class="text-[15px] leading-snug text-espresso-soft">
+                  {t.designation && <>{t.designation}, </>}<strong class="font-semibold text-espresso">{t.business}</strong>
+                </span>
+                {t.detail && <span class="text-[14px] leading-snug text-muted">{t.detail}</span>}
               </figcaption>
-              <blockquote class="m-0 text-[16px] leading-relaxed text-espresso-soft lg:text-[15px]">
+              <blockquote class="m-0 text-[17px] leading-relaxed text-espresso-soft">
                 “{curly(t.quote)}”
               </blockquote>
             </figure>

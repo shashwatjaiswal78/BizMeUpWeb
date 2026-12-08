@@ -1,17 +1,17 @@
 ---
-/** About: the BizMeUp story (comic strip), the core team, how BizMeUp works, values. */
+/** About: the BizMeUp story (comic strip), the core team, how we work differently, values, why we are not a package seller. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutStory from '../components/about/AboutStory.astro';
-import Process from '../components/home/Process.astro';
+import WorkDifferently from '../components/about/WorkDifferently.astro';
+import NotAPackage from '../components/about/NotAPackage.astro';
 import Tape from '../components/ui/Tape.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
 import Team from '../components/ui/Team.astro';
 
-// Draft values awaiting client review.
 const values = [
-  { title: 'Work that works', text: 'Every website, post and campaign is built to do a job: bring you enquiries, not just compliments.', bg: 'bg-mustard text-espresso', rotate: -1.5, tape: 'rgba(255,255,255,0.6)' },
-  { title: 'Small on purpose', text: 'You work directly with the people doing the work, not an account manager passing messages along.', bg: 'bg-blue text-white', rotate: 1.5, tape: 'rgba(253,246,236,0.7)' },
-  { title: 'Clear, not clever', text: 'Honest pricing, plain updates and no jargon. You always know what we’re doing and why.', bg: 'bg-white text-espresso', rotate: -1, tape: 'rgba(244,185,66,0.55)' },
+  { title: 'Work that works', text: 'Every website, campaign and piece of content has a purpose: helping your business get discovered, build trust or generate enquiries.', bg: 'bg-mustard text-espresso', rotate: -1.5, tape: 'rgba(255,255,255,0.6)' },
+  { title: 'Small on purpose', text: 'You work directly with the people planning and executing your project. No unnecessary layers, no being passed from one department to another.', bg: 'bg-blue text-white', rotate: 1.5, tape: 'rgba(253,246,236,0.7)' },
+  { title: 'Clear, not clever', text: 'Straightforward pricing, defined deliverables, honest timelines and regular updates. You’ll always know what’s happening and why.', bg: 'bg-white text-espresso', rotate: -1, tape: 'rgba(244,185,66,0.55)' },
 ];
 ---
 
@@ -39,7 +39,7 @@ const values = [
 
   <Team />
 
-  <Process title="How BizMeUp works." />
+  <WorkDifferently />
 
   <section class="bg-cream px-5 py-24 md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,160px)]">
     <div class="mx-auto max-w-[1280px]">
@@ -60,5 +60,7 @@ const values = [
     </div>
   </section>
 
-  <CtaBand />
+  <NotAPackage />
+
+  <CtaBand text="Tell us what’s holding your business back. We’ll take an honest look, free, and show you what we’d fix first." />
 </BaseLayout>

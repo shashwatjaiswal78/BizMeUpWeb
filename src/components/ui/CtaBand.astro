@@ -6,9 +6,15 @@ import { whatsappUrl } from '../../config/site';
 interface Props {
   label?: string;
   href?: string;
+  /** Line under the heading. Defaults to the approved Audit CTA copy. */
+  text?: string;
 }
 
-const { label = 'Book my audit', href = '/contact' } = Astro.props;
+const {
+  label = 'Book a Free Visibility Audit',
+  href = '/contact',
+  text = 'Get a free visibility audit. We’ll show you exactly what’s keeping you invisible, and how to fix it.',
+} = Astro.props;
 ---
 
 <section class="bg-orange-deep px-5 py-20 text-white md:px-10 lg:px-16 lg:py-[clamp(40px,7vh,112px)]">
@@ -18,7 +24,7 @@ const { label = 'Book my audit', href = '/contact' } = Astro.props;
         Ready to be seen?
       </h2>
       <p class="m-0 max-w-[480px] text-[clamp(17px,2.4vh,19px)] leading-normal text-white sm:text-[clamp(17px,2.4vh,21px)]">
-        Get a free visibility audit. We’ll show you exactly what’s keeping you invisible, and how to fix it.
+        {text}
       </p>
     </div>
     <div class="flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap">

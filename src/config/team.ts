@@ -15,18 +15,25 @@ export type TeamMember = {
   /** Paragraphs in the pop-up. */
   bio: string[];
   tone: 'orange' | 'mustard' | 'blue' | 'espresso';
+  /** Card label: how this person is involved, then what they handle, e.g. "Founder · Strategy". */
+  involvement: string;
+  focus: string;
   photo?: ImageMetadata;
   /** Crop for the team print: focal point and zoom (wide shots zoom in so faces read at the same size). */
   photoPosition?: string;
   photoZoom?: number;
+  /** Tighter face crop for the small round photo in the pop-up. */
+  avatarZoom?: { origin: string; scale: number };
 };
 
 export const team: TeamMember[] = [
   {
     id: 'arihan-jaiswal',
     name: 'Arihan Jaiswal',
-    role: 'Founder',
-    short: 'Turns business goals into a plan people can actually see.',
+    role: 'Founder & CEO',
+    involvement: 'Founder & CEO',
+    focus: 'Strategy',
+    short: 'Leads strategy: turns your goals into a marketing plan and stays on your project from the first audit to launch day.',
     expertise: ['Brand strategy', 'Performance marketing', 'Client partnerships'],
     bio: [
       'Arihan brings five years of marketing experience across brand management, social media and paid ads, including marketing work for the Indian Air Force and the Hyatt group.',
@@ -39,22 +46,26 @@ export const team: TeamMember[] = [
     id: 'maneswita-jaiswal',
     name: 'Maneswita Jaiswal',
     role: 'Creative Director & Co-Founder',
-    short: 'Sets the look, feel and voice of everything we make.',
+    involvement: 'Co-founder',
+    focus: 'Creative direction',
+    short: 'Leads creative direction: the look, voice and ideas behind every website, post and shoot.',
     expertise: ['Creative direction', 'Music and performance', 'Brand identity'],
     bio: [
-      'Maneswita is a drummer, percussionist, DJ and composer with 500+ shows and counting, from intimate gigs to large festivals, in clubs, colleges, corporate events and abroad. She also manages artists at Artist Bridge.',
+      'Maneswita is a professional drummer, percussionist, DJ and composer with 500+ shows and recordings, from intimate gigs to large festivals, in clubs, colleges, corporate events and abroad. She also works in artist management and live entertainment at Artist Bridge.',
       'That same pull to create runs through her work here. She leads the creative side of BizMeUp: the look of every website, the voice of every caption and the idea behind every shoot.',
     ],
     tone: 'mustard',
     photo: maneswitaPhoto,
-    photoPosition: '50% 30%',
-    photoZoom: 1.35,
+    photoPosition: '45% 0%',
+    avatarZoom: { origin: '42% 8%', scale: 2 },
   },
   {
     id: 'neetu-jaiswal',
     name: 'Neetu Jaiswal',
     role: 'Strategic Advisor',
-    short: 'Keeps every plan grounded in how businesses really grow.',
+    involvement: 'Advisor',
+    focus: 'Business strategy',
+    short: 'Advises on business strategy, so every plan serves real goals like enquiries, footfall and repeat customers.',
     expertise: ['Business strategy', 'Growth planning', 'Client advisory'],
     bio: [
       'Neetu advises BizMeUp on direction and growth, bringing a business-first view to every big decision.',
@@ -66,7 +77,9 @@ export const team: TeamMember[] = [
     id: 'manish-gupta',
     name: 'Manish Gupta',
     role: 'Technical Lead',
-    short: 'Builds the fast, reliable websites behind our work.',
+    involvement: 'Technical lead',
+    focus: 'Development',
+    short: 'Leads technical development: builds, tests and looks after the websites, integrations and automations.',
     expertise: ['Web development', 'Site speed and SEO', 'Automations'],
     bio: [
       'Manish leads the technical side of BizMeUp: the websites, the integrations and the automations that keep enquiries flowing.',

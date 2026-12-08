@@ -13,6 +13,8 @@
   --color-espresso: #191919;
   --color-mustard: #F4B942;
   --color-orange: #E76F51;
+  /* Brighter mustard for the pop-art name tags and comic captions, which looked dull on cream (client request). */
+  --color-pop-mustard: #FFC31F;
   --color-blue: #457B9D;
 
   --color-white: #FFFFFF;

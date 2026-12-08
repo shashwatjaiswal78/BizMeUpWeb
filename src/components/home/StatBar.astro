@@ -6,9 +6,10 @@
  * On desktop screens at least 800px tall the bar rises 40px into the hero's bottom padding so it peeks
  * above the fold.
  *
- * Motion (client request, December 2026): when the bar scrolls in, each number counts up from zero with a strong
- * ease-out, so it races at first and slows right down as it lands (the ad spend rolls through lakhs and lands on
- * "₹1 Cr"). On landing the number gives a small bump and its "+" pops in. Staggered left to right.
+ * Motion (client request, December 2026): when the bar scrolls in, each number counts up from zero in under a second
+ * and lands straight away, with only a brief softening at the end (the client found a long slow-down felt like a
+ * pause). The ad spend rolls through lakhs and lands on "₹1 Cr". On landing the number gives a small, quick bump
+ * and its "+" pops in. Lightly staggered left to right.
  * No-JS and reduced motion: the final numbers, still. Screen readers always get the final value.
  */
 const stats = [
@@ -43,7 +44,7 @@ const stats = [
           <span
             aria-hidden="true"
             class="stat-value font-display text-[34px] leading-none font-extrabold tracking-[-0.035em] text-espresso tabular-nums sm:text-[44px]"
-            style={`--d:${i * 140}ms`}
+            style={`--d:${i * 60}ms`}
           >
             <span class="stat-num" data-count={stat.count} data-mode={stat.mode} data-final={stat.value}>{stat.value}</span><span class="stat-suffix">{stat.suffix}</span>
           </span>
@@ -68,10 +69,10 @@ const stats = [
     scale: 0.3;
   }
   .stat-bar[data-armed] .is-landed .stat-suffix {
-    animation: stat-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: stat-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
   .stat-bar[data-armed] .is-landed {
-    animation: stat-bump 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: stat-bump 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   @keyframes stat-pop {
     to {
@@ -105,14 +106,15 @@ const stats = [
     bar.dataset.armed = '';
     nums.forEach((el) => show(el, 0));
 
-    // Exponential ease-out: fast start, a long slow landing.
-    const ease = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+    // Gentle (quadratic) ease-out: quick throughout, softening only in the last moments, so no number lingers
+    // just short of its total.
+    const ease = (t: number) => (t >= 1 ? 1 : 1 - (1 - t) * (1 - t));
     const run = () => {
       const start = performance.now();
       nums.forEach((el, i) => {
         const target = Number(el.dataset.count);
-        const delay = i * 140;
-        const duration = 1500 + i * 150;
+        const delay = i * 60;
+        const duration = 850;
         const tick = (now: number) => {
           const t = Math.max(0, (now - start - delay) / duration);
           show(el, Math.round(target * ease(t)));

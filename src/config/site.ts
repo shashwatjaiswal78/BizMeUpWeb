@@ -20,7 +20,7 @@ export const site = {
 export const offices: { city: string; label?: string; lines: string[] }[] = [
   { city: 'Lucknow', label: 'Head Office', lines: ['41, Eldeco Greens, Gomti Nagar,', 'Lucknow, 226010'] },
   { city: 'Mumbai (Thane)', lines: ['Solus, Hiranandani Business Park,', '1511, Thane, Maharashtra 400607'] },
-  { city: 'Gurgaon', lines: ['J-307, Rail Vihar, Sector 15, Part II,', 'Gurgaon, 122001'] },
+  { city: 'Gurgaon', lines: ['Rail Vihar, Sector 15, Part II,', 'Gurgaon, 122001'] },
 ];
 
 /** Google Maps search link for an office address. */

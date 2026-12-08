@@ -49,6 +49,10 @@ const services = defineCollection({
     headline: z.string().optional(),
     posterHeadline: z.string(),
     shortDescription: z.string(),
+    /** Service cards (homepage and /services/): the outcome line, the problem-to-outcome text and the link label. */
+    cardOutcome: z.string().optional(),
+    cardText: z.string().optional(),
+    cardCta: z.string().optional(),
     /** Shown in navigation, footer and listings. False keeps the page reachable by link only. */
     listed: z.boolean().default(true),
     /** One of the three primary services */

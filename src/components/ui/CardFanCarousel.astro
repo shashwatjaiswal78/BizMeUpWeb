@@ -36,7 +36,8 @@ const arrow =
               target={card.linkUrl?.startsWith('http') ? '_blank' : undefined}
               rel={card.linkUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
               data-video={card.video}
-              aria-label={`${card.title} reel`}
+              role={card.linkUrl ? undefined : 'img'}
+              aria-label={/reel$/i.test(card.title) ? card.title : `${card.title} reel`}
             >
               <Image src={card.poster} alt="" widths={[300, 540].filter((w) => w <= card.poster.width)} sizes="300px" loading="lazy" class="fan-media absolute inset-0 h-full w-full object-cover" />
             </Tag>
@@ -119,7 +120,7 @@ const arrow =
      screen: about 21rem tall at 700px, 30rem at 900px, the full 38rem from about 1100px. */
   @media (min-width: 1024px) {
     .fan-layout { height: clamp(18rem, calc(66vh - 120px), 38rem); }
-    .fan-card { --card-w: clamp(8.5rem, calc((66vh - 120px) * 0.46), 17rem); }
+    .fan-card { --card-w: clamp(8.5rem, calc((66vh - 120px) * 0.5), 17rem); }
   }
 </style>
 
@@ -159,6 +160,8 @@ const arrow =
 
   /** Desktop card width in px; smaller cards get proportionally smaller y-offsets so the fan stays above the controls. */
   const DESKTOP_CARD = 272;
+  /** Desktop: below this card width the sideways spacing shrinks with the card, so neighbours keep overlapping. */
+  const SPREAD_CARD = 190;
 
   const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
   const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -222,6 +225,11 @@ const arrow =
       rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       mult = widthMultiplier(window.innerWidth);
       const card = cards[0].offsetWidth;
+      // Desktop card size follows the screen height, so the spacing has to follow the card (short screens),
+      // and the outermost cards must stay inside the screen (narrow, tall screens).
+      if (window.innerWidth >= 1024) {
+        mult = Math.min(1, card / SPREAD_CARD, (window.innerWidth - 48 - card * 1.22) / (60 * rem));
+      }
       yMult = heightMultiplier(window.innerWidth) * Math.min(1, card / DESKTOP_CARD);
       step = Math.max(card * 0.6, 11 * rem * mult);
     };

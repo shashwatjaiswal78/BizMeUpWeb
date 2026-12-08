@@ -2,7 +2,8 @@
 /**
  * Core team (About page), in the homepage Founders' pop-art language: each person is a taped print over a halftone
  * backing in their tone colour, wearing a comic speech-bubble name tag (role + first name) and one floating
- * expertise sticker. Below the print: one line and two pills ("Read bio" opens a native <dialog>, "Say hi" opens
+ * expertise sticker. Below the print: a tag saying how they are involved and what they handle ("Founder · Strategy"),
+ * one line on their responsibilities and two pills ("Read bio" opens a native <dialog>, "Say hi" opens
  * WhatsApp addressed to that person). Anyone without a photo gets a monogram print in their tone colour.
  *
  * Motion: bubbles and stickers pop in when the grid scrolls in, then float (paused off screen).
@@ -84,6 +85,11 @@ const pill =
                 </span>
               </div>
 
+              <p class="member-tag m-0">
+                <span class="member-tag-kind">{m.involvement}</span>
+                <span aria-hidden="true">·</span>
+                <span>{m.focus}</span>
+              </p>
               <p class="member-short m-0">{m.short}</p>
               <div class="mt-auto flex flex-wrap gap-2 pt-4">
                 <button
@@ -128,12 +134,13 @@ const pill =
             <Picture
               src={m.photo}
               alt=""
-              widths={[160]}
+              widths={[m.avatarZoom ? 320 : 160]}
               formats={['avif']}
               fallbackFormat="webp"
               loading="lazy"
-              class="block h-20 w-20 rounded-full object-cover object-[50%_22%]"
-              pictureAttributes={{ class: 'block h-20 w-20' }}
+              class:list={['block h-20 w-20 object-cover', m.avatarZoom ? 'object-top' : 'object-[50%_22%]']}
+              style={m.avatarZoom && `transform:scale(${m.avatarZoom.scale});transform-origin:${m.avatarZoom.origin}`}
+              pictureAttributes={{ class: 'block h-20 w-20 overflow-hidden rounded-full' }}
             />
           ) : (
             <span aria-hidden="true" class:list={['inline-flex h-20 w-20 items-center justify-center rounded-full font-display text-[28px] font-extrabold tracking-[-0.02em]', avatar[m.tone]]}>
@@ -197,13 +204,13 @@ const pill =
 
   /* ---------- Print, halftone backing, monogram ---------- */
   .member {
-    --tone: var(--color-orange-deep);
+    --tone: var(--color-orange);
     --tone-ink: var(--color-white);
     --dots: var(--color-orange);
     --shadow-ink: var(--color-espresso);
   }
   .member--mustard {
-    --tone: var(--color-mustard);
+    --tone: var(--color-pop-mustard);
     --tone-ink: var(--color-espresso);
     --dots: var(--color-mustard);
   }
@@ -363,8 +370,24 @@ const pill =
     transform: rotate(-3deg);
   }
 
+  /* How this person is involved (founder, advisor...) and what they handle. */
+  .member-tag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-espresso);
+  }
+  .member-tag-kind {
+    color: var(--color-orange);
+  }
   .member-short {
-    margin-top: 10px;
+    margin-top: 6px;
     font-size: 16px;
     line-height: 1.5;
     color: var(--color-espresso-soft);

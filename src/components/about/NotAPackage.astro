@@ -1,0 +1,24 @@
+---
+/**
+ * "Not another agency handing you a service package." (About page): why BizMeUp works as a growth partner rather
+ * than a vendor selling a fixed menu. White band, heading on the left, copy on the right, a taped mustard note
+ * with the closing line. Static.
+ */
+import Tape from '../ui/Tape.astro';
+---
+
+<section class="section-y bg-white px-5 text-espresso md:px-10 lg:px-16">
+  <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
+    <h2 class="section-title text-balance">Not another agency handing you a service package.</h2>
+    <div class="flex flex-col gap-5 text-[17px] leading-normal text-espresso-soft sm:text-[19px] lg:pt-2">
+      <p class="m-0">Not every business needs every digital marketing service. And not every problem needs a bigger budget.</p>
+      <p class="m-0">
+        We start by understanding what’s holding your business back. Then we recommend the right combination of strategy, technology and marketing to address it.
+      </p>
+      <div class="relative mt-4 self-start rounded-[6px] bg-mustard px-6 py-5 font-display text-[clamp(20px,2.2vw,24px)] leading-tight font-extrabold tracking-[-0.02em] text-espresso shadow-[var(--shadow-poster)]" style="transform:rotate(-1deg)">
+        <Tape color="rgba(255,255,255,0.6)" rotate={-3} style="top:-12px;left:28px" />
+        <p class="m-0">No unnecessary services. No inflated promises. Just practical work built around your business goals.</p>
+      </div>
+    </div>
+  </div>
+</section>
