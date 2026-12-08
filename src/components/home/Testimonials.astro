@@ -1,9 +1,10 @@
 ---
 /**
- * Testimonials: three client cards with a round badge sitting over the top edge, the middle
- * card dropped lower. Each shows a five star rating (added at BizMeUp's request). The badge
+ * Testimonials: client cards with a round badge sitting over the top edge, in a sliding row (three per view on
+ * desktop with every second card dropped lower, one on phones). Swipe, arrows or dots move it. Each shows a five star rating (added at BizMeUp's request). The badge
  * shows the client's photo or logo when one is set in config/testimonials.ts, initials until then. Each card names
- * the client in full, with designation (only where given) and business. No rating structured data.
+ * the client in full, with designation (only where given) and business; Google reviews link to the original.
+ * No rating structured data. No-JS: the row still scrolls, without arrows or dots.
  */
 import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
@@ -14,7 +15,7 @@ const badges = { orange: 'bg-orange text-espresso', mustard: 'bg-mustard text-es
 const curly = (text: string) => text.replace(/'/g, '’');
 ---
 
-<section class="reviews bg-cream section-y px-5 md:px-10 lg:px-16">
+<section class="reviews bg-cream section-y px-5 md:px-10 lg:px-16" data-reviews>
   <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-[var(--section-head-gap)]">
     <div class="flex flex-col items-center gap-4 text-center">
       <h2 class="section-title text-balance text-espresso">
@@ -23,10 +24,10 @@ const curly = (text: string) => text.replace(/'/g, '’');
       <p class="m-0 text-[17px] leading-normal text-espresso-soft sm:text-[19px]">What clients say about working with BizMeUp.</p>
     </div>
 
-    <ul class="m-0 grid w-full list-none grid-cols-1 items-start gap-x-8 gap-y-8 p-0 lg:grid-cols-3">
+    <ul class="reviews-track m-0 flex w-full list-none items-start p-0" tabindex="0" aria-label="Client reviews" data-track>
       {
         testimonials.map((t, i) => (
-          <li class:list={['pt-11', i === 1 && 'lg:mt-8']}>
+          <li class:list={['reviews-card pt-11', i % 2 === 1 && 'lg:mt-8']}>
             <figure class="relative m-0 flex flex-col items-center gap-3 rounded-[18px] bg-white px-6 pt-14 pb-7 text-center shadow-[var(--shadow-poster)]">
               <span
                 aria-hidden="true"
@@ -43,10 +44,17 @@ const curly = (text: string) => text.replace(/'/g, '’');
               </span>
               <figcaption class="flex flex-col gap-1">
                 <span class="text-[19px] font-bold text-espresso">{t.name}</span>
-                <span class="text-[15px] leading-snug text-espresso-soft">
-                  {t.designation && <>{t.designation}, </>}<strong class="font-semibold text-espresso">{t.business}</strong>
-                </span>
+                {t.business && (
+                  <span class="text-[15px] leading-snug text-espresso-soft">
+                    {t.designation && <>{t.designation}, </>}<strong class="font-semibold text-espresso">{t.business}</strong>
+                  </span>
+                )}
                 {t.detail && <span class="text-[14px] leading-snug text-muted">{t.detail}</span>}
+                {t.googleUrl && (
+                  <a href={t.googleUrl} target="_blank" rel="noopener" class="text-[14px] leading-snug font-semibold text-blue underline underline-offset-2" aria-label={`Google review by ${t.name}`}>
+                    Google review
+                  </a>
+                )}
               </figcaption>
               <blockquote class="m-0 text-[17px] leading-relaxed text-espresso-soft">
                 “{curly(t.quote)}”
@@ -57,7 +65,18 @@ const curly = (text: string) => text.replace(/'/g, '’');
       }
     </ul>
 
-    <Button href="/work" variant="espresso">Read the case files</Button>
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div class="reviews-nav" data-nav hidden>
+        <button type="button" class="reviews-arrow" aria-label="Previous reviews" data-prev>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <div class="reviews-dots" data-dots></div>
+        <button type="button" class="reviews-arrow" aria-label="Next reviews" data-next>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+      <Button href="/work" variant="espresso">Read the case files</Button>
+    </div>
   </div>
 </section>
 
@@ -68,4 +87,125 @@ const curly = (text: string) => text.replace(/'/g, '’');
       radial-gradient(ellipse 55% 70% at 0% 0%, rgba(244, 185, 66, 0.28), transparent 70%),
       radial-gradient(ellipse 55% 70% at 100% 100%, rgba(231, 111, 81, 0.22), transparent 70%);
   }
+
+  /* Sliding row. The padding (undone by the margin) keeps the card shadows from being cut off. */
+  .reviews-track {
+    --gap: 32px;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: -8px -20px -36px;
+    padding: 8px 20px 36px;
+    scroll-padding-inline: 20px;
+    width: calc(100% + 40px);
+  }
+  .reviews-track::-webkit-scrollbar {
+    display: none;
+  }
+  .reviews-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 700px) {
+    .reviews-card {
+      flex-basis: calc((100% - var(--gap)) / 2);
+    }
+  }
+  @media (min-width: 1024px) {
+    .reviews-card {
+      flex-basis: calc((100% - 2 * var(--gap)) / 3);
+    }
+  }
+
+  .reviews-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reviews-nav[hidden] {
+    display: none;
+  }
+  .reviews-arrow {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-espresso);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--color-espresso);
+    cursor: pointer;
+  }
+  .reviews-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .reviews-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .reviews-dots :global(button) {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: rgb(25 25 25 / 0.2);
+    cursor: pointer;
+  }
+  .reviews-dots :global(button[aria-current='true']) {
+    background: var(--color-orange);
+  }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((section) => {
+    if (section.dataset.ready) return;
+    section.dataset.ready = 'true';
+    const track = section.querySelector<HTMLElement>('[data-track]')!;
+    const nav = section.querySelector<HTMLElement>('[data-nav]')!;
+    const dots = section.querySelector<HTMLElement>('[data-dots]')!;
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = section.querySelector<HTMLButtonElement>('[data-next]')!;
+    const cards = [...track.children] as HTMLElement[];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let perView = 1;
+    let page = 0;
+
+    const max = () => track.scrollWidth - track.clientWidth;
+    const left = (p: number) => Math.min(max(), cards[Math.min(cards.length - 1, p * perView)].offsetLeft - cards[0].offsetLeft);
+    const go = (p: number) => track.scrollTo({ left: left(p), behavior: still.matches ? 'auto' : 'smooth' });
+
+    const update = () => {
+      const all = [...dots.children];
+      page = all.reduce((best, _, p) => (Math.abs(left(p) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft) ? p : best), 0);
+      all.forEach((d, p) => d.setAttribute('aria-current', String(p === page)));
+      prev.disabled = page === 0;
+      next.disabled = page === all.length - 1;
+    };
+
+    const build = () => {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      perView = Math.max(1, Math.round(track.clientWidth / step));
+      const pages = Math.ceil(cards.length / perView);
+      dots.replaceChildren(
+        ...Array.from({ length: pages }, (_, p) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Show reviews, page ${p + 1} of ${pages}`);
+          dot.addEventListener('click', () => go(p));
+          return dot;
+        }),
+      );
+      nav.hidden = pages < 2;
+      update();
+    };
+
+    prev.addEventListener('click', () => go(Math.max(0, page - 1)));
+    next.addEventListener('click', () => go(Math.min(dots.children.length - 1, page + 1)));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    new ResizeObserver(build).observe(track);
+  });
+</script>

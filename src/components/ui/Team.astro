@@ -1,10 +1,10 @@
 ---
 /**
- * Core team (About page), in the homepage Founders' pop-art language: each person is a taped print over a halftone
+ * The team (About page), in the homepage Founders' pop-art language: each person is a taped print over a halftone
  * backing in their tone colour, wearing a comic speech-bubble name tag (role + first name) and one floating
  * expertise sticker. Below the print: a tag saying how they are involved and what they handle ("Founder · Strategy"),
- * one line on their responsibilities and two pills ("Read bio" opens a native <dialog>, "Say hi" opens
- * WhatsApp addressed to that person). Anyone without a photo gets a monogram print in their tone colour.
+ * one line on their responsibilities and the pills: "Read bio" opens a native <dialog>; founders also get "Say hi"
+ * (WhatsApp addressed to that person). Anyone without a photo gets a monogram print in their tone colour.
  *
  * Motion: bubbles and stickers pop in when the grid scrolls in, then float (paused off screen).
  * No-JS and reduced motion: everything shows, still.
@@ -27,9 +27,9 @@ const pill =
 <section id="team" class="team section-y overflow-hidden border-t border-espresso/10 bg-cream px-5 text-espresso md:px-10 lg:px-16" data-team>
   <div class="mx-auto max-w-[1280px]">
     <div>
-      <h2 class="section-title">The core team.</h2>
+      <h2 class="section-title">The team.</h2>
       <p class="m-0 mt-4 max-w-[560px] text-[17px] leading-normal font-semibold sm:text-[19px] lg:max-w-none">
-        The people you’ll actually work with, from the first audit to launch day.
+        You work with our two founders. Two outside advisors back us on business and technology.
       </p>
     </div>
 
@@ -101,16 +101,18 @@ const pill =
                 >
                   Read bio
                 </button>
-                <a
-                  href={whatsappUrl(`Hi BizMeUp, I’d like to speak with ${first}.`)}
-                  target="_blank"
-                  rel="noopener"
-                  class:list={[pill, 'bg-white text-espresso hover:text-espresso']}
-                  style="box-shadow:var(--shadow-poster)"
-                  aria-label={`Say hi to ${m.name} on WhatsApp`}
-                >
-                  Say hi
-                </a>
+                {m.involvement !== 'Advisor' && (
+                  <a
+                    href={whatsappUrl(`Hi BizMeUp, I’d like to speak with ${first}.`)}
+                    target="_blank"
+                    rel="noopener"
+                    class:list={[pill, 'bg-white text-espresso hover:text-espresso']}
+                    style="box-shadow:var(--shadow-poster)"
+                    aria-label={`Say hi to ${m.name} on WhatsApp`}
+                  >
+                    Say hi
+                  </a>
+                )}
               </div>
             </li>
           );

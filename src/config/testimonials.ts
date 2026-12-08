@@ -1,4 +1,5 @@
-// Client testimonials, shown in the three testimonial cards on the homepage.
+// Client testimonials, shown in the sliding row of cards on the homepage.
+// Google reviews: use the reviewer's own words only (trim with … , drop emojis, never reword) and keep the link.
 import type { ImageMetadata } from 'astro';
 
 export interface Testimonial {
@@ -8,12 +9,14 @@ export interface Testimonial {
   /** Designation, only where the client gave one (never guessed) */
   designation?: string;
   /** Business name, shown in bold under the name */
-  business: string;
+  business?: string;
   /** What the business does and where, shown after the business name */
   detail?: string;
   /** Client photo or business logo, in src/assets/testimonials/. Initials show until one is supplied. */
   photo?: ImageMetadata;
   quote: string;
+  /** Link to the original review, for reviews left on the Google listing */
+  googleUrl?: string;
   tone: 'orange' | 'mustard' | 'blue';
 }
 
@@ -45,5 +48,21 @@ export const testimonials: Testimonial[] = [
     quote:
       'I wanted a website that felt spiritual and trustworthy, not generic. BizMeUp took the time to understand the soul of my practice and built something that truly reflects it. My clients frequently tell me the website made them feel comfortable reaching out. That says everything.',
     tone: 'blue',
+  },
+  {
+    name: 'Samarth Rastogi',
+    initials: 'SR',
+    quote:
+      'They did a great job creating our website and understood exactly what we were looking for. … Arihan was helpful, responsive and patient with all our suggestions and changes. Overall, very happy with their work.',
+    googleUrl: 'https://share.google/Z6FFGjxH99XGQJ4jB',
+    tone: 'orange',
+  },
+  {
+    name: 'Jassal Music',
+    initials: 'JM',
+    quote:
+      'Honestly I couldn’t ask for a better website developer, as he made sure about everything and even helped me to enhance my website. I will highly recommend him.',
+    googleUrl: 'https://share.google/HPonmo33DPME9yLT9',
+    tone: 'mustard',
   },
 ];

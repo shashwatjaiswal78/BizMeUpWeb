@@ -1,4 +1,5 @@
-// Core team, shown on the About page. Each card opens a pop-up with the full bio.
+// The team, shown on the About page. Each card opens a pop-up with the full bio.
+// Neetu and Manish are outside advisors, not staff: never describe them as doing the day-to-day work.
 // Bios are drafts for the team to review. Anyone without a photo gets a large monogram
 // in the photo frame until one is supplied (add it under src/assets/team/ and set `photo`).
 import type { ImageMetadata } from 'astro';
@@ -68,7 +69,7 @@ export const team: TeamMember[] = [
     short: 'Advises on business strategy, so every plan serves real goals like enquiries, footfall and repeat customers.',
     expertise: ['Business strategy', 'Growth planning', 'Client advisory'],
     bio: [
-      'Neetu advises BizMeUp on direction and growth, bringing a business-first view to every big decision.',
+      'Neetu is an outside advisor to BizMeUp on direction and growth, bringing a business-first view to the big decisions.',
       'Neetu helps shape the plans we build for clients, so the marketing serves real goals like footfall, enquiries and repeat customers, not just likes.',
     ],
     tone: 'blue',
@@ -76,14 +77,14 @@ export const team: TeamMember[] = [
   {
     id: 'manish-gupta',
     name: 'Manish Gupta',
-    role: 'Technical Lead',
-    involvement: 'Technical lead',
+    role: 'Technical Advisor',
+    involvement: 'Advisor',
     focus: 'Development',
-    short: 'Leads technical development: builds, tests and looks after the websites, integrations and automations.',
+    short: 'Advises on technical development, so websites, integrations and automations are built on solid ground.',
     expertise: ['Web development', 'Site speed and SEO', 'Automations'],
     bio: [
-      'Manish leads the technical side of BizMeUp: the websites, the integrations and the automations that keep enquiries flowing.',
-      'Every site we launch goes through Manish, so it loads fast, works on every phone and is easy for search engines to read. After launch, Manish keeps it running smoothly.',
+      'Manish is an outside advisor to BizMeUp on the technical side: websites, integrations and automations.',
+      'Manish’s advice helps us plan sites that load fast, work on every phone and are easy for search engines to read.',
     ],
     tone: 'espresso',
   },
