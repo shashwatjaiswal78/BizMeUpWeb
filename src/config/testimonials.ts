@@ -28,7 +28,7 @@ export const testimonials: Testimonial[] = [
     business: 'Vina Alkohal Liquor Store',
     detail: 'Lucknow',
     quote:
-      "The site was live in under three weeks and already getting enquiries. I've worked with agencies before but never had one be this responsive and clear at every step.",
+      'BizMeUp gave our store a real brand identity. They run our social media, and the reels and posts they make are genuinely good. Our audience loved them. We feel like a brand people recognise now, not just another liquor store.',
     tone: 'orange',
   },
   {
@@ -46,7 +46,7 @@ export const testimonials: Testimonial[] = [
     business: 'Ahllya Mystic',
     detail: 'Lucknow',
     quote:
-      'I wanted a website that felt spiritual and trustworthy, not generic. BizMeUp took the time to understand the soul of my practice and built something that truly reflects it. My clients frequently tell me the website made them feel comfortable reaching out. That says everything.',
+      'I wanted a website that felt spiritual and trustworthy, not generic. BizMeUp understood the soul of my practice and built exactly that, with free Vaastu, numerology and astrology calculators my audience can try for themselves. Clients often tell me the website made them feel comfortable reaching out.',
     tone: 'blue',
   },
   {
