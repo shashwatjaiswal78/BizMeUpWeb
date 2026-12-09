@@ -1,25 +1,36 @@
 ---
 /**
- * GA4 and Meta Pixel, loaded when the browser is idle after page load so they
- * never compete with the page itself. IDs come from PUBLIC_GA4_ID and
- * PUBLIC_META_PIXEL_ID; nothing loads when they are empty.
+ * Google Tag Manager, GA4 and Meta Pixel, loaded when the browser is idle
+ * after page load so they never compete with the page itself. The GTM and GA4
+ * IDs are public and default to BizMeUp's own; PUBLIC_GTM_ID and PUBLIC_GA4_ID
+ * override them (set empty to switch one off). GA4 is loaded directly here, so
+ * do not also add a GA4 tag inside the GTM container or pageviews count twice.
+ * PUBLIC_META_PIXEL_ID loads the Meta Pixel; nothing loads when it is empty.
  */
-const ga4 = import.meta.env.PUBLIC_GA4_ID ?? '';
+const gtm = import.meta.env.PUBLIC_GTM_ID ?? 'GTM-M6VSH85H';
+const ga4 = import.meta.env.PUBLIC_GA4_ID ?? 'G-GYWSPM4MDR';
 const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
 ---
 
 {
-  (ga4 || pixel) && (
-    <script is:inline define:vars={{ ga4, pixel }}>
+  (gtm || ga4 || pixel) && (
+    <script is:inline define:vars={{ gtm, ga4, pixel }}>
       (function () {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
         function load() {
+          if (gtm) {
+            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm;
+            document.head.appendChild(g);
+          }
           if (ga4) {
             var s = document.createElement('script');
             s.async = true;
             s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
             document.head.appendChild(s);
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { window.dataLayer.push(arguments); };
             window.gtag('js', new Date());
             window.gtag('config', ga4);
           }
