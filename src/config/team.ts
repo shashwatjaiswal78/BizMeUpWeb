@@ -76,7 +76,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'manish-gupta',
-    name: 'Manish Gupta',
+    name: 'Manish Kumar',
     role: 'Technical Advisor',
     involvement: 'Advisor',
     focus: 'Development',
