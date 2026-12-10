@@ -7,7 +7,7 @@ export const site = {
   location: 'Lucknow, India',
   // Shown in the footer
   country: 'India',
-  email: 'mail.bizmeup@gmail.com',
+  email: 'info@bizmeup.in',
   phone: { label: '+91 73091 38731', href: 'tel:+917309138731' },
   instagram: { label: 'Instagram', url: 'https://www.instagram.com/bizmeup.in/' },
   linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/company/biz-me-up-india/' },
