@@ -19,8 +19,9 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
 
-        // Team visits: open any page once with ?internal=1 to tag this browser as internal
-        // (?internal=0 clears it). GA4 then excludes it through an "Internal traffic" filter.
+        // Team visits: open any page once with ?internal=1 and this browser is never counted again
+        // (?internal=0 undoes it). Nothing loads for it: Google's tag sends its first page_view before it reads
+        // any settings, so tagging visits as internal for a GA4 filter always let that one through.
         var internal = false;
         try {
           var q = new URLSearchParams(location.search);
@@ -33,11 +34,13 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
           }
           internal = localStorage.getItem('bmu_internal') === '1';
         } catch (e) {}
+        // Local previews never count either.
+        if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) internal = true;
 
         // Queue the GA4 setup now so events fired before the tag loads are kept in order.
         if (ga4) {
           window.gtag('js', new Date());
-          window.gtag('config', ga4, internal ? { traffic_type: 'internal' } : {});
+          window.gtag('config', ga4);
         }
 
         // Enquiry clicks: WhatsApp, phone and email links anywhere on the site.
@@ -89,6 +92,7 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
           if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
           else setTimeout(load, 2000);
         }
+        if (internal) return;
         if (document.readyState === 'complete') idle();
         else window.addEventListener('load', idle, { once: true });
       })();
