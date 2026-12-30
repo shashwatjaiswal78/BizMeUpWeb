@@ -61,7 +61,7 @@ const rows = [36, 54, 72];
                   </>
                 )}
                 {word === 'Grow' ? (
-                  <span class="grow-word">Grow<span class="grow-anchor" aria-hidden="true"><span class="grow-ext"><span class="grow-clone">w<span class="grow-probe" /></span><svg class="grow-head" viewBox="0 0 800 900"><path d={growHead} /></svg></span></span></span>
+                  <span class="grow-word">Grow<span class="grow-anchor" aria-hidden="true"><span class="grow-ext"><span class="grow-clone"><span class="grow-probe" /></span><svg class="grow-head" viewBox="0 0 800 900"><path d={growHead} /></svg></span></span></span>
                 ) : (
                   word
                 )}
@@ -241,6 +241,10 @@ const rows = [36, 54, 72];
       calc(100% + 0.15em) calc(var(--gb) - 0.528em + var(--shaft) + 0.06em),
       calc(100% - 0.229em) calc(var(--gb) - 0.528em + var(--shaft) + 0.06em)
     );
+  }
+  /* The copy's "w" is generated content, so text readers and crawlers see "Grow", not "Groww". */
+  .grow-clone::before {
+    content: 'w';
   }
   .grow-probe {
     display: inline-block;

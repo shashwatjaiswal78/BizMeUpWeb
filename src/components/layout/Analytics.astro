@@ -18,6 +18,49 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
       (function () {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
+
+        // Team visits: open any page once with ?internal=1 to tag this browser as internal
+        // (?internal=0 clears it). GA4 then excludes it through an "Internal traffic" filter.
+        var internal = false;
+        try {
+          var q = new URLSearchParams(location.search);
+          if (q.has('internal')) {
+            if (q.get('internal') === '0') localStorage.removeItem('bmu_internal');
+            else localStorage.setItem('bmu_internal', '1');
+            q.delete('internal');
+            var qs = q.toString();
+            history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+          }
+          internal = localStorage.getItem('bmu_internal') === '1';
+        } catch (e) {}
+
+        // Queue the GA4 setup now so events fired before the tag loads are kept in order.
+        if (ga4) {
+          window.gtag('js', new Date());
+          window.gtag('config', ga4, internal ? { traffic_type: 'internal' } : {});
+        }
+
+        // Enquiry clicks: WhatsApp, phone and email links anywhere on the site.
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var name = null;
+          if (/^tel:/i.test(href)) name = 'call_click';
+          else if (/^mailto:/i.test(href)) name = 'email_click';
+          else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) name = 'whatsapp_click';
+          if (!name) return;
+          var where = 'floating';
+          if (a.closest('header')) where = 'header';
+          else if (a.closest('footer')) where = 'footer';
+          else {
+            var sec = a.closest('section[id], form[id], [data-section]');
+            if (sec) where = sec.id || sec.getAttribute('data-section');
+            else if (a.closest('main')) where = 'page';
+          }
+          window.gtag('event', name, { link_location: where });
+        }, true);
+
         function load() {
           if (gtm) {
             window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -31,8 +74,6 @@ const pixel = import.meta.env.PUBLIC_META_PIXEL_ID ?? '';
             s.async = true;
             s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
             document.head.appendChild(s);
-            window.gtag('js', new Date());
-            window.gtag('config', ga4);
           }
           if (pixel) {
             !function (f, b, e, v, n, t, s) {
