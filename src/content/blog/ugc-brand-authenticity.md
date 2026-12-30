@@ -61,4 +61,4 @@ The authenticity compounds. Every piece of UGC makes the next sale a little easi
 
 Brand authenticity is not a campaign you run once. It is a reputation you build, one real customer experience at a time. UGC is how you make that reputation visible to everyone who has not bought from you yet.
 
-Want help turning happy customers into content that sells? See how our [social media service](/services/social-media) builds community and keeps your brand showing up, or [book a free visibility audit](/contact).
+Want help turning happy customers into content that sells? See how our [social media service](/services/social-media/) builds community and keeps your brand showing up, or [book a free visibility audit](/contact/).

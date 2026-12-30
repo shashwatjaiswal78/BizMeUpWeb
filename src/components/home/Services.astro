@@ -1,10 +1,14 @@
 ---
-/** Homepage services section: heading plus the six service cards used on /services/. */
+/**
+ * Homepage services section: heading plus the six service cards used on /services/.
+ * The two links sit beside the heading on desktop and under the cards on smaller screens.
+ */
+import Button from '../ui/Button.astro';
 import ServiceCards from '../ui/ServiceCards.astro';
 ---
 
 <section id="services" class="bg-cream section-y px-5 md:px-10 lg:px-16">
-  <div class="mx-auto flex max-w-[1280px] flex-col gap-[var(--section-head-gap)]">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-[var(--section-head-gap)] lg:grid lg:grid-cols-[1fr_auto] lg:items-end">
     <div>
       <h2 class="section-title max-w-[1000px] text-balance text-espresso">
         Pick your power-up.
@@ -13,6 +17,10 @@ import ServiceCards from '../ui/ServiceCards.astro';
         Six ways to get your business seen. Pick one, or stack a few.
       </p>
     </div>
-    <ServiceCards />
+    <div class="flex flex-wrap gap-3 max-lg:order-last">
+      <Button href="/services/" size="sm">See all services</Button>
+      <Button href="/work/" variant="outline" size="sm">See our work</Button>
+    </div>
+    <ServiceCards class="lg:col-span-2" />
   </div>
 </section>

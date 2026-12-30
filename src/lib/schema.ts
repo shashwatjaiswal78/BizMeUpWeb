@@ -110,7 +110,7 @@ export function articleSchema(post: Post, base?: URL) {
     headline: d.title,
     description: d.description,
     datePublished: d.publishedAt.toISOString(),
-    url: abs(`/blog/${post.id}`, base),
+    url: abs(`/blog/${post.id}/`, base),
     image: abs(`/og/blog/${post.id}.png`, base),
     author: { '@type': 'Person', name: 'Arihan Jaiswal' },
     publisher: { '@id': abs('/#organization', base) },

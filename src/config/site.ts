@@ -55,10 +55,10 @@ export const nav: { label: string; href: string; children?: { label: string; hre
       { label: 'Professional Services', href: '/industries/professional-services/' },
     ],
   },
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const auditHref = '/#audit';

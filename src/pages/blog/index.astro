@@ -37,7 +37,7 @@ const covers = ['bg-orange text-white', 'bg-mustard text-espresso', 'bg-blue tex
                   {post.data.tags.map((t) => <span class="rounded-full bg-cream-deep px-3 py-1 font-semibold text-espresso-soft">{t}</span>)}
                 </div>
                 <h2 class="m-0 font-display text-[30px] leading-[1] font-extrabold tracking-[-0.03em] text-espresso">
-                  <a href={`/blog/${post.id}`} class="text-espresso no-underline after:absolute after:inset-0 after:content-[''] hover:text-espresso hover:underline">
+                  <a href={`/blog/${post.id}/`} class="text-espresso no-underline after:absolute after:inset-0 after:content-[''] hover:text-espresso hover:underline">
                     {post.data.title}
                   </a>
                 </h2>

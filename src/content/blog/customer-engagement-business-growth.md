@@ -71,4 +71,4 @@ You do not need a large audience or a big budget to start building engagement. Y
 
 Engagement builds on itself. The brands that win long-term are not always the ones that launched loudest. They are the ones that kept showing up, kept adding value and kept treating their customers like people worth talking to.
 
-Want a content plan built around your customers? See how our [content strategy service](/services/content-strategy) keeps you consistent, or [book a free visibility audit](/contact).
+Want a content plan built around your customers? See how our [content strategy service](/services/content-strategy/) keeps you consistent, or [book a free visibility audit](/contact/).

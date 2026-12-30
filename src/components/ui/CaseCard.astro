@@ -36,7 +36,7 @@ const number = String(d.order).padStart(2, '0');
         <p class="m-0 text-[15px] font-semibold text-muted">{d.stats.map((s) => s.value).join(' · ')}</p>
       )
     }
-    <a href={`/work/${entry.id}`} class="mt-1 text-[17px] font-semibold text-orange">Open the case file &rarr;</a>
+    <a href={`/work/${entry.id}/`} class="mt-1 text-[17px] font-semibold text-orange">Open the case file &rarr;</a>
   </div>
 
   <div class="relative min-w-0 flex-[1.25_1_400px] self-center">

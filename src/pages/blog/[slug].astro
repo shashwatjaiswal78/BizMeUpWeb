@@ -19,7 +19,7 @@ interface Props {
 const { post } = Astro.props;
 const d = post.data;
 const { Content } = await render(post);
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: d.title }];
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: d.title }];
 ---
 
 <BaseLayout

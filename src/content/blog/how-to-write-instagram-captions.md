@@ -141,4 +141,4 @@ Good Instagram captions are not about being clever. They are about being useful,
 
 Treat every caption as a small piece of conversion copy. Write the hook like it is the only chance you get. On Instagram, it usually is.
 
-Want captions, content and community management handled for you? See how our [social media service](/services/social-media) keeps your brand showing up every week, or [book a free visibility audit](/contact).
+Want captions, content and community management handled for you? See how our [social media service](/services/social-media/) keeps your brand showing up every week, or [book a free visibility audit](/contact/).
